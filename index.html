@@ -82,7 +82,6 @@
       overflow-x: hidden;
     }
 
-    /* شريط تقدم التمرير الاحترافي */
     .scroll-progress {
       position: fixed;
       top: 0;
@@ -176,25 +175,12 @@
 
     main { max-width: 980px; margin: -8px auto 0; padding: 0 14px; }
 
-    /* أنيميشن التنقل بين البوابات والتبويبات */
     @keyframes portalEnter {
-      from {
-        opacity: 0;
-        transform: translateY(12px) scale(0.988);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(12px) scale(0.988); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
-
-    .portal-anim {
-      animation: portalEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .portal-anim { animation: none; }
-    }
+    .portal-anim { animation: portalEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @media (prefers-reduced-motion: reduce) { .portal-anim { animation: none; } }
 
     .card {
       background: var(--glass);
@@ -270,7 +256,6 @@
     .status.warn { background: var(--warn-bg); color: var(--warn); }
     .hidden { display: none !important; }
 
-    /* Drawer جانبي لثلاث شرطات */
     .drawer-backdrop {
       position: fixed; inset: 0; background: rgba(2, 6, 23, 0.52);
       backdrop-filter: blur(4px); z-index: 45;
@@ -299,7 +284,6 @@
       display: grid; place-items: center; font-weight: 900; font-size: 22px; color: var(--navy);
     }
 
-    /* Command Palette */
     .cmd-modal {
       position: fixed; inset: 0; background: rgba(2, 6, 23, 0.6);
       backdrop-filter: blur(6px); z-index: 55; display: grid; place-items: start center; padding: 70px 14px 14px;
@@ -360,7 +344,6 @@
     </div>
   </header>
 
-  <!-- القائمة الجانبية (☰) -->
   <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
   <aside id="sideDrawer" class="drawer" aria-label="القائمة الجانبية">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
@@ -386,7 +369,6 @@
     </button>
   </aside>
 
-  <!-- Command Palette -->
   <div id="cmdModal" class="cmd-modal hidden">
     <div class="cmd-box">
       <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;">
@@ -398,7 +380,6 @@
   </div>
 
   <main>
-    <!-- Auth -->
     <section id="authCard" class="card portal-anim">
       <div class="role-switch">
         <button id="roleStudent" class="role-btn active" type="button" data-i18n="roleStudent">تسجيل دخول الطالب</button>
@@ -444,7 +425,6 @@
       <div id="authMsg" class="status"></div>
     </section>
 
-    <!-- Pending verification -->
     <section id="pendingCard" class="card portal-anim hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <h2 style="margin:0;">⏳ جاري التحقق من الحساب</h2>
@@ -458,7 +438,6 @@
       <div id="pendingMsg" class="status"></div>
     </section>
 
-    <!-- Student App -->
     <section id="studentApp" class="hidden">
       <div id="view-home" class="card portal-anim">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -502,7 +481,6 @@
         </div>
       </div>
 
-      <!-- الإعدادات -->
       <div id="view-settings" class="card portal-anim hidden">
         <h2 style="margin:0 0 12px;" data-i18n="settings">⚙️ الإعدادات</h2>
         <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
@@ -518,7 +496,6 @@
         <div id="settingsMsg" class="status"></div>
       </div>
 
-      <!-- المفضلة -->
       <div id="view-favorites" class="card portal-anim hidden">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
           <h2 style="margin:0;" data-i18n="favorites">⭐ الدروس المفضلة</h2>
@@ -528,7 +505,6 @@
       </div>
     </section>
 
-    <!-- Admin App -->
     <section id="adminApp" class="hidden">
       <div id="admin-requests" class="card portal-anim">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -579,7 +555,7 @@
   <script>
     const SUPABASE_URL = "https://tizkbbaaltsvfrsjagom.supabase.co";
     const SUPABASE_KEY = "sb_publishable_tANhnwily9sA4EkaBPppQg_lXgSTo-J";
-    const BG_IMAGE_URL = "./assets/agodent-bg.jpg";
+    const BG_IMAGE_URL = "./FB_IMG_1792592415404.jpg";
     const ALLOWED_ADMIN_EMAILS = [
       "groupeagodent@gmail.com",
       "groupagodon@gmail.com",
@@ -915,7 +891,6 @@
       state.year = year;
     }
 
-    // Drawer & Command Palette
     function toggleDrawer(open) {
       $("sideDrawer").classList.toggle("open", open);
       $("drawerBackdrop").classList.toggle("hidden", !open);
@@ -965,7 +940,6 @@
       });
     });
 
-    // Avatar upload
     $("inpAvatarFile").addEventListener("change", (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
@@ -991,7 +965,6 @@
       renderFavorites();
     });
 
-    // Scroll progress
     window.addEventListener("scroll", () => {
       const h = document.documentElement;
       const max = h.scrollHeight - h.clientHeight;
