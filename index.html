@@ -82,7 +82,6 @@
       overflow-x: hidden;
     }
 
-    /* خلفية البوستر مع الدارك مود */
     .bg-poster {
       position: fixed;
       inset: 0;
@@ -324,7 +323,7 @@
       <div id="authMsg" class="status"></div>
     </section>
 
-    <!-- شاشة انتظار التحقق (تمنع الدخول حتى يتم التحقق) -->
+    <!-- Pending verification -->
     <section id="pendingCard" class="card hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <h2 style="margin:0;">⏳ جاري التحقق من الحساب</h2>
@@ -338,7 +337,7 @@
       <div id="pendingMsg" class="status"></div>
     </section>
 
-    <!-- واجهة الطالب (بعد التحقق) -->
+    <!-- Student App -->
     <section id="studentApp" class="hidden">
       <div id="view-home" class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -383,8 +382,22 @@
       </div>
     </section>
 
-    <!-- واجهة الإداري المختلفة (ملفات الطلبة) -->
+    <!-- Admin App -->
     <section id="adminApp" class="hidden">
+      <div id="admin-requests" class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div>
+            <h2 style="margin:0;">طلبات التحقق وإدارة الصلاحيات</h2>
+            <p style="margin:4px 0 0;color:var(--muted);font-size:13px;">
+              اقبل الطلبة أو الإداريين مباشرة من هنا دون الرجوع إلى Supabase أو GitHub.
+            </p>
+          </div>
+          <button id="btnRefreshProfiles" class="ghost" style="width:auto;" type="button">تحديث اللائحة</button>
+        </div>
+        <div id="adminRequestsMsg" class="status"></div>
+        <div id="pendingAdminList" style="margin-top:12px;"></div>
+      </div>
+
       <div id="admin-list" class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
           <div>
@@ -421,25 +434,17 @@
   <script>
     const SUPABASE_URL = "https://tizkbbaaltsvfrsjagom.supabase.co";
     const SUPABASE_KEY = "sb_publishable_tANhnwily9sA4EkaBPppQg_lXgSTo-J";
-
-    // ضع صورة البوستر في المستودع باسم assets/agodent-bg.jpg لتظهر في الخلفية
     const BG_IMAGE_URL = "./assets/agodent-bg.jpg";
-
-    // أضف إيميلات الإداريين المعتمدين هنا (بالإضافة إلى التحقق في Supabase profiles/metadata)
     const ALLOWED_ADMIN_EMAILS = [
-      "groupeagodent@gmail.com"
+      "groupeagodent@gmail.com",
+      "groupagodon@gmail.com",
+      "houssineaux@gmail.com"
     ];
 
     let sb = null;
     try {
       if (window.supabase?.createClient) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
     } catch (_) {}
-
-    const DEMO_STUDENTS = [
-      { id: 1, code: "AGD-001", name: "لحسين فرح", email: "lahoussine.farah@gmail.com", section: "1ère année — Prothèse Dentaire", verified: true, phone: "06 61 06 00 87" },
-      { id: 2, code: "AGD-002", name: "مريم العمراني", email: "maryam.elamrani@gmail.com", section: "2ème année — Prothèse Dentaire", verified: true, phone: "06 60 11 22 33" },
-      { id: 3, code: "AGD-003", name: "يوسف بنعلي", email: "youssef.benali@gmail.com", section: "3ème année — Prothèse Dentaire", verified: false, phone: "06 62 44 55 66" }
-    ];
 
     const state = {
       role: "student",
@@ -449,7 +454,7 @@
       year: "1ere",
       view: "home",
       theme: "light",
-      students: [...DEMO_STUDENTS],
+      students: [],
       selectedStudentId: null
     };
 
@@ -480,26 +485,19 @@
       return ALLOWED_ADMIN_EMAILS.map(normalizeEmail).includes(em) || meta.role === "admin";
     }
 
-    function getVerifiedMap() {
-      try { return JSON.parse(localStorage.getItem("agodent_verified_users") || "{}"); } catch (_) { return {}; }
-    }
-
-    function setVerifiedForEmail(email, verified) {
-      const map = getVerifiedMap();
-      map[normalizeEmail(email)] = Boolean(verified);
-      try { localStorage.setItem("agodent_verified_users", JSON.stringify(map)); } catch (_) {}
-    }
-
-    function checkAccountVerified(user, isAdminAttempt) {
-      const em = normalizeEmail(user.email);
-      const map = getVerifiedMap();
-      const emailConfirmed = Boolean(user.email_confirmed_at);
-      const localApproved = Boolean(map[em]);
-
-      if (isAdminAttempt) {
-        return isAdminAllowed(em, user.meta) && (emailConfirmed || localApproved || ALLOWED_ADMIN_EMAILS.map(normalizeEmail).includes(em));
-      }
-      return emailConfirmed || localApproved;
+    async function fetchProfile(userId, email) {
+      if (!sb) return null;
+      try {
+        if (userId) {
+          const { data } = await sb.from("profiles").select("*").eq("id", userId).maybeSingle();
+          if (data) return data;
+        }
+        if (email) {
+          const { data } = await sb.from("profiles").select("*").eq("email", normalizeEmail(email)).maybeSingle();
+          if (data) return data;
+        }
+      } catch (_) {}
+      return null;
     }
 
     function syncAuthUI() {
@@ -514,7 +512,7 @@
         $("inpName").required = false;
         $("lblName").textContent = "اسم الإداري (اختياري)";
         $("authHeading").textContent = "تسجيل دخول إداري (Admin)";
-        $("authDesc").textContent = "لن يُفتح فضاء الإدارة إلا بعد التحقق من البريد الإداري المعتمد.";
+        $("authDesc").textContent = "لن يُفتح فضاء الإدارة إلا بعد التحقق من الصلاحية الإدارية في قاعدة البيانات.";
         $("lblEmail").textContent = "البريد الإداري";
         $("btnAuthSubmit").textContent = "تحقق ودخول الإدارة";
         $("btnAuthSubmit").className = "";
@@ -555,29 +553,103 @@
         `).join("")
         : `<div class="empty-box">لا توجد نتائج مطابقة.</div>`;
 
-      document.querySelectorAll(".student-row").forEach((btn) => {
-        btn.addEventListener("click", () => openStudentDossier(Number(btn.dataset.id)));
+      document.querySelectorAll(".student-row[data-id]").forEach((btn) => {
+        btn.addEventListener("click", () => openStudentDossier(btn.dataset.id));
       });
     }
 
     function openStudentDossier(id) {
-      const s = state.students.find((x) => x.id === id);
+      const s = state.students.find((x) => String(x.id) === String(id));
       if (!s) return;
-      state.selectedStudentId = id;
-      const rank = state.students.findIndex((x) => x.id === id) + 1;
+      state.selectedStudentId = s.id;
+      const rank = state.students.findIndex((x) => String(x.id) === String(id)) + 1;
 
       $("dossierTitle").textContent = `ملف ${s.name}`;
       $("dossierContent").innerHTML = `
         <div class="dossier-box"><small>الاسم الكامل</small><strong>${s.name}</strong></div>
         <div class="dossier-box"><small>الرقم في اللائحة</small><strong>#${rank} (${s.code})</strong></div>
-        <div class="dossier-box"><small>القسم / السنة</small><strong>${s.section}</strong></div>
+        <div class="dossier-box"><small>القسم / الدور</small><strong>${s.section}</strong></div>
         <div class="dossier-box"><small>البريد الإلكتروني</small><strong>${s.email}</strong></div>
-        <div class="dossier-box"><small>الهاتف</small><strong>${s.phone || "—"}</strong></div>
         <div class="dossier-box"><small>حالة التحقق</small><strong>${s.verified ? "متحقق ✓" : "غير متحقق"}</strong></div>
       `;
       $("admin-list").classList.add("hidden");
       $("admin-dossier").classList.remove("hidden");
     }
+
+    async function loadProfilesFromSupabase() {
+      const container = $("pendingAdminList");
+      const msg = $("adminRequestsMsg");
+      if (!sb) {
+        container.innerHTML = `<div class="empty-box">Supabase غير متصل.</div>`;
+        return;
+      }
+
+      container.innerHTML = `<div class="empty-box">جاري جلب الحسابات...</div>`;
+      const { data, error } = await sb
+        .from("profiles")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        setMsg(msg, "خطأ في جلب الحسابات: " + error.message, "err");
+        container.innerHTML = "";
+        return;
+      }
+
+      if (!data || !data.length) {
+        container.innerHTML = `<div class="empty-box">لا توجد حسابات مسجلة حالياً.</div>`;
+        state.students = [];
+        renderStudentsList();
+        return;
+      }
+
+      state.students = data.map((p, idx) => ({
+        id: p.id,
+        code: p.student_code || `AGD-${String(idx + 1).padStart(3, "0")}`,
+        name: p.full_name || p.email,
+        email: p.email,
+        section: p.role === "admin" ? "إدارة (Admin)" : `${p.study_year || "1ere"} — Prothèse Dentaire`,
+        verified: Boolean(p.verified),
+        role: p.role || "student"
+      }));
+      renderStudentsList();
+
+      container.innerHTML = data.map((p) => `
+        <div class="student-row" style="flex-wrap:wrap;cursor:default;">
+          <div style="min-width:180px;flex:1;">
+            <strong>${p.full_name || p.email}</strong>
+            <div class="student-meta">${p.email} • الدور: <b>${p.role}</b> • ${p.verified ? "متحقق ✓" : "معلّق ⏳"}</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="navy" style="width:auto;padding:7px 12px;font-size:12px;"
+              onclick="updateProfileAccess('${p.id}', 'admin', true)">قبول كـ Admin</button>
+            <button class="ghost" style="width:auto;padding:7px 12px;font-size:12px;"
+              onclick="updateProfileAccess('${p.id}', 'student', true)">قبول كطالب</button>
+            <button style="width:auto;padding:7px 12px;font-size:12px;"
+              onclick="updateProfileAccess('${p.id}', '${p.role}', false)">تعليق</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.updateProfileAccess = async function (profileId, newRole, isVerified) {
+      const msg = $("adminRequestsMsg");
+      if (!sb) return;
+      const { error } = await sb
+        .from("profiles")
+        .update({ role: newRole, verified: isVerified })
+        .eq("id", profileId);
+
+      if (error) {
+        return setMsg(msg, "تعذر التحديث: " + error.message, "err");
+      }
+      setMsg(
+        msg,
+        isVerified ? `تم التفعيل بنجاح كـ ${newRole === "admin" ? "Admin" : "طالب"} ✓` : "تم تعليق الحساب.",
+        "ok"
+      );
+      await loadProfilesFromSupabase();
+    };
 
     function render() {
       const hasPending = Boolean(state.pending) && !state.user;
@@ -595,8 +667,8 @@
         $("pendingRoleBadge").textContent = state.pending.role === "admin" ? "إدارة — بانتظار التحقق" : "طالب — بانتظار التحقق";
         $("pendingText").textContent =
           state.pending.role === "admin"
-            ? `الحساب (${state.pending.email}) باسم (${state.pending.name || "إداري"}) لم يتم التحقق من صلاحيته الإدارية بعد. يجب اعتماد البريد أولاً لفتح لوحة الإدارة.`
-            : `تم تسجيل طلب التحقق للحساب (${state.pending.email}) باسم (${state.pending.name}). المرجو تفعيل البريد أو اعتماد الحساب من الإدارة قبل الدخول.`;
+            ? `الحساب (${state.pending.email}) لم يتم التحقق من صلاحيته الإدارية بعد. يجب اعتماد البريد أولاً لفتح لوحة الإدارة.`
+            : `تم تسجيل طلب التحقق للحساب (${state.pending.email}) باسم (${state.pending.name}). المرجو انتظار التحقق من الإدارة قبل الدخول.`;
         return;
       }
 
@@ -609,7 +681,7 @@
       $("pillName").textContent = label;
 
       if (state.user.role === "admin") {
-        renderStudentsList();
+        loadProfilesFromSupabase();
         return;
       }
 
@@ -622,6 +694,30 @@
       document.querySelectorAll("#yearPicker .chip").forEach((b) => b.classList.toggle("active", b.dataset.year === state.year));
       document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === state.view));
       ["home", "courses", "quiz", "grades", "profile"].forEach((v) => $("view-" + v).classList.toggle("hidden", state.view !== v));
+    }
+
+    async function evaluateSessionUser(authUser, requestedRole, fallbackName, fallbackYear) {
+      const profile = await fetchProfile(authUser.id, authUser.email);
+      const role = profile?.role || (requestedRole === "admin" && isAdminAllowed(authUser.email, authUser.user_metadata) ? "admin" : "student");
+      const verified = Boolean(profile?.verified);
+      const name = profile?.full_name || fallbackName || authUser.user_metadata?.full_name || authUser.email.split("@")[0];
+      const year = profile?.study_year || fallbackYear || authUser.user_metadata?.study_year || "1ere";
+
+      if (requestedRole === "admin" && (role !== "admin" || !verified)) {
+        state.pending = { id: authUser.id, email: authUser.email, name, role: "admin", year };
+        state.user = null;
+        return;
+      }
+
+      if (!verified) {
+        state.pending = { id: authUser.id, email: authUser.email, name, role, year };
+        state.user = null;
+        return;
+      }
+
+      state.pending = null;
+      state.user = { id: authUser.id, email: authUser.email, name, role };
+      state.year = year;
     }
 
     $("btnTheme").addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
@@ -638,76 +734,49 @@
       const year = $("inpYear").value || "1ere";
       const msg = $("authMsg");
 
-      if (!email || (!state.role === "admin" && !name)) {
-        return setMsg(msg, "المرجو إدخال الاسم والبريد الإلكتروني.", "err");
-      }
+      if (!sb) return setMsg(msg, "Supabase غير متاح.", "err");
 
-      let authUser = { email, name: name || email.split("@")[0], email_confirmed_at: null, meta: {} };
-
-      if (sb) {
-        if (state.role === "student" && state.mode === "signup") {
-          const { data, error } = await sb.auth.signUp({
-            email,
-            password,
-            options: { data: { full_name: name, study_year: year, role: "student" } }
-          });
-          if (error) return setMsg(msg, error.message, "err");
-          authUser.email_confirmed_at = data?.user?.email_confirmed_at || null;
-          authUser.meta = data?.user?.user_metadata || {};
-        } else {
-          const { data, error } = await sb.auth.signInWithPassword({ email, password });
-          if (error) return setMsg(msg, error.message, "err");
-          authUser.email = data?.user?.email || email;
-          authUser.email_confirmed_at = data?.user?.email_confirmed_at || null;
-          authUser.meta = data?.user?.user_metadata || {};
-          authUser.name = name || authUser.meta.full_name || email.split("@")[0];
-        }
-      }
-
-      const verified = checkAccountVerified(authUser, state.role === "admin");
-      if (!verified) {
-        state.pending = { email: authUser.email, name: authUser.name, role: state.role, year };
-        state.user = null;
-        localStorage.setItem("agodent_pending", JSON.stringify(state.pending));
+      if (state.role === "student" && state.mode === "signup") {
+        const { data, error } = await sb.auth.signUp({
+          email,
+          password,
+          options: { data: { full_name: name, study_year: year, role: "student" } }
+        });
+        if (error) return setMsg(msg, error.message, "err");
+        if (!data?.user) return setMsg(msg, "تعذر إنشاء الحساب.", "err");
+        await evaluateSessionUser(data.user, "student", name, year);
         render();
         return;
       }
 
-      state.pending = null;
-      localStorage.removeItem("agodent_pending");
-      state.user = { email: authUser.email, name: authUser.name, role: state.role };
-      state.year = authUser.meta.study_year || year;
-      localStorage.setItem("agodent_user", JSON.stringify({ user: state.user, year: state.year }));
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) return setMsg(msg, error.message, "err");
+      await evaluateSessionUser(data.user, state.role, name, year);
       render();
     });
 
     $("btnRecheck").addEventListener("click", async () => {
-      if (!state.pending) return;
-      let confirmed = false;
-      if (sb) {
-        try {
-          const { data } = await sb.auth.getUser();
-          if (data?.user && normalizeEmail(data.user.email) === normalizeEmail(state.pending.email)) {
-            confirmed = Boolean(data.user.email_confirmed_at);
-          }
-        } catch (_) {}
-      }
-      const verified = confirmed || checkAccountVerified({ email: state.pending.email, email_confirmed_at: confirmed, meta: {} }, state.pending.role === "admin");
-      if (!verified) {
+      if (!state.pending || !sb) return;
+      const profile = await fetchProfile(state.pending.id, state.pending.email);
+      if (!profile || !profile.verified) {
         return setMsg($("pendingMsg"), "مازال التحقق لم يكتمل بعد.", "warn");
       }
-      state.user = { email: state.pending.email, name: state.pending.name, role: state.pending.role };
-      state.year = state.pending.year || "1ere";
+      if (state.pending.role === "admin" && profile.role !== "admin") {
+        return setMsg($("pendingMsg"), "لم يتم اعتماد صلاحية Admin بعد.", "warn");
+      }
+      state.user = {
+        id: profile.id,
+        email: profile.email,
+        name: profile.full_name || state.pending.name,
+        role: profile.role
+      };
+      state.year = profile.study_year || state.pending.year || "1ere";
       state.pending = null;
-      localStorage.removeItem("agodent_pending");
-      localStorage.setItem("agodent_user", JSON.stringify({ user: state.user, year: state.year }));
       render();
     });
 
     async function logoutAll() {
       if (sb) { try { await sb.auth.signOut(); } catch (_) {} }
-      localStorage.removeItem("agodent_user");
-      localStorage.removeItem("agodent_pending");
       state.user = null;
       state.pending = null;
       state.view = "home";
@@ -716,6 +785,7 @@
 
     $("btnLogout").addEventListener("click", logoutAll);
     $("btnPendingLogout").addEventListener("click", logoutAll);
+    $("btnRefreshProfiles").addEventListener("click", loadProfilesFromSupabase);
 
     $("studentSearch").addEventListener("input", renderStudentsList);
     $("btnBackToList").addEventListener("click", () => {
@@ -723,11 +793,10 @@
       $("admin-list").classList.remove("hidden");
     });
 
-    $("btnToggleVerify").addEventListener("click", () => {
-      const s = state.students.find((x) => x.id === state.selectedStudentId);
+    $("btnToggleVerify").addEventListener("click", async () => {
+      const s = state.students.find((x) => String(x.id) === String(state.selectedStudentId));
       if (!s) return;
-      s.verified = !s.verified;
-      setVerifiedForEmail(s.email, s.verified);
+      await window.updateProfileAccess(s.id, s.role || "student", !s.verified);
       openStudentDossier(s.id);
     });
 
@@ -737,29 +806,14 @@
     (async function init() {
       applyPoster();
       try { applyTheme(localStorage.getItem("agodent_theme") === "dark" ? "dark" : "light"); } catch (_) { applyTheme("light"); }
-
-      try {
-        const pending = JSON.parse(localStorage.getItem("agodent_pending") || "null");
-        const saved = JSON.parse(localStorage.getItem("agodent_user") || "null");
-        if (pending) state.pending = pending;
-        if (saved?.user) { state.user = saved.user; state.year = saved.year || "1ere"; }
-        if (sb) {
+      if (sb) {
+        try {
           const { data } = await sb.auth.getSession();
           if (data?.session?.user) {
-            const u = data.session.user;
-            const m = u.user_metadata || {};
-            const role = m.role === "admin" && isAdminAllowed(u.email, m) ? "admin" : "student";
-            const ok = checkAccountVerified({ email: u.email, email_confirmed_at: u.email_confirmed_at, meta: m }, role === "admin");
-            if (ok) {
-              state.user = { email: u.email, name: m.full_name || u.email.split("@")[0], role };
-              state.pending = null;
-            } else {
-              state.pending = { email: u.email, name: m.full_name || u.email.split("@")[0], role, year: m.study_year || "1ere" };
-              state.user = null;
-            }
+            await evaluateSessionUser(data.session.user, "student");
           }
-        }
-      } catch (_) {}
+        } catch (_) {}
+      }
       render();
     })();
   </script>
