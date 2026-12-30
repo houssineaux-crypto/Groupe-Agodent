@@ -12,7 +12,7 @@
       --red: #d91e36;
       --bg: #eef3fa;
       --glass: rgba(255, 255, 255, 0.76);
-      --glass-strong: rgba(255, 255, 255, 0.9);
+      --glass-strong: rgba(255, 255, 255, 0.92);
       --glass-border: rgba(255, 255, 255, 0.72);
       --text: #0f172a;
       --muted: #526071;
@@ -33,7 +33,7 @@
       --pill-border: rgba(255, 255, 255, 0.28);
       --bg-img-opacity: 0.14;
       --bg-img-filter: saturate(0.85) contrast(1.02);
-      --bg-overlay: linear-gradient(180deg, rgba(238, 243, 250, 0.76), rgba(238, 243, 250, 0.92));
+      --bg-overlay: linear-gradient(180deg, rgba(238, 243, 250, 0.76), rgba(238, 243, 250, 0.93));
     }
 
     html[data-theme="dark"] {
@@ -41,14 +41,14 @@
       --navy-2: #050c1d;
       --red: #f43f5e;
       --bg: #050a14;
-      --glass: rgba(15, 23, 42, 0.72);
-      --glass-strong: rgba(11, 18, 34, 0.9);
+      --glass: rgba(15, 23, 42, 0.74);
+      --glass-strong: rgba(11, 18, 34, 0.92);
       --glass-border: rgba(148, 163, 184, 0.24);
       --text: #f1f5f9;
       --muted: #94a3b8;
       --border: rgba(148, 163, 184, 0.18);
       --soft: rgba(30, 41, 59, 0.68);
-      --empty-bg: rgba(9, 15, 30, 0.72);
+      --empty-bg: rgba(9, 15, 30, 0.74);
       --empty-border: rgba(148, 163, 184, 0.3);
       --badge-bg: rgba(59, 130, 246, 0.2);
       --badge-text: #93c5fd;
@@ -63,7 +63,7 @@
       --pill-border: rgba(148, 163, 184, 0.3);
       --bg-img-opacity: 0.11;
       --bg-img-filter: brightness(0.45) contrast(1.15) saturate(0.75);
-      --bg-overlay: linear-gradient(180deg, rgba(5, 10, 20, 0.8), rgba(5, 10, 20, 0.94));
+      --bg-overlay: linear-gradient(180deg, rgba(5, 10, 20, 0.8), rgba(5, 10, 20, 0.95));
     }
 
     * {
@@ -77,9 +77,21 @@
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 96px;
+      padding-bottom: 98px;
       position: relative;
       overflow-x: hidden;
+    }
+
+    /* شريط تقدم التمرير الاحترافي */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--red), #60a5fa, #34d399);
+      z-index: 60;
+      pointer-events: none;
     }
 
     .bg-poster {
@@ -148,16 +160,42 @@
 
     .user-pill {
       background: var(--pill-bg); border: 1px solid var(--pill-border); backdrop-filter: blur(10px);
-      color: #fff; padding: 4px 6px 4px 10px; border-radius: 999px; font-size: 11px;
-      display: flex; align-items: center; gap: 6px; max-width: 175px;
+      color: #fff; padding: 3px 6px 3px 8px; border-radius: 999px; font-size: 11px;
+      display: flex; align-items: center; gap: 6px; max-width: 190px;
     }
-    .user-pill-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 98px; font-weight: 700; }
+    .avatar-mini {
+      width: 24px; height: 24px; border-radius: 999px; object-fit: cover;
+      border: 1px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.2);
+      display: grid; place-items: center; font-size: 10px; font-weight: 800; flex-shrink: 0;
+    }
+    .user-pill-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 92px; font-weight: 700; }
     .btn-logout-sm {
       width: auto; padding: 4px 8px; border-radius: 999px; font-size: 10px;
       background: rgba(255, 255, 255, 0.2); color: #fff; border: 1px solid rgba(255, 255, 255, 0.25);
     }
 
     main { max-width: 980px; margin: -8px auto 0; padding: 0 14px; }
+
+    /* أنيميشن التنقل بين البوابات والتبويبات */
+    @keyframes portalEnter {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.988);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .portal-anim {
+      animation: portalEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .portal-anim { animation: none; }
+    }
+
     .card {
       background: var(--glass);
       backdrop-filter: blur(18px);
@@ -184,6 +222,7 @@
     }
     input, select { background: var(--empty-bg); color: var(--text); }
     button { background: linear-gradient(135deg, var(--red), #be123c); color: #fff; border: none; font-weight: 700; cursor: pointer; }
+    button:active { transform: scale(0.985); }
     button.navy { background: linear-gradient(135deg, var(--navy), #1e40af); }
     button.ghost { background: var(--soft); color: var(--text); border: 1px solid var(--glass-border); }
 
@@ -231,6 +270,45 @@
     .status.warn { background: var(--warn-bg); color: var(--warn); }
     .hidden { display: none !important; }
 
+    /* Drawer جانبي لثلاث شرطات */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.52);
+      backdrop-filter: blur(4px); z-index: 45;
+    }
+    .drawer {
+      position: fixed; top: 0; bottom: 0; width: min(340px, 88vw);
+      background: var(--glass-strong); backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border); box-shadow: var(--shadow);
+      z-index: 50; padding: 18px 16px; overflow-y: auto;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html[dir="rtl"] .drawer { right: 0; transform: translateX(100%); }
+    html[dir="rtl"] .drawer.open { transform: translateX(0); }
+    html[dir="ltr"] .drawer { left: 0; transform: translateX(-100%); }
+    html[dir="ltr"] .drawer.open { transform: translateX(0); }
+
+    .drawer-item {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 14px; border-radius: 14px; background: var(--soft);
+      color: var(--text); border: 1px solid var(--glass-border); margin-bottom: 8px; font-size: 14px;
+    }
+
+    .avatar-preview {
+      width: 78px; height: 78px; border-radius: 22px; object-fit: cover;
+      border: 2px solid var(--glass-border); background: var(--empty-bg);
+      display: grid; place-items: center; font-weight: 900; font-size: 22px; color: var(--navy);
+    }
+
+    /* Command Palette */
+    .cmd-modal {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.6);
+      backdrop-filter: blur(6px); z-index: 55; display: grid; place-items: start center; padding: 70px 14px 14px;
+    }
+    .cmd-box {
+      width: 100%; max-width: 520px; background: var(--glass-strong);
+      border: 1px solid var(--glass-border); border-radius: 20px; padding: 14px; box-shadow: var(--shadow);
+    }
+
     .bottom-nav {
       position: fixed; bottom: 10px; left: 12px; right: 12px; max-width: 980px; margin: 0 auto;
       background: var(--glass-strong); backdrop-filter: blur(18px); border: 1px solid var(--glass-border);
@@ -246,6 +324,7 @@
   </style>
 </head>
 <body>
+  <div id="scrollProgress" class="scroll-progress"></div>
   <div id="bgPoster" class="bg-poster"></div>
   <div class="bg-poster-overlay"></div>
 
@@ -255,11 +334,15 @@
         <div class="logo-dot">GA</div>
         <div style="min-width:0;">
           <div class="brand-title">GROUPE AGODENT</div>
-          <div class="brand-sub">Prothèse Dentaire</div>
+          <div class="brand-sub" data-i18n="brandSub">Prothèse Dentaire</div>
         </div>
       </div>
 
       <div class="top-actions">
+        <button id="btnMenu" class="glass-icon-btn" type="button" aria-label="القائمة" title="القائمة">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+
         <button id="btnTheme" class="glass-icon-btn" type="button" aria-label="تبديل الوضع الليلي والنهاري" title="Dark / Light Mode">
           <svg id="iconMoon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z" /></svg>
           <svg id="iconSun" class="hidden" viewBox="0 0 24 24">
@@ -269,19 +352,57 @@
         </button>
 
         <div id="userPill" class="user-pill hidden">
+          <span id="pillAvatar" class="avatar-mini">GA</span>
           <span id="pillName" class="user-pill-name">طالب</span>
-          <button id="btnLogout" class="btn-logout-sm" type="button">خروج</button>
+          <button id="btnLogout" class="btn-logout-sm" type="button" data-i18n="logout">خروج</button>
         </div>
       </div>
     </div>
   </header>
 
+  <!-- القائمة الجانبية (☰) -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+  <aside id="sideDrawer" class="drawer" aria-label="القائمة الجانبية">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <strong style="font-size:16px;" data-i18n="menuTitle">القائمة</strong>
+      <button id="btnCloseDrawer" class="ghost" style="width:auto;padding:6px 12px;" type="button">✕</button>
+    </div>
+
+    <button class="drawer-item" data-drawer-action="settings" type="button">
+      <span data-i18n="settings">⚙️ الإعدادات</span>
+      <span>›</span>
+    </button>
+    <button class="drawer-item" data-drawer-action="favorites" type="button">
+      <span data-i18n="favorites">⭐ الدروس المفضلة</span>
+      <span id="favCountBadge" class="badge">0</span>
+    </button>
+    <button class="drawer-item" data-drawer-action="lang" type="button">
+      <span data-i18n="language">🌐 تغيير اللغة</span>
+      <span id="langBadge" class="badge">العربية</span>
+    </button>
+    <button class="drawer-item" data-drawer-action="cmd" type="button">
+      <span data-i18n="quickSearch">⚡ انتقال سريع</span>
+      <span class="badge">Ctrl+K</span>
+    </button>
+  </aside>
+
+  <!-- Command Palette -->
+  <div id="cmdModal" class="cmd-modal hidden">
+    <div class="cmd-box">
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;">
+        <input id="cmdInput" type="search" placeholder="ابحث عن بوابة أو تبويب..." />
+        <button id="btnCloseCmd" class="ghost" style="width:auto;" type="button">✕</button>
+      </div>
+      <div id="cmdResults"></div>
+    </div>
+  </div>
+
   <main>
     <!-- Auth -->
-    <section id="authCard" class="card">
+    <section id="authCard" class="card portal-anim">
       <div class="role-switch">
-        <button id="roleStudent" class="role-btn active" type="button">تسجيل دخول الطالب</button>
-        <button id="roleAdmin" class="role-btn" type="button">تسجيل دخول إداري (Admin)</button>
+        <button id="roleStudent" class="role-btn active" type="button" data-i18n="roleStudent">تسجيل دخول الطالب</button>
+        <button id="roleAdmin" class="role-btn" type="button" data-i18n="roleAdmin">تسجيل دخول إداري (Admin)</button>
       </div>
 
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -290,8 +411,8 @@
           <p id="authDesc" style="margin:4px 0 0;color:var(--muted);font-size:13px;">دخل الاسم والجيمايل والرمز؛ ولن يُفتح السيت إلا بعد التحقق من الحساب.</p>
         </div>
         <div id="studentModeChips" style="display:flex;gap:6px;">
-          <button id="tabLogin" class="chip active" type="button">دخول</button>
-          <button id="tabSignup" class="chip" type="button">حساب جديد</button>
+          <button id="tabLogin" class="chip active" type="button" data-i18n="login">دخول</button>
+          <button id="tabSignup" class="chip" type="button" data-i18n="signup">حساب جديد</button>
         </div>
       </div>
 
@@ -305,11 +426,11 @@
           <input id="inpEmail" type="email" required placeholder="student@gmail.com" />
         </div>
         <div>
-          <label>كلمة السر</label>
+          <label data-i18n="password">كلمة السر</label>
           <input id="inpPass" type="password" required minlength="6" placeholder="••••••••" />
         </div>
         <div id="fieldYear">
-          <label>السنة الدراسية</label>
+          <label data-i18n="studyYear">السنة الدراسية</label>
           <select id="inpYear">
             <option value="1ere">1ère année</option>
             <option value="2eme">2ème année</option>
@@ -324,7 +445,7 @@
     </section>
 
     <!-- Pending verification -->
-    <section id="pendingCard" class="card hidden">
+    <section id="pendingCard" class="card portal-anim hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <h2 style="margin:0;">⏳ جاري التحقق من الحساب</h2>
         <span id="pendingRoleBadge" class="badge warn">بانتظار التحقق</span>
@@ -339,58 +460,81 @@
 
     <!-- Student App -->
     <section id="studentApp" class="hidden">
-      <div id="view-home" class="card">
+      <div id="view-home" class="card portal-anim">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
           <div>
-            <h2 style="margin:0;">مرحباً، <span id="homeName">طالب</span></h2>
-            <p style="margin:4px 0 0;color:var(--muted);font-size:13px;">السنة المختارة: <strong id="homeYearLabel">1ère année</strong></p>
+            <h2 style="margin:0;"><span data-i18n="welcome">مرحباً</span>، <span id="homeName">طالب</span></h2>
+            <p style="margin:4px 0 0;color:var(--muted);font-size:13px;"><span data-i18n="selectedYear">السنة المختارة</span>: <strong id="homeYearLabel">1ère année</strong></p>
           </div>
-          <span class="badge ok">تم التحقق ✓</span>
+          <span class="badge ok">✓ Verified</span>
         </div>
         <div class="chips" id="yearPicker" style="margin-top:14px;">
           <button class="chip" data-year="1ere" type="button">1ère année</button>
           <button class="chip" data-year="2eme" type="button">2ème année</button>
           <button class="chip" data-year="3eme" type="button">3ème année</button>
         </div>
-        <div class="empty-box" style="margin-top:10px;">الصفحة الرئيسية جاهزة — غادي نزيدو فيها الأقسام من بعد.</div>
+        <div class="empty-box" style="margin-top:10px;" data-i18n="homeReady">الصفحة الرئيسية جاهزة — غادي نزيدو فيها الأقسام من بعد.</div>
       </div>
 
-      <div id="view-courses" class="card hidden">
+      <div id="view-courses" class="card portal-anim hidden">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <h2 style="margin:0;">الدروس</h2>
+          <h2 style="margin:0;" data-i18n="courses">الدروس</h2>
           <span id="coursesYearBadge" class="badge">1ère année</span>
         </div>
-        <div class="empty-box" style="margin-top:12px;">لا توجد دروس مضافة حالياً.</div>
+        <div class="empty-box" style="margin-top:12px;" data-i18n="noCourses">لا توجد دروس مضافة حالياً.</div>
       </div>
 
-      <div id="view-quiz" class="card hidden">
-        <h2 style="margin:0 0 10px;">التدريب</h2>
-        <div class="empty-box">لا توجد تمارين أو أسئلة مضافة حالياً.</div>
+      <div id="view-quiz" class="card portal-anim hidden">
+        <h2 style="margin:0 0 10px;" data-i18n="quiz">التدريب</h2>
+        <div class="empty-box" data-i18n="noQuiz">لا توجد تمارين أو أسئلة مضافة حالياً.</div>
       </div>
 
-      <div id="view-grades" class="card hidden">
-        <h2 style="margin:0 0 10px;">النقط</h2>
-        <div class="empty-box">لا توجد نقط مضافة حالياً.</div>
+      <div id="view-grades" class="card portal-anim hidden">
+        <h2 style="margin:0 0 10px;" data-i18n="grades">النقط</h2>
+        <div class="empty-box" data-i18n="noGrades">لا توجد نقط مضافة حالياً.</div>
       </div>
 
-      <div id="view-profile" class="card hidden">
-        <h2 style="margin:0 0 10px;">حسابي</h2>
+      <div id="view-profile" class="card portal-anim hidden">
+        <h2 style="margin:0 0 10px;" data-i18n="profile">حسابي</h2>
         <div class="empty-box">
           <div id="profileName" style="font-weight:700;color:var(--text);">—</div>
           <div id="profileEmail" style="margin-top:4px;">—</div>
         </div>
       </div>
+
+      <!-- الإعدادات -->
+      <div id="view-settings" class="card portal-anim hidden">
+        <h2 style="margin:0 0 12px;" data-i18n="settings">⚙️ الإعدادات</h2>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+          <div id="settingsAvatarPreview" class="avatar-preview">GA</div>
+          <div style="flex:1;min-width:200px;">
+            <label data-i18n="changeAvatar">تغيير صورة الحساب</label>
+            <input id="inpAvatarFile" type="file" accept="image/*" />
+            <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+              <button id="btnRemoveAvatar" class="ghost" style="width:auto;" type="button" data-i18n="removeAvatar">إزالة الصورة</button>
+            </div>
+          </div>
+        </div>
+        <div id="settingsMsg" class="status"></div>
+      </div>
+
+      <!-- المفضلة -->
+      <div id="view-favorites" class="card portal-anim hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <h2 style="margin:0;" data-i18n="favorites">⭐ الدروس المفضلة</h2>
+          <button id="btnAddSampleFav" class="navy" style="width:auto;padding:8px 14px;font-size:12px;" type="button">+ إضافة عنصر للمفضلة</button>
+        </div>
+        <div id="favoritesList" style="margin-top:12px;"></div>
+      </div>
     </section>
 
     <!-- Admin App -->
     <section id="adminApp" class="hidden">
-      <div id="admin-requests" class="card">
+      <div id="admin-requests" class="card portal-anim">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
           <div>
             <h2 style="margin:0;">طلبات التحقق وإدارة الصلاحيات</h2>
-            <p style="margin:4px 0 0;color:var(--muted);font-size:13px;">
-              اقبل الطلبة أو الإداريين مباشرة من هنا دون الرجوع إلى Supabase أو GitHub.
-            </p>
+            <p style="margin:4px 0 0;color:var(--muted);font-size:13px;">اقبل الطلبة أو الإداريين مباشرة من هنا دون الرجوع إلى Supabase أو GitHub.</p>
           </div>
           <button id="btnRefreshProfiles" class="ghost" style="width:auto;" type="button">تحديث اللائحة</button>
         </div>
@@ -398,7 +542,7 @@
         <div id="pendingAdminList" style="margin-top:12px;"></div>
       </div>
 
-      <div id="admin-list" class="card">
+      <div id="admin-list" class="card portal-anim">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
           <div>
             <h2 style="margin:0;">ملفات الطلبة (الإدارة)</h2>
@@ -410,7 +554,7 @@
         <div id="studentsList" style="margin-top:12px;"></div>
       </div>
 
-      <div id="admin-dossier" class="card hidden">
+      <div id="admin-dossier" class="card portal-anim hidden">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
           <h2 id="dossierTitle" style="margin:0;">ملف الطالب</h2>
           <button id="btnBackToList" class="ghost" style="width:auto;" type="button">← رجوع للائحة</button>
@@ -418,17 +562,18 @@
         <div id="dossierContent" class="dossier-grid"></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
           <button id="btnToggleVerify" class="navy" style="width:auto;" type="button">تبديل حالة التحقق</button>
+          <button id="btnCopyDossier" class="ghost" style="width:auto;" type="button">نسخ معلومات الملف</button>
         </div>
       </div>
     </section>
   </main>
 
   <nav id="bottomNav" class="bottom-nav hidden">
-    <button class="nav-btn active" data-view="home" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></span><span>الرئيسية</span></button>
-    <button class="nav-btn" data-view="courses" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z"/></svg></span><span>الدروس</span></button>
-    <button class="nav-btn" data-view="quiz" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2h6c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg></span><span>التدريب</span></button>
-    <button class="nav-btn" data-view="grades" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M12 20V4M20 20v-7"/></svg></span><span>النقط</span></button>
-    <button class="nav-btn" data-view="profile" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>حسابي</span></button>
+    <button class="nav-btn active" data-view="home" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></span><span data-i18n="home">الرئيسية</span></button>
+    <button class="nav-btn" data-view="courses" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z"/></svg></span><span data-i18n="courses">الدروس</span></button>
+    <button class="nav-btn" data-view="quiz" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2h6c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg></span><span data-i18n="quiz">التدريب</span></button>
+    <button class="nav-btn" data-view="grades" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M12 20V4M20 20v-7"/></svg></span><span data-i18n="grades">النقط</span></button>
+    <button class="nav-btn" data-view="profile" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span data-i18n="profile">حسابي</span></button>
   </nav>
 
   <script>
@@ -440,6 +585,29 @@
       "groupagodon@gmail.com",
       "houssineaux@gmail.com"
     ];
+
+    const I18N = {
+      ar: {
+        brandSub: "Prothèse Dentaire", logout: "خروج", menuTitle: "القائمة",
+        settings: "⚙️ الإعدادات", favorites: "⭐ الدروس المفضلة", language: "🌐 تغيير اللغة",
+        quickSearch: "⚡ انتقال سريع", roleStudent: "تسجيل دخول الطالب", roleAdmin: "تسجيل دخول إداري (Admin)",
+        login: "دخول", signup: "حساب جديد", password: "كلمة السر", studyYear: "السنة الدراسية",
+        welcome: "مرحباً", selectedYear: "السنة المختارة", homeReady: "الصفحة الرئيسية جاهزة — غادي نزيدو فيها الأقسام من بعد.",
+        home: "الرئيسية", courses: "الدروس", quiz: "التدريب", grades: "النقط", profile: "حسابي",
+        noCourses: "لا توجد دروس مضافة حالياً.", noQuiz: "لا توجد تمارين أو أسئلة مضافة حالياً.",
+        noGrades: "لا توجد نقط مضافة حالياً.", changeAvatar: "تغيير صورة الحساب", removeAvatar: "إزالة الصورة"
+      },
+      fr: {
+        brandSub: "Prothèse Dentaire", logout: "Déconnexion", menuTitle: "Menu",
+        settings: "⚙️ Paramètres", favorites: "⭐ Cours favoris", language: "🌐 Langue",
+        quickSearch: "⚡ Recherche rapide", roleStudent: "Connexion Étudiant", roleAdmin: "Connexion Admin",
+        login: "Connexion", signup: "Inscription", password: "Mot de passe", studyYear: "Année d'étude",
+        welcome: "Bienvenue", selectedYear: "Année choisie", homeReady: "Accueil prêt — les modules seront ajoutés ensuite.",
+        home: "Accueil", courses: "Cours", quiz: "Quiz", grades: "Notes", profile: "Profil",
+        noCourses: "Aucun cours disponible pour le moment.", noQuiz: "Aucun quiz disponible pour le moment.",
+        noGrades: "Aucune note disponible pour le moment.", changeAvatar: "Changer la photo de profil", removeAvatar: "Supprimer la photo"
+      }
+    };
 
     let sb = null;
     try {
@@ -454,6 +622,9 @@
       year: "1ere",
       view: "home",
       theme: "light",
+      lang: "ar",
+      avatar: "",
+      favorites: [],
       students: [],
       selectedStudentId: null
     };
@@ -473,13 +644,64 @@
       try { localStorage.setItem("agodent_theme", next); } catch (_) {}
     }
 
+    function applyLang(lang) {
+      const next = lang === "fr" ? "fr" : "ar";
+      state.lang = next;
+      document.documentElement.lang = next;
+      document.documentElement.dir = next === "fr" ? "ltr" : "rtl";
+      $("langBadge").textContent = next === "fr" ? "Français" : "العربية";
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.dataset.i18n;
+        if (I18N[next][key]) el.textContent = I18N[next][key];
+      });
+      try { localStorage.setItem("agodent_lang", next); } catch (_) {}
+    }
+
+    function renderAvatar() {
+      const label = (state.user?.name || state.user?.email || "GA").slice(0, 2).toUpperCase();
+      const applyTo = (el) => {
+        if (!el) return;
+        if (state.avatar) {
+          el.innerHTML = `<img src="${state.avatar}" alt="avatar" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;" />`;
+        } else {
+          el.textContent = label;
+        }
+      };
+      applyTo($("pillAvatar"));
+      applyTo($("settingsAvatarPreview"));
+    }
+
+    function renderFavorites() {
+      $("favCountBadge").textContent = String(state.favorites.length);
+      const box = $("favoritesList");
+      if (!box) return;
+      if (!state.favorites.length) {
+        box.innerHTML = `<div class="empty-box">لا توجد دروس مفضلة حالياً.</div>`;
+        return;
+      }
+      box.innerHTML = state.favorites.map((item, i) => `
+        <div class="student-row" style="cursor:default;">
+          <div>
+            <strong>${item.title}</strong>
+            <div class="student-meta">${item.year}</div>
+          </div>
+          <button class="ghost" style="width:auto;padding:6px 10px;font-size:12px;" onclick="removeFavorite(${i})">حذف</button>
+        </div>
+      `).join("");
+    }
+
+    window.removeFavorite = function (idx) {
+      state.favorites.splice(idx, 1);
+      try { localStorage.setItem("agodent_favorites", JSON.stringify(state.favorites)); } catch (_) {}
+      renderFavorites();
+    };
+
     function setMsg(el, text, type = "ok") {
       el.textContent = text;
       el.className = `status show ${type}`;
     }
 
     function normalizeEmail(e) { return (e || "").trim().toLowerCase(); }
-
     function isAdminAllowed(email, meta = {}) {
       const em = normalizeEmail(email);
       return ALLOWED_ADMIN_EMAILS.map(normalizeEmail).includes(em) || meta.role === "admin";
@@ -535,12 +757,8 @@
     function renderStudentsList() {
       const q = normalizeEmail($("studentSearch").value);
       const list = state.students.filter((s) =>
-        !q ||
-        normalizeEmail(s.name).includes(q) ||
-        normalizeEmail(s.section).includes(q) ||
-        normalizeEmail(s.code).includes(q)
+        !q || normalizeEmail(s.name).includes(q) || normalizeEmail(s.section).includes(q) || normalizeEmail(s.code).includes(q)
       );
-
       $("studentsList").innerHTML = list.length
         ? list.map((s, idx) => `
           <button class="student-row" data-id="${s.id}" type="button">
@@ -563,7 +781,6 @@
       if (!s) return;
       state.selectedStudentId = s.id;
       const rank = state.students.findIndex((x) => String(x.id) === String(id)) + 1;
-
       $("dossierTitle").textContent = `ملف ${s.name}`;
       $("dossierContent").innerHTML = `
         <div class="dossier-box"><small>الاسم الكامل</small><strong>${s.name}</strong></div>
@@ -579,30 +796,20 @@
     async function loadProfilesFromSupabase() {
       const container = $("pendingAdminList");
       const msg = $("adminRequestsMsg");
-      if (!sb) {
-        container.innerHTML = `<div class="empty-box">Supabase غير متصل.</div>`;
-        return;
-      }
-
+      if (!sb) return;
       container.innerHTML = `<div class="empty-box">جاري جلب الحسابات...</div>`;
-      const { data, error } = await sb
-        .from("profiles")
-        .select("*")
-        .order("created_at", { ascending: false });
-
+      const { data, error } = await sb.from("profiles").select("*").order("created_at", { ascending: false });
       if (error) {
         setMsg(msg, "خطأ في جلب الحسابات: " + error.message, "err");
         container.innerHTML = "";
         return;
       }
-
-      if (!data || !data.length) {
+      if (!data?.length) {
         container.innerHTML = `<div class="empty-box">لا توجد حسابات مسجلة حالياً.</div>`;
         state.students = [];
         renderStudentsList();
         return;
       }
-
       state.students = data.map((p, idx) => ({
         id: p.id,
         code: p.student_code || `AGD-${String(idx + 1).padStart(3, "0")}`,
@@ -613,7 +820,6 @@
         role: p.role || "student"
       }));
       renderStudentsList();
-
       container.innerHTML = data.map((p) => `
         <div class="student-row" style="flex-wrap:wrap;cursor:default;">
           <div style="min-width:180px;flex:1;">
@@ -621,12 +827,9 @@
             <div class="student-meta">${p.email} • الدور: <b>${p.role}</b> • ${p.verified ? "متحقق ✓" : "معلّق ⏳"}</div>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="navy" style="width:auto;padding:7px 12px;font-size:12px;"
-              onclick="updateProfileAccess('${p.id}', 'admin', true)">قبول كـ Admin</button>
-            <button class="ghost" style="width:auto;padding:7px 12px;font-size:12px;"
-              onclick="updateProfileAccess('${p.id}', 'student', true)">قبول كطالب</button>
-            <button style="width:auto;padding:7px 12px;font-size:12px;"
-              onclick="updateProfileAccess('${p.id}', '${p.role}', false)">تعليق</button>
+            <button class="navy" style="width:auto;padding:7px 12px;font-size:12px;" onclick="updateProfileAccess('${p.id}', 'admin', true)">قبول كـ Admin</button>
+            <button class="ghost" style="width:auto;padding:7px 12px;font-size:12px;" onclick="updateProfileAccess('${p.id}', 'student', true)">قبول كطالب</button>
+            <button style="width:auto;padding:7px 12px;font-size:12px;" onclick="updateProfileAccess('${p.id}', '${p.role}', false)">تعليق</button>
           </div>
         </div>
       `).join("");
@@ -635,19 +838,9 @@
     window.updateProfileAccess = async function (profileId, newRole, isVerified) {
       const msg = $("adminRequestsMsg");
       if (!sb) return;
-      const { error } = await sb
-        .from("profiles")
-        .update({ role: newRole, verified: isVerified })
-        .eq("id", profileId);
-
-      if (error) {
-        return setMsg(msg, "تعذر التحديث: " + error.message, "err");
-      }
-      setMsg(
-        msg,
-        isVerified ? `تم التفعيل بنجاح كـ ${newRole === "admin" ? "Admin" : "طالب"} ✓` : "تم تعليق الحساب.",
-        "ok"
-      );
+      const { error } = await sb.from("profiles").update({ role: newRole, verified: isVerified }).eq("id", profileId);
+      if (error) return setMsg(msg, "تعذر التحديث: " + error.message, "err");
+      setMsg(msg, isVerified ? `تم التفعيل بنجاح كـ ${newRole === "admin" ? "Admin" : "طالب"} ✓` : "تم تعليق الحساب.", "ok");
       await loadProfilesFromSupabase();
     };
 
@@ -662,20 +855,19 @@
       $("bottomNav").classList.toggle("hidden", !authed || state.user.role === "admin");
       $("userPill").classList.toggle("hidden", !authed && !hasPending);
 
+      renderAvatar();
+      renderFavorites();
+
       if (hasPending) {
         $("pillName").textContent = state.pending.name || state.pending.email;
         $("pendingRoleBadge").textContent = state.pending.role === "admin" ? "إدارة — بانتظار التحقق" : "طالب — بانتظار التحقق";
-        $("pendingText").textContent =
-          state.pending.role === "admin"
-            ? `الحساب (${state.pending.email}) لم يتم التحقق من صلاحيته الإدارية بعد. يجب اعتماد البريد أولاً لفتح لوحة الإدارة.`
-            : `تم تسجيل طلب التحقق للحساب (${state.pending.email}) باسم (${state.pending.name}). المرجو انتظار التحقق من الإدارة قبل الدخول.`;
+        $("pendingText").textContent = state.pending.role === "admin"
+          ? `الحساب (${state.pending.email}) لم يتم التحقق من صلاحيته الإدارية بعد.`
+          : `تم تسجيل طلب التحقق للحساب (${state.pending.email}) باسم (${state.pending.name}).`;
         return;
       }
 
-      if (!authed) {
-        syncAuthUI();
-        return;
-      }
+      if (!authed) return syncAuthUI();
 
       const label = state.user.name || state.user.email;
       $("pillName").textContent = label;
@@ -693,7 +885,17 @@
 
       document.querySelectorAll("#yearPicker .chip").forEach((b) => b.classList.toggle("active", b.dataset.year === state.year));
       document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === state.view));
-      ["home", "courses", "quiz", "grades", "profile"].forEach((v) => $("view-" + v).classList.toggle("hidden", state.view !== v));
+      ["home", "courses", "quiz", "grades", "profile", "settings", "favorites"].forEach((v) => {
+        const el = $("view-" + v);
+        if (!el) return;
+        const show = state.view === v;
+        el.classList.toggle("hidden", !show);
+        if (show) {
+          el.classList.remove("portal-anim");
+          void el.offsetWidth;
+          el.classList.add("portal-anim");
+        }
+      });
     }
 
     async function evaluateSessionUser(authUser, requestedRole, fallbackName, fallbackYear) {
@@ -703,22 +905,98 @@
       const name = profile?.full_name || fallbackName || authUser.user_metadata?.full_name || authUser.email.split("@")[0];
       const year = profile?.study_year || fallbackYear || authUser.user_metadata?.study_year || "1ere";
 
-      if (requestedRole === "admin" && (role !== "admin" || !verified)) {
-        state.pending = { id: authUser.id, email: authUser.email, name, role: "admin", year };
+      if ((requestedRole === "admin" && (role !== "admin" || !verified)) || !verified) {
+        state.pending = { id: authUser.id, email: authUser.email, name, role: requestedRole === "admin" ? "admin" : role, year };
         state.user = null;
         return;
       }
-
-      if (!verified) {
-        state.pending = { id: authUser.id, email: authUser.email, name, role, year };
-        state.user = null;
-        return;
-      }
-
       state.pending = null;
       state.user = { id: authUser.id, email: authUser.email, name, role };
       state.year = year;
     }
+
+    // Drawer & Command Palette
+    function toggleDrawer(open) {
+      $("sideDrawer").classList.toggle("open", open);
+      $("drawerBackdrop").classList.toggle("hidden", !open);
+    }
+    $("btnMenu").addEventListener("click", () => toggleDrawer(true));
+    $("btnCloseDrawer").addEventListener("click", () => toggleDrawer(false));
+    $("drawerBackdrop").addEventListener("click", () => toggleDrawer(false));
+
+    function openCmd(open) {
+      $("cmdModal").classList.toggle("hidden", !open);
+      if (open) { $("cmdInput").value = ""; renderCmd(""); $("cmdInput").focus(); }
+    }
+    function renderCmd(q) {
+      const items = [
+        { label: "الرئيسية", view: "home" },
+        { label: "الدروس", view: "courses" },
+        { label: "التدريب", view: "quiz" },
+        { label: "النقط", view: "grades" },
+        { label: "حسابي", view: "profile" },
+        { label: "الإعدادات", view: "settings" },
+        { label: "الدروس المفضلة", view: "favorites" }
+      ].filter((x) => !q || x.label.includes(q));
+      $("cmdResults").innerHTML = items.map((x) =>
+        `<button class="drawer-item" type="button" onclick="jumpCmd('${x.view}')"><span>${x.label}</span><span>↵</span></button>`
+      ).join("");
+    }
+    window.jumpCmd = function (view) {
+      state.view = view;
+      openCmd(false);
+      render();
+    };
+    $("btnCloseCmd").addEventListener("click", () => openCmd(false));
+    $("cmdInput").addEventListener("input", (e) => renderCmd(e.target.value.trim()));
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openCmd(true); }
+      if (e.key === "Escape") { toggleDrawer(false); openCmd(false); }
+    });
+
+    document.querySelectorAll("[data-drawer-action]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const act = btn.dataset.drawerAction;
+        toggleDrawer(false);
+        if (act === "settings") { state.view = "settings"; render(); }
+        if (act === "favorites") { state.view = "favorites"; render(); }
+        if (act === "lang") { applyLang(state.lang === "ar" ? "fr" : "ar"); }
+        if (act === "cmd") { openCmd(true); }
+      });
+    });
+
+    // Avatar upload
+    $("inpAvatarFile").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.avatar = String(reader.result || "");
+        try { localStorage.setItem("agodent_avatar", state.avatar); } catch (_) {}
+        renderAvatar();
+        setMsg($("settingsMsg"), "تم تحديث صورة الحساب ✓", "ok");
+      };
+      reader.readAsDataURL(file);
+    });
+    $("btnRemoveAvatar").addEventListener("click", () => {
+      state.avatar = "";
+      try { localStorage.removeItem("agodent_avatar"); } catch (_) {}
+      renderAvatar();
+      setMsg($("settingsMsg"), "تمت إزالة الصورة.", "ok");
+    });
+
+    $("btnAddSampleFav").addEventListener("click", () => {
+      state.favorites.push({ title: `درس ${state.year} — Prothèse Dentaire #${state.favorites.length + 1}`, year: state.year });
+      try { localStorage.setItem("agodent_favorites", JSON.stringify(state.favorites)); } catch (_) {}
+      renderFavorites();
+    });
+
+    // Scroll progress
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      $("scrollProgress").style.width = max > 0 ? `${(h.scrollTop / max) * 100}%` : "0%";
+    }, { passive: true });
 
     $("btnTheme").addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
     $("roleStudent").addEventListener("click", () => { state.role = "student"; syncAuthUI(); });
@@ -733,20 +1011,16 @@
       const password = $("inpPass").value;
       const year = $("inpYear").value || "1ere";
       const msg = $("authMsg");
-
       if (!sb) return setMsg(msg, "Supabase غير متاح.", "err");
 
       if (state.role === "student" && state.mode === "signup") {
         const { data, error } = await sb.auth.signUp({
-          email,
-          password,
-          options: { data: { full_name: name, study_year: year, role: "student" } }
+          email, password, options: { data: { full_name: name, study_year: year, role: "student" } }
         });
         if (error) return setMsg(msg, error.message, "err");
         if (!data?.user) return setMsg(msg, "تعذر إنشاء الحساب.", "err");
         await evaluateSessionUser(data.user, "student", name, year);
-        render();
-        return;
+        return render();
       }
 
       const { data, error } = await sb.auth.signInWithPassword({ email, password });
@@ -758,18 +1032,9 @@
     $("btnRecheck").addEventListener("click", async () => {
       if (!state.pending || !sb) return;
       const profile = await fetchProfile(state.pending.id, state.pending.email);
-      if (!profile || !profile.verified) {
-        return setMsg($("pendingMsg"), "مازال التحقق لم يكتمل بعد.", "warn");
-      }
-      if (state.pending.role === "admin" && profile.role !== "admin") {
-        return setMsg($("pendingMsg"), "لم يتم اعتماد صلاحية Admin بعد.", "warn");
-      }
-      state.user = {
-        id: profile.id,
-        email: profile.email,
-        name: profile.full_name || state.pending.name,
-        role: profile.role
-      };
+      if (!profile || !profile.verified) return setMsg($("pendingMsg"), "مازال التحقق لم يكتمل بعد.", "warn");
+      if (state.pending.role === "admin" && profile.role !== "admin") return setMsg($("pendingMsg"), "لم يتم اعتماد صلاحية Admin بعد.", "warn");
+      state.user = { id: profile.id, email: profile.email, name: profile.full_name || state.pending.name, role: profile.role };
       state.year = profile.study_year || state.pending.year || "1ere";
       state.pending = null;
       render();
@@ -777,27 +1042,25 @@
 
     async function logoutAll() {
       if (sb) { try { await sb.auth.signOut(); } catch (_) {} }
-      state.user = null;
-      state.pending = null;
-      state.view = "home";
+      state.user = null; state.pending = null; state.view = "home";
       render();
     }
-
     $("btnLogout").addEventListener("click", logoutAll);
     $("btnPendingLogout").addEventListener("click", logoutAll);
     $("btnRefreshProfiles").addEventListener("click", loadProfilesFromSupabase);
 
     $("studentSearch").addEventListener("input", renderStudentsList);
-    $("btnBackToList").addEventListener("click", () => {
-      $("admin-dossier").classList.add("hidden");
-      $("admin-list").classList.remove("hidden");
-    });
-
+    $("btnBackToList").addEventListener("click", () => { $("admin-dossier").classList.add("hidden"); $("admin-list").classList.remove("hidden"); });
     $("btnToggleVerify").addEventListener("click", async () => {
       const s = state.students.find((x) => String(x.id) === String(state.selectedStudentId));
       if (!s) return;
       await window.updateProfileAccess(s.id, s.role || "student", !s.verified);
       openStudentDossier(s.id);
+    });
+    $("btnCopyDossier").addEventListener("click", async () => {
+      const s = state.students.find((x) => String(x.id) === String(state.selectedStudentId));
+      if (!s) return;
+      try { await navigator.clipboard.writeText(`${s.name} | ${s.email} | ${s.section}`); } catch (_) {}
     });
 
     document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => { state.view = b.dataset.view; render(); }));
@@ -805,13 +1068,17 @@
 
     (async function init() {
       applyPoster();
-      try { applyTheme(localStorage.getItem("agodent_theme") === "dark" ? "dark" : "light"); } catch (_) { applyTheme("light"); }
+      try {
+        applyTheme(localStorage.getItem("agodent_theme") === "dark" ? "dark" : "light");
+        applyLang(localStorage.getItem("agodent_lang") === "fr" ? "fr" : "ar");
+        state.avatar = localStorage.getItem("agodent_avatar") || "";
+        state.favorites = JSON.parse(localStorage.getItem("agodent_favorites") || "[]");
+      } catch (_) {}
+
       if (sb) {
         try {
           const { data } = await sb.auth.getSession();
-          if (data?.session?.user) {
-            await evaluateSessionUser(data.session.user, "student");
-          }
+          if (data?.session?.user) await evaluateSessionUser(data.session.user, "student");
         } catch (_) {}
       }
       render();
