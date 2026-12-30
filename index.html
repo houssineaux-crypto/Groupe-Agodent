@@ -3,74 +3,83 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GROUPE AGODENT — فضاء الطلبة</title>
+  <title>GROUPE AGODENT — فضاء الطلبة والإدارة</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --navy: #0c2d6b;
       --navy-2: #071b42;
       --red: #d91e36;
-      --bg: #f3f6fb;
-      --card: #ffffff;
+      --bg: #eef3fa;
+      --glass: rgba(255, 255, 255, 0.72);
+      --glass-strong: rgba(255, 255, 255, 0.88);
+      --glass-border: rgba(255, 255, 255, 0.65);
       --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --soft: #f1f5f9;
-      --empty-bg: #f8fafc;
-      --empty-border: #cbd5e1;
-      --badge-bg: #eef2ff;
+      --muted: #526071;
+      --border: rgba(15, 23, 42, 0.1);
+      --soft: rgba(255, 255, 255, 0.55);
+      --empty-bg: rgba(248, 250, 252, 0.62);
+      --empty-border: rgba(12, 45, 107, 0.22);
+      --badge-bg: rgba(12, 45, 107, 0.1);
       --badge-text: #0c2d6b;
-      --shadow: 0 6px 20px rgba(12, 45, 107, 0.06);
+      --shadow: 0 12px 32px rgba(7, 27, 66, 0.1);
       --ok: #15803d;
-      --ok-bg: #dcfce7;
+      --ok-bg: rgba(21, 128, 61, 0.16);
       --err: #b91c1c;
-      --err-bg: #fee2e2;
-      --pill-bg: rgba(255, 255, 255, 0.14);
-      --pill-border: rgba(255, 255, 255, 0.25);
+      --err-bg: rgba(185, 28, 28, 0.16);
+      --pill-bg: rgba(255, 255, 255, 0.16);
+      --pill-border: rgba(255, 255, 255, 0.28);
     }
 
     html[data-theme="dark"] {
       --navy: #1d4ed8;
-      --navy-2: #061128;
+      --navy-2: #050c1d;
       --red: #f43f5e;
-      --bg: #070d19;
-      --card: #0f172a;
+      --bg: #050a14;
+      --glass: rgba(15, 23, 42, 0.66);
+      --glass-strong: rgba(11, 18, 34, 0.86);
+      --glass-border: rgba(148, 163, 184, 0.22);
       --text: #f1f5f9;
       --muted: #94a3b8;
-      --border: #1e293b;
-      --soft: #1e293b;
-      --empty-bg: #0b1222;
-      --empty-border: #334155;
-      --badge-bg: rgba(59, 130, 246, 0.18);
+      --border: rgba(148, 163, 184, 0.16);
+      --soft: rgba(30, 41, 59, 0.65);
+      --empty-bg: rgba(9, 15, 30, 0.65);
+      --empty-border: rgba(148, 163, 184, 0.28);
+      --badge-bg: rgba(59, 130, 246, 0.2);
       --badge-text: #93c5fd;
-      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      --shadow: 0 16px 36px rgba(0, 0, 0, 0.52);
       --ok: #4ade80;
-      --ok-bg: rgba(21, 128, 61, 0.22);
+      --ok-bg: rgba(21, 128, 61, 0.24);
       --err: #fda4af;
-      --err-bg: rgba(185, 28, 28, 0.26);
-      --pill-bg: rgba(15, 23, 42, 0.55);
+      --err-bg: rgba(185, 28, 28, 0.28);
+      --pill-bg: rgba(15, 23, 42, 0.58);
       --pill-border: rgba(148, 163, 184, 0.3);
     }
 
     * {
       box-sizing: border-box;
       font-family: system-ui, -apple-system, sans-serif;
-      transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
 
     body {
       margin: 0;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(217, 30, 54, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(29, 78, 216, 0.18), transparent 40%),
+        var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 84px;
+      padding-bottom: 92px;
     }
 
     .topbar {
-      background: linear-gradient(135deg, var(--navy-2), var(--navy));
+      background: linear-gradient(135deg, rgba(7, 27, 66, 0.92), rgba(12, 45, 107, 0.88));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       color: #fff;
-      padding: 14px 16px 22px;
-      border-bottom: 4px solid var(--red);
+      padding: 12px 14px 18px;
+      border-bottom: 3px solid var(--red);
       border-bottom-left-radius: 22px;
       border-bottom-right-radius: 22px;
       position: sticky;
@@ -84,66 +93,76 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-weight: 800;
       min-width: 0;
+      flex: 1 1 auto;
     }
 
     .logo-dot {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: #fff;
-      color: #0c2d6b;
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(10px);
+      color: #fff;
       display: grid;
       place-items: center;
       font-weight: 900;
+      font-size: 13px;
       flex-shrink: 0;
     }
 
+    .brand-title {
+      font-size: 13px;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
     .brand-sub {
-      font-size: 11px;
-      opacity: 0.85;
+      font-size: 10px;
+      opacity: 0.82;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      max-width: 150px;
     }
 
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
-    .theme-toggle {
-      width: 40px;
-      height: 40px;
+    .glass-icon-btn {
+      width: 36px;
+      height: 36px;
       padding: 0;
-      border-radius: 12px;
+      border-radius: 11px;
       background: var(--pill-bg);
       border: 1px solid var(--pill-border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       color: #fff;
       display: grid;
       place-items: center;
       cursor: pointer;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      flex-shrink: 0;
     }
 
-    .theme-toggle:hover {
-      background: rgba(255, 255, 255, 0.24);
-    }
-
-    .theme-toggle svg {
-      width: 20px;
-      height: 20px;
+    .glass-icon-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .glass-icon-btn svg {
+      width: 18px;
+      height: 18px;
       stroke: currentColor;
       fill: none;
       stroke-width: 2;
@@ -151,38 +170,82 @@
       stroke-linejoin: round;
     }
 
-    .pill {
+    .user-pill {
       background: var(--pill-bg);
       border: 1px solid var(--pill-border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       color: #fff;
-      padding: 6px 10px 6px 12px;
+      padding: 4px 6px 4px 10px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11px;
       display: flex;
       align-items: center;
-      gap: 8px;
-      max-width: 190px;
+      gap: 6px;
+      max-width: 170px;
     }
 
-    .pill span {
+    .user-pill-name {
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+      max-width: 96px;
+      font-weight: 700;
+    }
+
+    .btn-logout-sm {
+      width: auto;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
     }
 
     main {
       max-width: 960px;
-      margin: -10px auto 0;
+      margin: -8px auto 0;
       padding: 0 14px;
     }
 
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
       padding: 16px;
       margin-bottom: 12px;
       box-shadow: var(--shadow);
+    }
+
+    .role-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--soft);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .role-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+
+    .role-btn.active {
+      background: var(--glass-strong);
+      color: var(--text);
+      border-color: var(--glass-border);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     }
 
     .grid-2 {
@@ -193,7 +256,7 @@
 
     label {
       display: block;
-      font-size: 13px;
+      font-size: 12px;
       color: var(--muted);
       margin-bottom: 5px;
     }
@@ -209,20 +272,19 @@
     input, select {
       background: var(--empty-bg);
       color: var(--text);
+      backdrop-filter: blur(8px);
     }
 
     button {
-      background: var(--red);
+      background: linear-gradient(135deg, var(--red), #be123c);
       color: #fff;
       border: none;
       font-weight: 700;
       cursor: pointer;
     }
 
-    button.light {
-      background: var(--soft);
-      color: var(--text);
-      border: 1px solid var(--border);
+    button.navy {
+      background: linear-gradient(135deg, var(--navy), #1e40af);
     }
 
     .chips {
@@ -237,15 +299,16 @@
       padding: 8px 14px;
       border-radius: 999px;
       background: var(--soft);
+      backdrop-filter: blur(10px);
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid var(--glass-border);
       font-size: 13px;
     }
 
     .chip.active {
-      background: var(--navy);
+      background: linear-gradient(135deg, var(--navy), #2563eb);
       color: #fff;
-      border-color: var(--navy);
+      border-color: transparent;
     }
 
     .empty-box {
@@ -255,6 +318,7 @@
       text-align: center;
       color: var(--muted);
       background: var(--empty-bg);
+      backdrop-filter: blur(10px);
       font-size: 14px;
     }
 
@@ -264,8 +328,14 @@
       border-radius: 999px;
       background: var(--badge-bg);
       color: var(--badge-text);
+      border: 1px solid var(--glass-border);
       font-weight: 700;
       white-space: nowrap;
+    }
+
+    .badge.admin {
+      background: rgba(244, 63, 94, 0.16);
+      color: var(--red);
     }
 
     .status {
@@ -283,33 +353,62 @@
 
     .bottom-nav {
       position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: var(--card);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      bottom: 10px;
+      left: 12px;
+      right: 12px;
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--glass-strong);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px;
       z-index: 30;
     }
 
     .nav-btn {
+      flex: 1;
       background: transparent;
       color: var(--muted);
-      border-radius: 0;
-      padding: 10px 4px;
+      border-radius: 14px;
+      padding: 8px 4px;
       font-size: 11px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 3px;
-      border-top: 3px solid transparent;
+      border: 1px solid transparent;
     }
 
     .nav-btn.active {
       color: var(--text);
-      border-top-color: var(--red);
+      background: var(--soft);
+      border-color: var(--glass-border);
       font-weight: 800;
+    }
+
+    .nav-ico {
+      width: 22px;
+      height: 22px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--badge-bg);
+      border: 1px solid var(--glass-border);
+    }
+
+    .nav-ico svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
   </style>
 </head>
@@ -319,47 +418,50 @@
       <div class="brand">
         <div class="logo-dot">GA</div>
         <div style="min-width:0;">
-          <div>GROUPE AGODENT</div>
-          <div class="brand-sub">Institut de Formation Paramédicale</div>
+          <div class="brand-title">GROUPE AGODENT</div>
+          <div class="brand-sub">Formation Paramédicale</div>
         </div>
       </div>
 
       <div class="top-actions">
         <button
           id="btnTheme"
-          class="theme-toggle"
+          class="glass-icon-btn"
           type="button"
           aria-label="تبديل الوضع الليلي والنهاري"
-          title="تبديل Dark / Light Mode"
+          title="Dark / Light Mode"
         >
-          <!-- أيقونة القمر (تظهر في Light Mode للتحويل إلى Dark Mode) -->
           <svg id="iconMoon" viewBox="0 0 24 24">
             <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z" />
           </svg>
-          <!-- أيقونة الشمس (تظهر في Dark Mode للتحويل إلى Light Mode) -->
           <svg id="iconSun" class="hidden" viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="4" />
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
           </svg>
         </button>
 
-        <div id="userPill" class="pill hidden">
-          <span id="pillName">طالب</span>
-          <button id="btnLogout" class="light" style="width:auto;padding:3px 9px;font-size:11px;">خروج</button>
+        <div id="userPill" class="user-pill hidden">
+          <span id="pillName" class="user-pill-name">طالب</span>
+          <button id="btnLogout" class="btn-logout-sm" type="button">خروج</button>
         </div>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- Auth -->
+    <!-- Auth (طالب / إداري) -->
     <section id="authCard" class="card">
+      <div class="role-switch" role="tablist">
+        <button id="roleStudent" class="role-btn active" type="button">تسجيل دخول الطالب</button>
+        <button id="roleAdmin" class="role-btn" type="button">تسجيل دخول إداري (Admin)</button>
+      </div>
+
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <div>
-          <h2 id="authHeading" style="margin:0;">فضاء الطالب — تسجيل الدخول</h2>
-          <p style="margin:4px 0 0;color:var(--muted);font-size:13px;">دخل الجيمايل والرمز باش تفتح الصفحة الرئيسية.</p>
+          <h2 id="authHeading" style="margin:0;font-size:18px;">فضاء الطالب — تسجيل الدخول</h2>
+          <p id="authDesc" style="margin:4px 0 0;color:var(--muted);font-size:13px;">دخل الجيمايل والرمز باش تفتح الصفحة الرئيسية.</p>
         </div>
-        <div style="display:flex;gap:6px;">
+        <div id="studentModeChips" style="display:flex;gap:6px;">
           <button id="tabLogin" class="chip active" type="button">دخول</button>
           <button id="tabSignup" class="chip" type="button">حساب جديد</button>
         </div>
@@ -371,7 +473,7 @@
           <input id="inpName" type="text" placeholder="الاسم الكامل" />
         </div>
         <div>
-          <label>البريد الإلكتروني (Gmail)</label>
+          <label id="lblEmail">البريد الإلكتروني (Gmail)</label>
           <input id="inpEmail" type="email" required placeholder="student@gmail.com" />
         </div>
         <div>
@@ -387,7 +489,7 @@
           </select>
         </div>
         <div style="grid-column:1/-1;">
-          <button id="btnAuthSubmit" type="submit">دخول</button>
+          <button id="btnAuthSubmit" class="navy" type="submit">دخول الطالب</button>
         </div>
       </form>
       <div id="authMsg" class="status"></div>
@@ -404,7 +506,7 @@
               السنة المختارة: <strong id="homeYearLabel">1ère année</strong>
             </p>
           </div>
-          <span class="badge">Prothèse Dentaire</span>
+          <span id="roleBadge" class="badge">طالب</span>
         </div>
 
         <div class="chips" id="yearPicker" style="margin-top:14px;">
@@ -413,7 +515,7 @@
           <button class="chip" data-year="3eme" type="button">3ème année</button>
         </div>
 
-        <div id="homeEmpty" class="empty-box" style="margin-top:10px;">
+        <div class="empty-box" style="margin-top:10px;">
           الصفحة الرئيسية جاهزة — غادي نزيدو فيها الأقسام من بعد.
         </div>
       </div>
@@ -424,44 +526,59 @@
           <h2 style="margin:0;">الدروس</h2>
           <span id="coursesYearBadge" class="badge">1ère année</span>
         </div>
-        <div id="coursesEmpty" class="empty-box" style="margin-top:12px;">
-          لا توجد دروس مضافة حالياً.
-        </div>
+        <div class="empty-box" style="margin-top:12px;">لا توجد دروس مضافة حالياً.</div>
       </div>
 
       <!-- 3. التدريب (خاوي) -->
       <div id="view-quiz" class="card hidden">
         <h2 style="margin:0 0 10px;">التدريب</h2>
-        <div id="quizEmpty" class="empty-box">
-          لا توجد تمارين أو أسئلة مضافة حالياً.
-        </div>
+        <div class="empty-box">لا توجد تمارين أو أسئلة مضافة حالياً.</div>
       </div>
 
       <!-- 4. النقط (خاوي) -->
       <div id="view-grades" class="card hidden">
         <h2 style="margin:0 0 10px;">النقط</h2>
-        <div id="gradesEmpty" class="empty-box">
-          لا توجد نقط مضافة حالياً.
-        </div>
+        <div class="empty-box">لا توجد نقط مضافة حالياً.</div>
       </div>
 
-      <!-- 5. حسابي (خاوي باستثناء معلومات الحساب) -->
+      <!-- 5. حسابي / الإدارة -->
       <div id="view-profile" class="card hidden">
-        <h2 style="margin:0 0 10px;">حسابي</h2>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h2 style="margin:0;" id="profileHeading">حسابي</h2>
+          <span id="profileRoleBadge" class="badge">طالب</span>
+        </div>
         <div class="empty-box">
           <div id="profileName" style="font-weight:700;color:var(--text);">—</div>
           <div id="profileEmail" style="margin-top:4px;">—</div>
+          <div id="adminNotice" class="hidden" style="margin-top:10px;font-size:12px;color:var(--navy);">
+            وضع الإدارة مفعّل — جاهز لربط أدوات التدبير من بعد.
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <nav id="bottomNav" class="bottom-nav hidden">
-    <button class="nav-btn active" data-view="home" type="button"><span>🏠</span><span>الرئيسية</span></button>
-    <button class="nav-btn" data-view="courses" type="button"><span>📚</span><span>الدروس</span></button>
-    <button class="nav-btn" data-view="quiz" type="button"><span>🧠</span><span>التدريب</span></button>
-    <button class="nav-btn" data-view="grades" type="button"><span>📊</span><span>النقط</span></button>
-    <button class="nav-btn" data-view="profile" type="button"><span>👤</span><span>حسابي</span></button>
+    <button class="nav-btn active" data-view="home" type="button">
+      <span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></span>
+      <span>الرئيسية</span>
+    </button>
+    <button class="nav-btn" data-view="courses" type="button">
+      <span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z"/></svg></span>
+      <span>الدروس</span>
+    </button>
+    <button class="nav-btn" data-view="quiz" type="button">
+      <span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2h6c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg></span>
+      <span>التدريب</span>
+    </button>
+    <button class="nav-btn" data-view="grades" type="button">
+      <span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M12 20V4M20 20v-7"/></svg></span>
+      <span>النقط</span>
+    </button>
+    <button class="nav-btn" data-view="profile" type="button">
+      <span class="nav-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+      <span id="navProfileLabel">حسابي</span>
+    </button>
   </nav>
 
   <script>
@@ -474,7 +591,15 @@
       }
     } catch (_) {}
 
-    const state = { mode: "login", user: null, year: "1ere", view: "home", theme: "light" };
+    const state = {
+      role: "student", // "student" | "admin"
+      mode: "login",
+      user: null,
+      year: "1ere",
+      view: "home",
+      theme: "light"
+    };
+
     const $ = (id) => document.getElementById(id);
 
     function applyTheme(theme) {
@@ -491,14 +616,33 @@
       el.className = `status show ${type}`;
     }
 
-    function setMode(mode) {
-      state.mode = mode;
-      $("tabLogin").classList.toggle("active", mode === "login");
-      $("tabSignup").classList.toggle("active", mode === "signup");
-      $("fieldName").classList.toggle("hidden", mode !== "signup");
-      $("fieldYear").classList.toggle("hidden", mode !== "signup");
-      $("authHeading").textContent = mode === "signup" ? "فضاء الطالب — إنشاء حساب جديد" : "فضاء الطالب — تسجيل الدخول";
-      $("btnAuthSubmit").textContent = mode === "signup" ? "إنشاء الحساب" : "دخول";
+    function syncAuthUI() {
+      const isAdmin = state.role === "admin";
+      $("roleStudent").classList.toggle("active", !isAdmin);
+      $("roleAdmin").classList.toggle("active", isAdmin);
+      $("studentModeChips").classList.toggle("hidden", isAdmin);
+
+      if (isAdmin) {
+        state.mode = "login";
+        $("fieldName").classList.add("hidden");
+        $("fieldYear").classList.add("hidden");
+        $("authHeading").textContent = "تسجيل دخول إداري (Admin)";
+        $("authDesc").textContent = "دخل بحساب الإدارة (أو صلاحية admin في Supabase) للوصول لفضاء الإدارة.";
+        $("lblEmail").textContent = "البريد الإداري";
+        $("btnAuthSubmit").textContent = "دخول الإدارة";
+        $("btnAuthSubmit").className = "";
+      } else {
+        const isSignup = state.mode === "signup";
+        $("tabLogin").classList.toggle("active", !isSignup);
+        $("tabSignup").classList.toggle("active", isSignup);
+        $("fieldName").classList.toggle("hidden", !isSignup);
+        $("fieldYear").classList.toggle("hidden", !isSignup);
+        $("authHeading").textContent = isSignup ? "فضاء الطالب — إنشاء حساب جديد" : "فضاء الطالب — تسجيل الدخول";
+        $("authDesc").textContent = "دخل الجيمايل والرمز باش تفتح الصفحة الرئيسية.";
+        $("lblEmail").textContent = "البريد الإلكتروني (Gmail)";
+        $("btnAuthSubmit").textContent = isSignup ? "إنشاء الحساب" : "دخول الطالب";
+        $("btnAuthSubmit").className = "navy";
+      }
       $("authMsg").className = "status";
     }
 
@@ -508,8 +652,12 @@
       $("appSection").classList.toggle("hidden", !authed);
       $("bottomNav").classList.toggle("hidden", !authed);
       $("userPill").classList.toggle("hidden", !authed);
-      if (!authed) return;
+      if (!authed) {
+        syncAuthUI();
+        return;
+      }
 
+      const isAdmin = state.user.role === "admin";
       const label = state.user.name || state.user.email;
       $("pillName").textContent = label;
       $("homeName").textContent = label;
@@ -517,6 +665,14 @@
       $("profileEmail").textContent = state.user.email || "—";
       $("homeYearLabel").textContent = state.year;
       $("coursesYearBadge").textContent = state.year;
+
+      $("roleBadge").textContent = isAdmin ? "إدارة (Admin)" : "طالب";
+      $("roleBadge").className = isAdmin ? "badge admin" : "badge";
+      $("profileRoleBadge").textContent = isAdmin ? "إدارة (Admin)" : "طالب";
+      $("profileRoleBadge").className = isAdmin ? "badge admin" : "badge";
+      $("profileHeading").textContent = isAdmin ? "لوحة الإدارة" : "حسابي";
+      $("navProfileLabel").textContent = isAdmin ? "الإدارة" : "حسابي";
+      $("adminNotice").classList.toggle("hidden", !isAdmin);
 
       document.querySelectorAll("#yearPicker .chip").forEach((b) => {
         b.classList.toggle("active", b.dataset.year === state.year);
@@ -533,8 +689,10 @@
       applyTheme(state.theme === "dark" ? "light" : "dark");
     });
 
-    $("tabLogin").addEventListener("click", () => setMode("login"));
-    $("tabSignup").addEventListener("click", () => setMode("signup"));
+    $("roleStudent").addEventListener("click", () => { state.role = "student"; syncAuthUI(); });
+    $("roleAdmin").addEventListener("click", () => { state.role = "admin"; syncAuthUI(); });
+    $("tabLogin").addEventListener("click", () => { state.mode = "login"; syncAuthUI(); });
+    $("tabSignup").addEventListener("click", () => { state.mode = "signup"; syncAuthUI(); });
 
     $("authForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -544,26 +702,42 @@
       const chosenYear = $("inpYear").value || "1ere";
       const msg = $("authMsg");
 
-      if (state.mode === "signup") {
+      if (state.role === "student" && state.mode === "signup") {
         state.year = chosenYear;
         if (sb) {
           const { data, error } = await sb.auth.signUp({
-            email, password, options: { data: { full_name: fullName, study_year: chosenYear } }
+            email,
+            password,
+            options: { data: { full_name: fullName, study_year: chosenYear, role: "student" } }
           });
           if (error) return setMsg(msg, error.message, "err");
           if (data?.user && !data.session) return setMsg(msg, "تم إنشاء الحساب! فعّل الجيمايل ثم ادخل.", "ok");
         }
-      } else if (sb) {
+        state.user = { email, name: fullName, role: "student" };
+        localStorage.setItem("agodent_user", JSON.stringify({ user: state.user, year: state.year }));
+        return render();
+      }
+
+      if (sb) {
         const { data, error } = await sb.auth.signInWithPassword({ email, password });
         if (error) return setMsg(msg, error.message, "err");
         const meta = data?.user?.user_metadata || {};
-        state.user = { email: data.user.email, name: meta.full_name || email.split("@")[0] };
+        const resolvedRole = state.role === "admin" ? "admin" : (meta.role || "student");
+        state.user = {
+          email: data.user.email,
+          name: meta.full_name || (resolvedRole === "admin" ? "الإدارة" : email.split("@")[0]),
+          role: resolvedRole
+        };
         state.year = meta.study_year || state.year;
         localStorage.setItem("agodent_user", JSON.stringify({ user: state.user, year: state.year }));
         return render();
       }
 
-      state.user = { email, name: fullName };
+      state.user = {
+        email,
+        name: state.role === "admin" ? "الإدارة" : fullName,
+        role: state.role
+      };
       localStorage.setItem("agodent_user", JSON.stringify({ user: state.user, year: state.year }));
       render();
     });
@@ -585,21 +759,27 @@
 
     (async function init() {
       try {
-        const savedTheme = localStorage.getItem("agodent_theme");
-        applyTheme(savedTheme === "dark" ? "dark" : "light");
+        applyTheme(localStorage.getItem("agodent_theme") === "dark" ? "dark" : "light");
       } catch (_) {
         applyTheme("light");
       }
 
       try {
         const saved = JSON.parse(localStorage.getItem("agodent_user") || "null");
-        if (saved?.user) { state.user = saved.user; state.year = saved.year || "1ere"; }
+        if (saved?.user) {
+          state.user = saved.user;
+          state.year = saved.year || "1ere";
+        }
         if (sb) {
           const { data } = await sb.auth.getSession();
           if (data?.session?.user) {
             const u = data.session.user;
             const m = u.user_metadata || {};
-            state.user = { email: u.email, name: m.full_name || u.email.split("@")[0] };
+            state.user = {
+              email: u.email,
+              name: m.full_name || u.email.split("@")[0],
+              role: m.role || "student"
+            };
             state.year = m.study_year || state.year;
           }
         }
