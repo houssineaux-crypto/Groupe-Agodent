@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GROUPE AGODENT — فضاء الطلبة والدروس</title>
+  <title>GROUPE AGODENT — فضاء الطلبة</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
@@ -15,9 +15,49 @@
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
+      --soft: #f1f5f9;
+      --empty-bg: #f8fafc;
+      --empty-border: #cbd5e1;
+      --badge-bg: #eef2ff;
+      --badge-text: #0c2d6b;
+      --shadow: 0 6px 20px rgba(12, 45, 107, 0.06);
       --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --pill-bg: rgba(255, 255, 255, 0.14);
+      --pill-border: rgba(255, 255, 255, 0.25);
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+
+    html[data-theme="dark"] {
+      --navy: #1d4ed8;
+      --navy-2: #061128;
+      --red: #f43f5e;
+      --bg: #070d19;
+      --card: #0f172a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --soft: #1e293b;
+      --empty-bg: #0b1222;
+      --empty-border: #334155;
+      --badge-bg: rgba(59, 130, 246, 0.18);
+      --badge-text: #93c5fd;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      --ok: #4ade80;
+      --ok-bg: rgba(21, 128, 61, 0.22);
+      --err: #fda4af;
+      --err-bg: rgba(185, 28, 28, 0.26);
+      --pill-bg: rgba(15, 23, 42, 0.55);
+      --pill-border: rgba(148, 163, 184, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, sans-serif;
+      transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+    }
+
     body {
       margin: 0;
       background: var(--bg);
@@ -25,6 +65,7 @@
       min-height: 100vh;
       padding-bottom: 84px;
     }
+
     .topbar {
       background: linear-gradient(135deg, var(--navy-2), var(--navy));
       color: #fff;
@@ -36,6 +77,7 @@
       top: 0;
       z-index: 20;
     }
+
     .topbar-inner {
       max-width: 960px;
       margin: 0 auto;
@@ -44,82 +86,231 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; }
-    .logo-dot {
-      width: 36px; height: 36px; border-radius: 10px;
-      background: #fff; color: var(--navy);
-      display: grid; place-items: center; font-weight: 900;
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      min-width: 0;
     }
-    .pill {
-      background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(255,255,255,0.25);
+
+    .logo-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #fff;
+      color: #0c2d6b;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      opacity: 0.85;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: 12px;
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
       color: #fff;
-      padding: 6px 12px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .theme-toggle:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .theme-toggle svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .pill {
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      color: #fff;
+      padding: 6px 10px 6px 12px;
       border-radius: 999px;
       font-size: 12px;
-      display: flex; align-items: center; gap: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 190px;
     }
-    main { max-width: 960px; margin: -10px auto 0; padding: 0 14px; }
+
+    .pill span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    main {
+      max-width: 960px;
+      margin: -10px auto 0;
+      padding: 0 14px;
+    }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 16px;
       margin-bottom: 12px;
-      box-shadow: 0 6px 20px rgba(12,45,107,0.06);
+      box-shadow: var(--shadow);
     }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
-    .grid-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .stat {
-      background: #f8fafc; border: 1px solid var(--border); border-radius: 14px;
-      padding: 12px; text-align: center;
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
     }
-    .stat strong { display: block; font-size: 20px; color: var(--navy); }
-    .stat span { font-size: 12px; color: var(--muted); }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
     input, select, button {
-      width: 100%; padding: 11px 13px; border-radius: 12px;
-      border: 1px solid var(--border); font-size: 14px;
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 14px;
     }
+
+    input, select {
+      background: var(--empty-bg);
+      color: var(--text);
+    }
+
     button {
-      background: var(--red); color: #fff; border: none; font-weight: 700; cursor: pointer;
+      background: var(--red);
+      color: #fff;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
     }
-    button.navy { background: var(--navy); }
-    button.light { background: #f1f5f9; color: var(--text); border: 1px solid var(--border); }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+
+    button.light {
+      background: var(--soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
     .chip {
-      width: auto; padding: 8px 14px; border-radius: 999px;
-      background: #f1f5f9; color: var(--text); border: 1px solid var(--border); font-size: 13px;
+      width: auto;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 13px;
     }
-    .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .item {
-      border: 1px solid var(--border); border-radius: 14px; padding: 12px;
-      margin-bottom: 10px; background: #fff;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+
+    .chip.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
     }
+
+    .empty-box {
+      border: 1.5px dashed var(--empty-border);
+      border-radius: 16px;
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--muted);
+      background: var(--empty-bg);
+      font-size: 14px;
+    }
+
     .badge {
-      font-size: 11px; padding: 4px 10px; border-radius: 999px;
-      background: #eef2ff; color: var(--navy); font-weight: 700; white-space: nowrap;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-weight: 700;
+      white-space: nowrap;
     }
-    .badge.red { background: #ffe4e6; color: var(--red); }
-    .status { margin-top: 10px; padding: 10px 12px; border-radius: 12px; font-size: 13px; display: none; }
+
+    .status {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      display: none;
+    }
+
     .status.show { display: block; }
-    .status.ok { background: #dcfce7; color: var(--ok); }
-    .status.err { background: #fee2e2; color: #b91c1c; }
+    .status.ok { background: var(--ok-bg); color: var(--ok); }
+    .status.err { background: var(--err-bg); color: var(--err); }
     .hidden { display: none !important; }
+
     .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0;
-      background: #fff; border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(5, 1fr);
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
       z-index: 30;
     }
+
     .nav-btn {
-      background: transparent; color: var(--muted); border-radius: 0;
-      padding: 10px 4px; font-size: 11px; display: flex; flex-direction: column;
-      align-items: center; gap: 3px; border-top: 3px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 0;
+      padding: 10px 4px;
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      border-top: 3px solid transparent;
     }
-    .nav-btn.active { color: var(--navy); border-top-color: var(--red); font-weight: 800; }
-    .progress { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 6px; }
-    .progress > div { height: 100%; background: var(--navy); }
+
+    .nav-btn.active {
+      color: var(--text);
+      border-top-color: var(--red);
+      font-weight: 800;
+    }
   </style>
 </head>
 <body>
@@ -127,14 +318,35 @@
     <div class="topbar-inner">
       <div class="brand">
         <div class="logo-dot">GA</div>
-        <div>
+        <div style="min-width:0;">
           <div>GROUPE AGODENT</div>
-          <div style="font-size:11px;opacity:.85;">Institut de Formation Paramédicale</div>
+          <div class="brand-sub">Institut de Formation Paramédicale</div>
         </div>
       </div>
-      <div id="userPill" class="pill hidden">
-        <span id="pillName">طالب</span>
-        <button id="btnLogout" class="light" style="width:auto;padding:3px 9px;font-size:11px;">خروج</button>
+
+      <div class="top-actions">
+        <button
+          id="btnTheme"
+          class="theme-toggle"
+          type="button"
+          aria-label="تبديل الوضع الليلي والنهاري"
+          title="تبديل Dark / Light Mode"
+        >
+          <!-- أيقونة القمر (تظهر في Light Mode للتحويل إلى Dark Mode) -->
+          <svg id="iconMoon" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z" />
+          </svg>
+          <!-- أيقونة الشمس (تظهر في Dark Mode للتحويل إلى Light Mode) -->
+          <svg id="iconSun" class="hidden" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+        </button>
+
+        <div id="userPill" class="pill hidden">
+          <span id="pillName">طالب</span>
+          <button id="btnLogout" class="light" style="width:auto;padding:3px 9px;font-size:11px;">خروج</button>
+        </div>
       </div>
     </div>
   </header>
@@ -145,7 +357,7 @@
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <div>
           <h2 id="authHeading" style="margin:0;">فضاء الطالب — تسجيل الدخول</h2>
-          <p style="margin:4px 0 0;color:var(--muted);font-size:13px;">دخل الجيمايل والرمز باش تفتح الدروس والتبويبات.</p>
+          <p style="margin:4px 0 0;color:var(--muted);font-size:13px;">دخل الجيمايل والرمز باش تفتح الصفحة الرئيسية.</p>
         </div>
         <div style="display:flex;gap:6px;">
           <button id="tabLogin" class="chip active" type="button">دخول</button>
@@ -156,7 +368,7 @@
       <form id="authForm" class="grid-2" style="margin-top:12px;">
         <div id="fieldName" class="hidden">
           <label>الاسم الكامل</label>
-          <input id="inpName" type="text" placeholder="مثال: لحسين فرح" />
+          <input id="inpName" type="text" placeholder="الاسم الكامل" />
         </div>
         <div>
           <label>البريد الإلكتروني (Gmail)</label>
@@ -167,11 +379,11 @@
           <input id="inpPass" type="password" required minlength="6" placeholder="••••••••" />
         </div>
         <div id="fieldYear" class="hidden">
-          <label>السنة الدراسية (Prothèse Dentaire)</label>
+          <label>السنة الدراسية</label>
           <select id="inpYear">
-            <option value="1ere">السنة الأولى — 1ère année</option>
-            <option value="2eme">السنة الثانية — 2ème année</option>
-            <option value="3eme">السنة الثالثة — 3ème année</option>
+            <option value="1ere">1ère année</option>
+            <option value="2eme">2ème année</option>
+            <option value="3eme">3ème année</option>
           </select>
         </div>
         <div style="grid-column:1/-1;">
@@ -189,81 +401,56 @@
           <div>
             <h2 style="margin:0;">مرحباً، <span id="homeName">طالب</span></h2>
             <p style="margin:4px 0 0;color:var(--muted);font-size:13px;">
-              صناعة الأسنان — <strong id="homeYearLabel">1ère année</strong>
+              السنة المختارة: <strong id="homeYearLabel">1ère année</strong>
             </p>
           </div>
-          <button id="quickCourses" class="navy" style="width:auto;">دخول للدروس</button>
+          <span class="badge">Prothèse Dentaire</span>
         </div>
 
-        <div class="grid-stats" style="margin-top:14px;">
-          <div class="stat"><strong id="statCourses">6</strong><span>دروس متوفرة</span></div>
-          <div class="stat"><strong>14.38</strong><span>المعدل العام</span></div>
-          <div class="stat"><strong>3</strong><span>إعلانات جديدة</span></div>
-        </div>
-
-        <h3 style="margin:16px 0 6px;font-size:15px;">اختيار السنة الدراسية</h3>
-        <div class="chips" id="yearPicker">
+        <div class="chips" id="yearPicker" style="margin-top:14px;">
           <button class="chip" data-year="1ere" type="button">1ère année</button>
           <button class="chip" data-year="2eme" type="button">2ème année</button>
           <button class="chip" data-year="3eme" type="button">3ème année</button>
         </div>
+
+        <div id="homeEmpty" class="empty-box" style="margin-top:10px;">
+          الصفحة الرئيسية جاهزة — غادي نزيدو فيها الأقسام من بعد.
+        </div>
       </div>
 
-      <!-- 2. الدروس -->
+      <!-- 2. الدروس (خاوي) -->
       <div id="view-courses" class="card hidden">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <h2 style="margin:0;">الدروس — <span id="coursesYearBadge">1ère année</span></h2>
-          <span class="badge">Prothèse Dentaire</span>
+          <h2 style="margin:0;">الدروس</h2>
+          <span id="coursesYearBadge" class="badge">1ère année</span>
         </div>
-
-        <div class="chips" id="specPicker">
-          <button class="chip active" data-spec="all" type="button">الكل</button>
-          <button class="chip" data-spec="adjointe" type="button">Prothèse Adjointe</button>
-          <button class="chip" data-spec="conjointe" type="button">Prothèse Conjointe</button>
-          <button class="chip" data-spec="anatomie" type="button">Anatomie</button>
+        <div id="coursesEmpty" class="empty-box" style="margin-top:12px;">
+          لا توجد دروس مضافة حالياً.
         </div>
-        <div id="coursesList"></div>
       </div>
 
-      <!-- 3. التدريب (Quiz & Flashcards) -->
+      <!-- 3. التدريب (خاوي) -->
       <div id="view-quiz" class="card hidden">
-        <h2 style="margin:0 0 8px;">التدريب والأسئلة (Anatomie)</h2>
-        <div class="item" style="display:block;">
-          <div style="display:flex;justify-content:space-between;">
-            <strong>شنو هي الوظيفة ديال المينا؟</strong>
-            <span class="badge">QCM</span>
-          </div>
-          <div class="chips" style="margin-top:10px;">
-            <button class="chip quiz-opt" data-ok="1" type="button">تحمي السن من التسوس</button>
-            <button class="chip quiz-opt" data-ok="0" type="button">تنتج العصب الحسي</button>
-            <button class="chip quiz-opt" data-ok="0" type="button">تغذي السن بالدم</button>
-          </div>
-          <div id="quizFeedback" class="status"></div>
+        <h2 style="margin:0 0 10px;">التدريب</h2>
+        <div id="quizEmpty" class="empty-box">
+          لا توجد تمارين أو أسئلة مضافة حالياً.
         </div>
       </div>
 
-      <!-- 4. النقط -->
+      <!-- 4. النقط (خاوي) -->
       <div id="view-grades" class="card hidden">
-        <h2 style="margin:0 0 10px;">النقط ديالي</h2>
-        <div id="gradesList"></div>
+        <h2 style="margin:0 0 10px;">النقط</h2>
+        <div id="gradesEmpty" class="empty-box">
+          لا توجد نقط مضافة حالياً.
+        </div>
       </div>
 
-      <!-- 5. حسابي / الإعلانات -->
+      <!-- 5. حسابي (خاوي باستثناء معلومات الحساب) -->
       <div id="view-profile" class="card hidden">
-        <h2 style="margin:0 0 10px;">حسابي والإعلانات</h2>
-        <div class="item">
-          <div>
-            <strong>إعلان من الإدارة</strong>
-            <div style="font-size:13px;color:var(--muted);">تم نشر نقط الدورة الأولى — المرجو الاطلاع على تبويب النقط.</div>
-          </div>
-          <span class="badge red">جديد</span>
-        </div>
-        <div class="item">
-          <div>
-            <strong>البريد الإلكتروني</strong>
-            <div id="profileEmail" style="font-size:13px;color:var(--muted);">—</div>
-          </div>
-          <span class="badge">مفعّل</span>
+        <h2 style="margin:0 0 10px;">حسابي</h2>
+        <div class="empty-box">
+          <div id="profileName" style="font-weight:700;color:var(--text);">—</div>
+          <div id="profileEmail" style="margin-top:4px;">—</div>
         </div>
       </div>
     </section>
@@ -287,23 +474,17 @@
       }
     } catch (_) {}
 
-    const COURSES = [
-      { year: "1ere", spec: "anatomie", title: "الدرس 1: مدخل إلى التشريح", meta: "12:30 • فيديو + PDF", pct: 100 },
-      { year: "1ere", spec: "adjointe", title: "Prothèse Adjointe — الطبعات الأولية", meta: "09:40 • درس تطبيقي", pct: 75 },
-      { year: "2eme", spec: "adjointe", title: "Prothèse Adjointe Partielle (PAPR)", meta: "15:10 • تصميم الهيكل", pct: 60 },
-      { year: "2eme", spec: "conjointe", title: "Préparation & Empreintes (Conjointe)", meta: "11:00 • محاضرة", pct: 45 },
-      { year: "3eme", spec: "adjointe", title: "Prothèse Adjointe Totale (PAT)", meta: "18:20 • الإطباق والتنضيد", pct: 30 },
-      { year: "3eme", spec: "conjointe", title: "Céramique & Esthétique Dentaire", meta: "14:00 • حالات سريرية", pct: 20 }
-    ];
-
-    const DEMO_GRADES = [
-      { name: "Anatomie — التشريح", score: "14/20", pct: 70 },
-      { name: "Prothèse Dentaire — صناعة الأسنان", score: "16/20", pct: 80 },
-      { name: "Physiologie — علم وظائف الأعضاء", score: "12.5/20", pct: 62.5 }
-    ];
-
-    const state = { mode: "login", user: null, year: "1ere", spec: "all", view: "home" };
+    const state = { mode: "login", user: null, year: "1ere", view: "home", theme: "light" };
     const $ = (id) => document.getElementById(id);
+
+    function applyTheme(theme) {
+      const next = theme === "dark" ? "dark" : "light";
+      state.theme = next;
+      document.documentElement.setAttribute("data-theme", next);
+      $("iconMoon").classList.toggle("hidden", next === "dark");
+      $("iconSun").classList.toggle("hidden", next !== "dark");
+      try { localStorage.setItem("agodent_theme", next); } catch (_) {}
+    }
 
     function setMsg(el, text, type = "ok") {
       el.textContent = text;
@@ -332,6 +513,7 @@
       const label = state.user.name || state.user.email;
       $("pillName").textContent = label;
       $("homeName").textContent = label;
+      $("profileName").textContent = label;
       $("profileEmail").textContent = state.user.email || "—";
       $("homeYearLabel").textContent = state.year;
       $("coursesYearBadge").textContent = state.year;
@@ -345,30 +527,11 @@
       ["home", "courses", "quiz", "grades", "profile"].forEach((v) => {
         $("view-" + v).classList.toggle("hidden", state.view !== v);
       });
-
-      const list = COURSES.filter((c) => c.year === state.year && (state.spec === "all" || c.spec === state.spec));
-      $("statCourses").textContent = String(list.length);
-      $("coursesList").innerHTML = list.map((c) => `
-        <div class="item" style="display:block;">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong>${c.title}</strong>
-            <span class="badge">${c.spec}</span>
-          </div>
-          <div style="font-size:12px;color:var(--muted);margin-top:4px;">${c.meta}</div>
-          <div class="progress"><div style="width:${c.pct}%"></div></div>
-        </div>
-      `).join("");
-
-      $("gradesList").innerHTML = DEMO_GRADES.map((g) => `
-        <div class="item" style="display:block;">
-          <div style="display:flex;justify-content:space-between;">
-            <strong>${g.name}</strong>
-            <span class="badge">${g.score}</span>
-          </div>
-          <div class="progress"><div style="width:${g.pct}%"></div></div>
-        </div>
-      `).join("");
     }
+
+    $("btnTheme").addEventListener("click", () => {
+      applyTheme(state.theme === "dark" ? "light" : "dark");
+    });
 
     $("tabLogin").addEventListener("click", () => setMode("login"));
     $("tabSignup").addEventListener("click", () => setMode("signup"));
@@ -413,21 +576,21 @@
       render();
     });
 
-    $("quickCourses").addEventListener("click", () => { state.view = "courses"; render(); });
-    document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => { state.view = b.dataset.view; render(); }));
-    document.querySelectorAll("#yearPicker .chip").forEach((b) => b.addEventListener("click", () => { state.year = b.dataset.year; render(); }));
-    document.querySelectorAll("#specPicker .chip").forEach((b) => b.addEventListener("click", () => {
-      state.spec = b.dataset.spec;
-      document.querySelectorAll("#specPicker .chip").forEach((x) => x.classList.remove("active"));
-      b.classList.add("active");
-      render();
-    }));
-    document.querySelectorAll(".quiz-opt").forEach((b) => b.addEventListener("click", () => {
-      const ok = b.dataset.ok === "1";
-      setMsg($("quizFeedback"), ok ? "صحيح! المينا تحمي السن من التسوس." : "غلط، عاود حاول.", ok ? "ok" : "err");
-    }));
+    document.querySelectorAll(".nav-btn").forEach((b) => {
+      b.addEventListener("click", () => { state.view = b.dataset.view; render(); });
+    });
+    document.querySelectorAll("#yearPicker .chip").forEach((b) => {
+      b.addEventListener("click", () => { state.year = b.dataset.year; render(); });
+    });
 
     (async function init() {
+      try {
+        const savedTheme = localStorage.getItem("agodent_theme");
+        applyTheme(savedTheme === "dark" ? "dark" : "light");
+      } catch (_) {
+        applyTheme("light");
+      }
+
       try {
         const saved = JSON.parse(localStorage.getItem("agodent_user") || "null");
         if (saved?.user) { state.user = saved.user; state.year = saved.year || "1ere"; }
