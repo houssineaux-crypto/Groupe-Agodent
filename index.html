@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Groupe Agodent - المنصة التعليمية</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --navy: #0b2545;
+      --navy-2: #13315c;
+      --red: #c81e1e;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+    .header {
+      background: linear-gradient(135deg, var(--navy), var(--navy-2));
+      color: #fff;
+      padding: 20px 18px 28px;
+      border-bottom: 4px solid var(--red);
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+    }
+    .header h1 { margin: 0; font-size: 20px; }
+    .header p { margin: 6px 0 0; font-size: 13px; opacity: 0.85; }
+    .wrap { max-width: 520px; margin: -14px auto 0; padding: 0 14px; }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 20px rgba(11, 37, 69, 0.08);
+    }
+    .card h3 { margin: 0 0 8px; color: var(--navy); font-size: 16px; }
+    .meta { color: var(--muted); font-size: 13px; margin: 4px 0 10px; }
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--red); color: #fff; flex: 1; }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-soft { background: #e2e8f0; color: var(--text); }
+    .badge {
+      display: inline-block;
+      background: #fee2e2;
+      color: var(--red);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .tab { display: none; }
+    .tab.active { display: block; }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: #fff;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 6px;
+      z-index: 20;
+    }
+    .nav-btn {
+      background: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 12px;
+      padding: 4px 10px;
+    }
+    .nav-btn.active { color: var(--navy); font-weight: 700; }
+    a.link { color: var(--navy-2); font-weight: 600; text-decoration: none; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>GROUPE AGODENT</h1>
+    <p id="auth-status">جاري التحقق من الحساب...</p>
+  </div>
+
+  <div class="wrap">
+    <section id="tab-home" class="tab active">
+      <div class="card">
+        <span class="badge">فضاء الطالب</span>
+        <h3>تسجيل الدخول / إنشاء حساب</h3>
+        <input id="email" type="email" placeholder="البريد الإلكتروني" />
+        <input id="password" type="password" placeholder="كلمة السر (6 أحرف فأكثر)" />
+        <input id="full_name" type="text" placeholder="الاسم الكامل (عند إنشاء حساب)" />
+        <div class="row">
+          <button class="btn-primary" onclick="signIn()">دخول</button>
+          <button class="btn-navy" onclick="signUp()">حساب جديد</button>
+          <button class="btn-soft" id="logout-btn" onclick="signOut()" style="display:none;">خروج</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-courses" class="tab">
+      <div id="courses" class="card">جاري تحميل الدروس...</div>
+    </section>
+
+    <section id="tab-grades" class="tab">
+      <div id="grades" class="card">سجّل الدخول لعرض نقطك.</div>
+    </section>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">الرئيسية</button>
+    <button class="nav-btn" data-tab="courses" onclick="switchTab('courses')">الدروس</button>
+    <button class="nav-btn" data-tab="grades" onclick="switchTab('grades')">النقط</button>
+  </nav>
+
+  <script>
+    const SUPABASE_URL = "https://tizkbbaaltsvfrsjagom.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_tANhnwily9sA4EkaBPppQg_lXgSTo-J";
+    const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    let currentUser = null;
+
+    function switchTab(name) {
+      document.querySelectorAll(".tab").forEach(el => el.classList.remove("active"));
+      document.query
