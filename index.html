@@ -211,7 +211,17 @@
       padding: 12px 14px; border-radius: 15px; border: 1px solid var(--glass-border);
       background: var(--glass-strong); margin-bottom: 8px; cursor: pointer; text-align: right;
     }
+    .student-row:hover { border-color: var(--navy); }
     .student-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .dossier-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 10px;
+    }
+    .dossier-box {
+      padding: 12px; border-radius: 14px; background: var(--empty-bg); border: 1px solid var(--border);
+    }
+    .dossier-box small { display: block; color: var(--muted); font-size: 11px; }
+    .dossier-box strong { font-size: 14px; }
 
     .badge {
       font-size: 11px; padding: 4px 10px; border-radius: 999px;
@@ -273,6 +283,17 @@
       width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center;
       font-size: 24px; background: var(--glass); border: 1px solid var(--glass-border);
     }
+
+    .cmd-modal {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.6);
+      backdrop-filter: blur(6px); z-index: 55; display: grid; place-items: start center; padding: 70px 14px 14px;
+    }
+    .cmd-box {
+      width: 100%; max-width: 520px; background: var(--glass-strong);
+      border: 1px solid var(--glass-border); border-radius: 20px; padding: 14px; box-shadow: var(--shadow);
+      animation: modalPop 0.22s ease both;
+    }
+
     .avatar-preview {
       width: 78px; height: 78px; border-radius: 22px; object-fit: cover;
       border: 2px solid var(--glass-border); background: var(--empty-bg);
@@ -336,7 +357,8 @@
     <button class="drawer-item" data-drawer-action="settings" type="button"><span data-i18n="settings">⚙️ الإعدادات</span><span>›</span></button>
     <button class="drawer-item" data-drawer-action="favorites" type="button"><span data-i18n="favorites">⭐ الدروس المفضلة</span><span id="favCountBadge" class="badge">0</span></button>
     <button class="drawer-item" data-drawer-action="lang" type="button"><span data-i18n="language">🌐 تغيير اللغة</span><span id="langBadge" class="badge">🇲🇦 العربية</span></button>
-    <button class="drawer-item" data-drawer-action="biometric" type="button"><span>指纹 / البصمة (Passkey)</span><span id="bioStatusBadge" class="badge">OFF</span></button>
+    <button class="drawer-item" data-drawer-action="cmd" type="button"><span data-i18n="quickSearch">⚡ انتقال سريع</span><span class="badge">Ctrl+K</span></button>
+    <button class="drawer-item" data-drawer-action="biometric" type="button"><span>👆 البصمة (Passkey)</span><span id="bioStatusBadge" class="badge">OFF</span></button>
   </aside>
 
   <div id="langModal" class="modal-backdrop hidden">
@@ -354,6 +376,16 @@
         <button class="lang-tile" data-select-lang="de" type="button"><div style="display:flex;align-items:center;gap:10px;"><span class="flag-badge">🇩🇪</span><div><div class="lang-name">Deutsch</div><div class="lang-sub">LTR</div></div></div><span class="badge">✓</span></button>
         <button class="lang-tile" data-select-lang="en" type="button"><div style="display:flex;align-items:center;gap:10px;"><span class="flag-badge">🇬🇧</span><div><div class="lang-name">English</div><div class="lang-sub">LTR</div></div></div><span class="badge">✓</span></button>
       </div>
+    </div>
+  </div>
+
+  <div id="cmdModal" class="cmd-modal hidden">
+    <div class="cmd-box">
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;">
+        <input id="cmdInput" type="search" data-i18n-placeholder="cmdPlaceholder" placeholder="ابحث عن بوابة أو تبويب..." />
+        <button id="btnCloseCmd" class="ghost" style="width:auto;" type="button">✕</button>
+      </div>
+      <div id="cmdResults"></div>
     </div>
   </div>
 
@@ -490,7 +522,7 @@
       <div id="view-favorites" class="card portal-anim hidden">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
           <h2 style="margin:0;" data-i18n="favorites">⭐ الدروس المفضلة</h2>
-          <button id="btnAddSampleFav" class="navy" style="width:auto;padding:8px 14px;font-size:12px;" type="button">+ Fav</button>
+          <button id="btnAddSampleFav" class="navy" style="width:auto;padding:8px 14px;font-size:12px;" type="button" data-i18n="addFav">+ إضافة عنصر للمفضلة</button>
         </div>
         <div id="favoritesList" style="margin-top:12px;"></div>
       </div>
@@ -510,9 +542,27 @@
       </div>
 
       <div id="admin-list" class="card portal-anim">
-        <h2 style="margin:0 0 10px;" data-i18n="adminStudentsTitle"></h2>
-        <input id="studentSearch" type="search" data-i18n-placeholder="searchStudents" />
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div>
+            <h2 style="margin:0;" data-i18n="adminStudentsTitle"></h2>
+            <p style="margin:4px 0 0;color:var(--muted);font-size:13px;" data-i18n="adminStudentsDesc"></p>
+          </div>
+          <span class="badge admin">Admin Verified</span>
+        </div>
+        <input id="studentSearch" type="search" data-i18n-placeholder="searchStudents" style="margin-top:12px;" />
         <div id="studentsList" style="margin-top:12px;"></div>
+      </div>
+
+      <div id="admin-dossier" class="card portal-anim hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <h2 id="dossierTitle" style="margin:0;">ملف الطالب</h2>
+          <button id="btnBackToList" class="ghost" style="width:auto;" type="button" data-i18n="backToList">← رجوع للائحة</button>
+        </div>
+        <div id="dossierContent" class="dossier-grid"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
+          <button id="btnToggleVerify" class="navy" style="width:auto;" type="button" data-i18n="toggleVerify">تبديل حالة التحقق</button>
+          <button id="btnCopyDossier" class="ghost" style="width:auto;" type="button" data-i18n="copyDossier">نسخ معلومات الملف</button>
+        </div>
       </div>
     </section>
   </main>
@@ -532,10 +582,109 @@
     const ALLOWED_ADMIN_EMAILS = ["groupeagodent@gmail.com", "groupagodon@gmail.com", "houssineaux@gmail.com"];
 
     const I18N = {
-      ar: { dir: "rtl", badge: "🇲🇦 العربية", brandSub: "Prothèse Dentaire", logout: "خروج", menuTitle: "القائمة", settings: "⚙️ الإعدادات", favorites: "⭐ الدروس المفضلة", language: "🌐 تغيير اللغة", langModalTitle: "اختيار لغة المنصة", langModalDesc: "يتحول المحتوى فوراً.", roleStudent: "تسجيل دخول الطالب", roleAdmin: "تسجيل دخول إداري (Admin)", login: "دخول", signup: "حساب جديد", password: "كلمة السر", studyYear: "السنة الدراسية", lblNameReq: "الاسم الكامل", lblNameOpt: "اسم الإداري (اختياري)", lblEmailStudent: "البريد الإلكتروني", lblEmailAdmin: "البريد الإداري", authHeadingStudentLogin: "دخول الطالب (الاسم والرمز بلا جيمايل بعد الحفظ)", authHeadingStudentSignup: "حساب طالب جديد", authHeadingAdmin: "دخول إداري", authDescStudent: "بعد أول تسجيل يتحفظ الحساب؛ ومرة أخرى دخل غير بالاسم والرمز أو البصمة.", authDescAdmin: "يتطلب صلاحية Admin.", btnStudentLogin: "دخول", btnStudentSignup: "تسجيل", btnAdminLogin: "دخول الإدارة", pendingTitle: "⏳ جاري التحقق", recheck: "إعادة فحص التحقق", changeAccount: "تغيير الحساب", welcome: "مرحباً", selectedYear: "السنة", homeReady: "جاهز.", home: "الرئيسية", courses: "الدروس", quiz: "التدريب", grades: "النقط", profile: "حسابي", noGrades: "لا توجد نقط.", changeAvatar: "تغيير صورة الحساب", removeAvatar: "إزالة الصورة", adminRequestsTitle: "طلبات التحقق", adminRequestsDesc: "قبول مباشر من Vercel.", refreshList: "تحديث", adminStudentsTitle: "الطلبة", searchStudents: "بحث...", approveAdmin: "Admin", approveStudent: "طالب", suspend: "تعليق", verifiedLabel: "متحقق ✓", pendingLabel: "معلّق ⏳", sampleCourses: [{ title: "التشريح السني", tag: "Anatomie", desc: "مقدمة في التشريح." }] },
-      fr: { dir: "ltr", badge: "🇫🇷 Français", brandSub: "Prothèse Dentaire", logout: "Déconnexion", menuTitle: "Menu", settings: "⚙️ Paramètres", favorites: "⭐ Favoris", language: "🌐 Langue", langModalTitle: "Langue", langModalDesc: "Changement instantané.", roleStudent: "Étudiant", roleAdmin: "Admin", login: "Connexion", signup: "Inscription", password: "Mot de passe", studyYear: "Année", lblNameReq: "Nom complet", lblNameOpt: "Nom admin", lblEmailStudent: "E-mail", lblEmailAdmin: "E-mail admin", authHeadingStudentLogin: "Connexion Étudiant", authHeadingStudentSignup: "Nouveau compte", authHeadingAdmin: "Connexion Admin", authDescStudent: "Après enregistrement, connectez-vous avec nom + mot de passe ou empreinte.", authDescAdmin: "Accès admin.", btnStudentLogin: "Connexion", btnStudentSignup: "Créer", btnAdminLogin: "Entrer", pendingTitle: "⏳ Vérification", recheck: "Revérifier", changeAccount: "Changer", welcome: "Bienvenue", selectedYear: "Année", homeReady: "Prêt.", home: "Accueil", courses: "Cours", quiz: "Quiz", grades: "Notes", profile: "Profil", noGrades: "Aucune note.", changeAvatar: "Photo", removeAvatar: "Supprimer", adminRequestsTitle: "Vérifications", adminRequestsDesc: "Validation directe.", refreshList: "Actualiser", adminStudentsTitle: "Étudiants", searchStudents: "Recherche...", approveAdmin: "Admin", approveStudent: "Étudiant", suspend: "Suspendre", verifiedLabel: "Vérifié ✓", pendingLabel: "En attente ⏳", sampleCourses: [{ title: "Anatomie dentaire", tag: "Anatomie", desc: "Introduction." }] },
-      de: { dir: "ltr", badge: "🇩🇪 Deutsch", brandSub: "Zahntechnik", logout: "Abmelden", menuTitle: "Menü", settings: "⚙️ Einstellungen", favorites: "⭐ Favoriten", language: "🌐 Sprache", langModalTitle: "Sprache", langModalDesc: "Sofortige Änderung.", roleStudent: "Student", roleAdmin: "Admin", login: "Login", signup: "Registrieren", password: "Passwort", studyYear: "Jahr", lblNameReq: "Name", lblNameOpt: "Admin-Name", lblEmailStudent: "E-Mail", lblEmailAdmin: "Admin-E-Mail", authHeadingStudentLogin: "Studenten-Login", authHeadingStudentSignup: "Neues Konto", authHeadingAdmin: "Admin-Login", authDescStudent: "Danach Login mit Name + Passwort oder Fingerabdruck.", authDescAdmin: "Admin.", btnStudentLogin: "Login", btnStudentSignup: "Erstellen", btnAdminLogin: "Öffnen", pendingTitle: "⏳ Prüfung", recheck: "Neu prüfen", changeAccount: "Wechseln", welcome: "Willkommen", selectedYear: "Jahr", homeReady: "Bereit.", home: "Start", courses: "Kurse", quiz: "Quiz", grades: "Noten", profile: "Profil", noGrades: "Keine Noten.", changeAvatar: "Foto", removeAvatar: "Entfernen", adminRequestsTitle: "Freigaben", adminRequestsDesc: "Direkt.", refreshList: "Aktualisieren", adminStudentsTitle: "Studenten", searchStudents: "Suche...", approveAdmin: "Admin", approveStudent: "Student", suspend: "Sperren", verifiedLabel: "OK ✓", pendingLabel: "Offen ⏳", sampleCourses: [{ title: "Zahnanatomie", tag: "Anatomie", desc: "Einführung." }] },
-      en: { dir: "ltr", badge: "🇬🇧 English", brandSub: "Dental Prosthetics", logout: "Logout", menuTitle: "Menu", settings: "⚙️ Settings", favorites: "⭐ Favorites", language: "🌐 Language", langModalTitle: "Language", langModalDesc: "Instant switch.", roleStudent: "Student", roleAdmin: "Admin", login: "Login", signup: "Sign Up", password: "Password", studyYear: "Year", lblNameReq: "Full Name", lblNameOpt: "Admin Name", lblEmailStudent: "Email", lblEmailAdmin: "Admin Email", authHeadingStudentLogin: "Student Login", authHeadingStudentSignup: "New Account", authHeadingAdmin: "Admin Login", authDescStudent: "After signup, sign in with name + password or fingerprint.", authDescAdmin: "Admin.", btnStudentLogin: "Login", btnStudentSignup: "Create", btnAdminLogin: "Enter", pendingTitle: "⏳ Pending", recheck: "Recheck", changeAccount: "Switch", welcome: "Welcome", selectedYear: "Year", homeReady: "Ready.", home: "Home", courses: "Courses", quiz: "Quiz", grades: "Grades", profile: "Profile", noGrades: "No grades.", changeAvatar: "Photo", removeAvatar: "Remove", adminRequestsTitle: "Requests", adminRequestsDesc: "Direct approval.", refreshList: "Refresh", adminStudentsTitle: "Students", searchStudents: "Search...", approveAdmin: "Admin", approveStudent: "Student", suspend: "Suspend", verifiedLabel: "Verified ✓", pendingLabel: "Pending ⏳", sampleCourses: [{ title: "Dental Anatomy", tag: "Anatomy", desc: "Overview." }] }
+      ar: {
+        dir: "rtl", badge: "🇲🇦 العربية", brandSub: "Prothèse Dentaire", logout: "خروج", menuTitle: "القائمة",
+        settings: "⚙️ الإعدادات", favorites: "⭐ الدروس المفضلة", language: "🌐 تغيير اللغة", quickSearch: "⚡ انتقال سريع",
+        langModalTitle: "اختيار لغة المنصة", langModalDesc: "يتم تحويل الواجهة والدروس والمحتوى فوراً.", cmdPlaceholder: "ابحث عن بوابة أو تبويب...",
+        roleStudent: "تسجيل دخول الطالب", roleAdmin: "تسجيل دخول إداري (Admin)",
+        login: "دخول", signup: "حساب جديد", password: "كلمة السر", studyYear: "السنة الدراسية",
+        lblNameReq: "الاسم الكامل (مطلوب للتحقق)", lblNameOpt: "اسم الإداري (اختياري)",
+        lblEmailStudent: "البريد الإلكتروني (Gmail)", lblEmailAdmin: "البريد الإداري",
+        authHeadingStudentLogin: "دخول الطالب (الاسم والرمز بلا جيمايل بعد الحفظ)", authHeadingStudentSignup: "فضاء الطالب — تسجيل حساب للتحقق",
+        authHeadingAdmin: "تسجيل دخول إداري (Admin)",
+        authDescStudent: "بعد أول تسجيل يتحفظ الحساب؛ ومرة أخرى دخل غير بالاسم والرمز أو البصمة.",
+        authDescAdmin: "لن يُفتح فضاء الإدارة إلا بعد التحقق من الصلاحية الإدارية في قاعدة البيانات.",
+        btnStudentLogin: "دخول الطالب", btnStudentSignup: "إرسال للتحقق", btnAdminLogin: "تحقق ودخول الإدارة",
+        pendingTitle: "⏳ جاري التحقق من الحساب", recheck: "إعادة فحص التحقق", changeAccount: "تغيير الحساب",
+        welcome: "مرحباً", selectedYear: "السنة المختارة", homeReady: "الصفحة الرئيسية جاهزة — يمكنك التنقل بين الدروس والتدريب والنقط.",
+        home: "الرئيسية", courses: "الدروس", quiz: "التدريب", grades: "النقط", profile: "حسابي", noGrades: "لا توجد نقط مضافة حالياً.",
+        changeAvatar: "تغيير صورة الحساب", removeAvatar: "إزالة الصورة", addFav: "+ إضافة عنصر للمفضلة", remove: "حذف", saveFav: "حفظ",
+        adminRequestsTitle: "طلبات التحقق وإدارة الصلاحيات", adminRequestsDesc: "اقبل الطلبة أو الإداريين مباشرة من هنا دون الرجوع إلى Supabase أو GitHub.",
+        refreshList: "تحديث اللائحة", adminStudentsTitle: "ملفات الطلبة (الإدارة)", adminStudentsDesc: "اضغط على اسم أي طالب لفتح ملفه الكامل.",
+        searchStudents: "ابحث بالاسم، القسم، أو الرقم...", backToList: "← رجوع للائحة", toggleVerify: "تبديل حالة التحقق", copyDossier: "نسخ معلومات الملف",
+        approveAdmin: "قبول كـ Admin", approveStudent: "قبول كطالب", suspend: "تعليق", verifiedLabel: "متحقق ✓", pendingLabel: "معلّق ⏳",
+        sampleCourses: [
+          { title: "التشريح السني والإطباق", tag: "Anatomie", desc: "مقدمة في أشكال الأقواس السنية والعلاقات الإطباقية." },
+          { title: "الأطقم السنية الجزئية المتحركة (PAPR)", tag: "Prothèse", desc: "تصميم الهياكل المعدنية والمشابك وتحضير النماذج." },
+          { title: "الأطقم الكاملة (PAT)", tag: "Occlusion", desc: "تسجيل الأبعاد العمودية وتنضيد الأسنان الاصطناعية." }
+        ],
+        sampleQuiz: { title: "اختبار سريع في التعويضات السنية", q: "ما هو الهدف الأساسي من التصميم الإطباقي الصحيح؟", a: "توزيع القوى المضغية بالتوازن وحماية الأنسجة الداعمة." }
+      },
+      fr: {
+        dir: "ltr", badge: "🇫🇷 Français", brandSub: "Prothèse Dentaire", logout: "Déconnexion", menuTitle: "Menu",
+        settings: "⚙️ Paramètres", favorites: "⭐ Cours favoris", language: "🌐 Langue", quickSearch: "⚡ Recherche rapide",
+        langModalTitle: "Choisir la langue de la plateforme", langModalDesc: "L'interface, les cours et le contenu changent instantanément.", cmdPlaceholder: "Rechercher un module...",
+        roleStudent: "Connexion Étudiant", roleAdmin: "Connexion Admin",
+        login: "Connexion", signup: "Inscription", password: "Mot de passe", studyYear: "Année d'étude",
+        lblNameReq: "Nom complet (requis)", lblNameOpt: "Nom admin (optionnel)", lblEmailStudent: "E-mail (Gmail)", lblEmailAdmin: "E-mail administratif",
+        authHeadingStudentLogin: "Connexion Étudiant", authHeadingStudentSignup: "Espace Étudiant — Inscription", authHeadingAdmin: "Connexion Administrateur (Admin)",
+        authDescStudent: "Après enregistrement, connectez-vous avec nom + mot de passe ou empreinte.", authDescAdmin: "L'espace admin s'ouvre uniquement après vérification dans la base.",
+        btnStudentLogin: "Connexion Étudiant", btnStudentSignup: "Envoyer pour vérification", btnAdminLogin: "Vérifier et entrer",
+        pendingTitle: "⏳ Vérification du compte en cours", recheck: "Revérifier", changeAccount: "Changer de compte",
+        welcome: "Bienvenue", selectedYear: "Année choisie", homeReady: "Accueil prêt — accédez aux cours, quiz et notes.",
+        home: "Accueil", courses: "Cours", quiz: "Quiz", grades: "Notes", profile: "Profil", noGrades: "Aucune note disponible pour le moment.",
+        changeAvatar: "Changer la photo de profil", removeAvatar: "Supprimer la photo", addFav: "+ Ajouter aux favoris", remove: "Supprimer", saveFav: "Enregistrer",
+        adminRequestsTitle: "Demandes de vérification et rôles", adminRequestsDesc: "Validez les étudiants ou admins directement depuis Vercel.",
+        refreshList: "Actualiser", adminStudentsTitle: "Dossiers étudiants (Admin)", adminStudentsDesc: "Cliquez sur un étudiant pour ouvrir son dossier complet.",
+        searchStudents: "Rechercher par nom, section ou code...", backToList: "← Retour à la liste", toggleVerify: "Basculer la vérification", copyDossier: "Copier le dossier",
+        approveAdmin: "Valider Admin", approveStudent: "Valider Étudiant", suspend: "Suspendre", verifiedLabel: "Vérifié ✓", pendingLabel: "En attente ⏳",
+        sampleCourses: [
+          { title: "Anatomie dentaire et occlusion", tag: "Anatomie", desc: "Morphologie des arcades et rapports occlusaux." },
+          { title: "Prothèse partielle amovible (PAPR)", tag: "Prothèse", desc: "Conception des châssis, crochets et modèles." },
+          { title: "Prothèse adjointe totale (PAT)", tag: "Occlusion", desc: "Dimension verticale et montage prothétique." }
+        ],
+        sampleQuiz: { title: "Quiz rapide — Prothèse", q: "Quel est l'objectif principal d'une occlusion équilibrée ?", a: "Répartir les forces masticatoires et protéger les tissus de soutien." }
+      },
+      de: {
+        dir: "ltr", badge: "🇩🇪 Deutsch", brandSub: "Zahntechnik", logout: "Abmelden", menuTitle: "Menü",
+        settings: "⚙️ Einstellungen", favorites: "⭐ Favoriten", language: "🌐 Sprache", quickSearch: "⚡ Schnellsuche",
+        langModalTitle: "Plattformsprache wählen", langModalDesc: "Oberfläche, Kurse und Inhalte werden sofort umgestellt.", cmdPlaceholder: "Bereich suchen...",
+        roleStudent: "Studenten-Login", roleAdmin: "Admin-Login",
+        login: "Anmelden", signup: "Registrieren", password: "Passwort", studyYear: "Studienjahr",
+        lblNameReq: "Vollständiger Name (erforderlich)", lblNameOpt: "Admin-Name (optional)", lblEmailStudent: "E-Mail (Gmail)", lblEmailAdmin: "Admin-E-Mail",
+        authHeadingStudentLogin: "Studentenbereich — Anmeldung", authHeadingStudentSignup: "Studentenbereich — Registrierung", authHeadingAdmin: "Administrator-Login (Admin)",
+        authDescStudent: "Nach der Anmeldung Login mit Name + Passwort oder Fingerabdruck.", authDescAdmin: "Der Admin-Bereich öffnet sich nur nach Datenbank-Prüfung.",
+        btnStudentLogin: "Studenten-Login", btnStudentSignup: "Zur Prüfung senden", btnAdminLogin: "Prüfen & Öffnen",
+        pendingTitle: "⏳ Konto wird überprüft", recheck: "Erneut prüfen", changeAccount: "Konto wechseln",
+        welcome: "Willkommen", selectedYear: "Gewähltes Jahr", homeReady: "Startseite bereit — Kurse, Quiz und Noten sind verfügbar.",
+        home: "Start", courses: "Kurse", quiz: "Quiz", grades: "Noten", profile: "Profil", noGrades: "Noch keine Noten vorhanden.",
+        changeAvatar: "Profilbild ändern", removeAvatar: "Bild entfernen", addFav: "+ Zu Favoriten", remove: "Entfernen", saveFav: "Merken",
+        adminRequestsTitle: "Freigaben & Rollenverwaltung", adminRequestsDesc: "Studierende oder Admins direkt über Vercel freischalten.",
+        refreshList: "Aktualisieren", adminStudentsTitle: "Studentenakten (Admin)", adminStudentsDesc: "Klicken Sie auf einen Eintrag, um die Akte zu öffnen.",
+        searchStudents: "Nach Name, Kurs oder Code suchen...", backToList: "← Zurück zur Liste", toggleVerify: "Status umschalten", copyDossier: "Akte kopieren",
+        approveAdmin: "Als Admin freigeben", approveStudent: "Als Student freigeben", suspend: "Sperren", verifiedLabel: "Verifiziert ✓", pendingLabel: "Ausstehend ⏳",
+        sampleCourses: [
+          { title: "Zahnanatomie & Okklusion", tag: "Anatomie", desc: "Bogenformen und okklusale Kontakte im Überblick." },
+          { title: "Modellgussprothese (PAPR)", tag: "Prothetik", desc: "Gerüstplanung, Klammern und Modellanalyse." },
+          { title: "Totalprothetik (PAT)", tag: "Okklusion", desc: "Bisshöhe, Registrierung und Zahnaufstellung." }
+        ],
+        sampleQuiz: { title: "Kurzquiz — Zahntechnik", q: "Was ist das Hauptziel einer ausgewogenen Okklusion?", a: "Gleichmäßige Kraftverteilung zum Schutz des Parodontiums." }
+      },
+      en: {
+        dir: "ltr", badge: "🇬🇧 English", brandSub: "Dental Prosthetics", logout: "Logout", menuTitle: "Menu",
+        settings: "⚙️ Settings", favorites: "⭐ Favorite Courses", language: "🌐 Language", quickSearch: "⚡ Quick Jump",
+        langModalTitle: "Choose Platform Language", langModalDesc: "Interface, courses, and content switch immediately.", cmdPlaceholder: "Search a section...",
+        roleStudent: "Student Login", roleAdmin: "Admin Login",
+        login: "Login", signup: "Sign Up", password: "Password", studyYear: "Study Year",
+        lblNameReq: "Full Name (required)", lblNameOpt: "Admin Name (optional)", lblEmailStudent: "Email (Gmail)", lblEmailAdmin: "Admin Email",
+        authHeadingStudentLogin: "Student Portal — Sign In", authHeadingStudentSignup: "Student Portal — Create Account", authHeadingAdmin: "Administrator Login (Admin)",
+        authDescStudent: "After signup, sign in with name + password or fingerprint.", authDescAdmin: "Admin workspace opens only after verified database approval.",
+        btnStudentLogin: "Student Sign In", btnStudentSignup: "Submit for Verification", btnAdminLogin: "Verify & Enter Admin",
+        pendingTitle: "⏳ Account Verification Pending", recheck: "Recheck Verification", changeAccount: "Switch Account",
+        welcome: "Welcome", selectedYear: "Selected Year", homeReady: "Home is ready — browse courses, quizzes, and grades.",
+        home: "Home", courses: "Courses", quiz: "Quiz", grades: "Grades", profile: "Profile", noGrades: "No grades added yet.",
+        changeAvatar: "Change Profile Photo", removeAvatar: "Remove Photo", addFav: "+ Add to Favorites", remove: "Remove", saveFav: "Save",
+        adminRequestsTitle: "Verification Requests & Roles", adminRequestsDesc: "Approve students or admins directly from Vercel.",
+        refreshList: "Refresh List", adminStudentsTitle: "Student Dossiers (Admin)", adminStudentsDesc: "Click any student to open their full dossier.",
+        searchStudents: "Search by name, section, or code...", backToList: "← Back to List", toggleVerify: "Toggle Verification", copyDossier: "Copy Dossier",
+        approveAdmin: "Approve Admin", approveStudent: "Approve Student", suspend: "Suspend", verifiedLabel: "Verified ✓", pendingLabel: "Pending ⏳",
+        sampleCourses: [
+          { title: "Dental Anatomy & Occlusion", tag: "Anatomy", desc: "Arch morphology and occlusal contact fundamentals." },
+          { title: "Removable Partial Dentures (PAPR)", tag: "Prosthetics", desc: "Framework design, clasps, and cast preparation." },
+          { title: "Complete Dentures (PAT)", tag: "Occlusion", desc: "Vertical dimension and prosthetic tooth setup." }
+        ],
+        sampleQuiz: { title: "Quick Quiz — Prosthetics", q: "What is the primary goal of balanced occlusion?", a: "Distributing bite forces evenly to protect supporting tissues." }
+      }
     };
 
     let sb = null;
@@ -543,7 +692,7 @@
 
     const state = {
       role: "student", mode: "login", user: null, pending: null, year: "1ere", view: "home",
-      theme: "light", lang: "ar", avatar: "", favorites: [], students: [],
+      theme: "light", lang: "ar", avatar: "", favorites: [], students: [], selectedStudentId: null,
       savedAccount: null, passkeyCredId: ""
     };
 
@@ -551,9 +700,7 @@
     const t = () => I18N[state.lang] || I18N.ar;
     const norm = (e) => (e || "").trim().toLowerCase();
 
-    function applyPoster() {
-      $("bgPoster").style.setProperty("--bg-poster-url", `url("${encodeURI(BG_IMAGE_URL)}")`);
-    }
+    function applyPoster() { $("bgPoster").style.setProperty("--bg-poster-url", `url("${encodeURI(BG_IMAGE_URL)}")`); }
 
     function applyTheme(theme) {
       const next = theme === "dark" ? "dark" : "light";
@@ -564,20 +711,59 @@
       try { localStorage.setItem("agodent_theme", next); } catch (_) {}
     }
 
-    function applyLang(lang) {
-      const next = ["ar", "fr", "de", "en"].includes(lang) ? lang : "ar";
-      state.lang = next;
-      const pack = I18N[next];
-      document.documentElement.lang = next;
-      document.documentElement.dir = pack.dir;
-      $("langBadge").textContent = pack.badge;
-      document.querySelectorAll("[data-i18n]").forEach((el) => { if (pack[el.dataset.i18n]) el.textContent = pack[el.dataset.i18n]; });
-      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { if (pack[el.dataset.i18nPlaceholder]) el.placeholder = pack[el.dataset.i18nPlaceholder]; });
-      document.querySelectorAll("[data-select-lang]").forEach((b) => b.classList.toggle("active", b.dataset.selectLang === next));
-      syncAuthUI();
-      $("coursesContent").innerHTML = pack.sampleCourses.map((c) => `<div class="course-card"><div><span class="badge">${c.tag}</span><h3 style="margin:6px 0 4px;">${c.title}</h3><p style="margin:0;color:var(--muted);">${c.desc}</p></div></div>`).join("");
-      $("quizContent").innerHTML = `<div class="empty-box">${pack.homeReady}</div>`;
-      try { localStorage.setItem("agodent_lang", next); } catch (_) {}
+    function renderAvatar() {
+      const label = (state.user?.name || state.user?.email || "GA").slice(0, 2).toUpperCase();
+      const applyTo = (el) => {
+        if (!el) return;
+        if (state.avatar) el.innerHTML = `<img src="${state.avatar}" alt="avatar" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;" />`;
+        else el.textContent = label;
+      };
+      applyTo($("pillAvatar"));
+      applyTo($("settingsAvatarPreview"));
+    }
+
+    function renderFavorites() {
+      const pack = t();
+      $("favCountBadge").textContent = String(state.favorites.length);
+      const box = $("favoritesList");
+      if (!box) return;
+      if (!state.favorites.length) { box.innerHTML = `<div class="empty-box">—</div>`; return; }
+      box.innerHTML = state.favorites.map((item, i) => `
+        <div class="student-row" style="cursor:default;">
+          <div><strong>${item.title}</strong><div class="student-meta">${item.year}</div></div>
+          <button class="ghost" style="width:auto;padding:6px 10px;font-size:12px;" onclick="removeFavorite(${i})">${pack.remove}</button>
+        </div>
+      `).join("");
+    }
+    window.removeFavorite = function (idx) {
+      state.favorites.splice(idx, 1);
+      try { localStorage.setItem("agodent_favorites", JSON.stringify(state.favorites)); } catch (_) {}
+      renderFavorites();
+    };
+    window.addFavoriteCourse = function (encodedTitle) {
+      const title = decodeURIComponent(encodedTitle);
+      if (!state.favorites.some((x) => x.title === title)) {
+        state.favorites.push({ title, year: state.year });
+        try { localStorage.setItem("agodent_favorites", JSON.stringify(state.favorites)); } catch (_) {}
+      }
+      renderFavorites();
+    };
+
+    function renderCoursesAndQuiz() {
+      const pack = t();
+      $("coursesContent").innerHTML = pack.sampleCourses.map((c) => `
+        <div class="course-card">
+          <div style="flex:1;min-width:200px;"><span class="badge">${c.tag}</span><h3 style="margin:6px 0 4px;font-size:15px;">${c.title}</h3><p style="margin:0;color:var(--muted);font-size:13px;">${c.desc}</p></div>
+          <button class="ghost" style="width:auto;padding:8px 12px;font-size:12px;" type="button" onclick="addFavoriteCourse('${encodeURIComponent(c.title)}')">⭐ ${pack.saveFav}</button>
+        </div>
+      `).join("");
+      $("quizContent").innerHTML = `
+        <div class="course-card" style="display:block;">
+          <strong style="font-size:15px;">${pack.sampleQuiz.title}</strong>
+          <p style="margin:8px 0 6px;color:var(--text);font-size:14px;">${pack.sampleQuiz.q}</p>
+          <div class="empty-box" style="padding:12px;text-align:start;">${pack.sampleQuiz.a}</div>
+        </div>
+      `;
     }
 
     function renderSavedBanner() {
@@ -623,6 +809,23 @@
       renderSavedBanner();
     }
 
+    function applyLang(lang) {
+      const next = ["ar", "fr", "de", "en"].includes(lang) ? lang : "ar";
+      state.lang = next;
+      const pack = I18N[next];
+      document.documentElement.lang = next;
+      document.documentElement.dir = pack.dir;
+      $("langBadge").textContent = pack.badge;
+      document.querySelectorAll("[data-i18n]").forEach((el) => { if (pack[el.dataset.i18n]) el.textContent = pack[el.dataset.i18n]; });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { if (pack[el.dataset.i18nPlaceholder]) el.placeholder = pack[el.dataset.i18nPlaceholder]; });
+      document.querySelectorAll("[data-select-lang]").forEach((b) => b.classList.toggle("active", b.dataset.selectLang === next));
+      syncAuthUI();
+      renderCoursesAndQuiz();
+      renderFavorites();
+      if (state.user?.role === "admin") loadProfilesFromSupabase();
+      try { localStorage.setItem("agodent_lang", next); } catch (_) {}
+    }
+
     function setMsg(el, text, type = "ok") { el.textContent = text; el.className = `status show ${type}`; }
 
     function saveLocalAccount(payload) {
@@ -632,13 +835,11 @@
 
     async function enrollPasskey() {
       if (!window.PublicKeyCredential) return setMsg($("settingsMsg"), "المتصفح لا يدعم البصمة.", "err");
-      const challenge = crypto.getRandomValues(new Uint8Array(16));
-      const userId = crypto.getRandomValues(new Uint8Array(16));
       const cred = await navigator.credentials.create({
         publicKey: {
-          challenge,
+          challenge: crypto.getRandomValues(new Uint8Array(16)),
           rp: { name: "GROUPE AGODENT" },
-          user: { id: userId, name: state.savedAccount?.email || "student@agodent.local", displayName: state.savedAccount?.name || "Student" },
+          user: { id: crypto.getRandomValues(new Uint8Array(16)), name: state.savedAccount?.email || "student@agodent.local", displayName: state.savedAccount?.name || "Student" },
           pubKeyCredParams: [{ type: "public-key", alg: -7 }],
           authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required" }
         }
@@ -668,12 +869,52 @@
       render();
     }
 
+    function renderStudentsList() {
+      const pack = t();
+      const q = norm($("studentSearch").value);
+      const list = state.students.filter((s) => !q || norm(s.name).includes(q) || norm(s.section).includes(q) || norm(s.code).includes(q));
+      $("studentsList").innerHTML = list.length
+        ? list.map((s, idx) => `
+          <button class="student-row" data-id="${s.id}" type="button">
+            <div><strong>#${idx + 1} — ${s.name}</strong><div class="student-meta">${s.section} • ${s.code}</div></div>
+            <span class="badge ${s.verified ? "ok" : "warn"}">${s.verified ? pack.verifiedLabel : pack.pendingLabel}</span>
+          </button>
+        `).join("")
+        : `<div class="empty-box">—</div>`;
+      document.querySelectorAll(".student-row[data-id]").forEach((btn) => btn.addEventListener("click", () => openStudentDossier(btn.dataset.id)));
+    }
+
+    function openStudentDossier(id) {
+      const pack = t();
+      const s = state.students.find((x) => String(x.id) === String(id));
+      if (!s) return;
+      state.selectedStudentId = s.id;
+      const rank = state.students.findIndex((x) => String(x.id) === String(id)) + 1;
+      $("dossierTitle").textContent = s.name;
+      $("dossierContent").innerHTML = `
+        <div class="dossier-box"><small>${pack.lblNameReq}</small><strong>${s.name}</strong></div>
+        <div class="dossier-box"><small>#</small><strong>#${rank} (${s.code})</strong></div>
+        <div class="dossier-box"><small>${pack.roleStudent}</small><strong>${s.section}</strong></div>
+        <div class="dossier-box"><small>${pack.lblEmailStudent}</small><strong>${s.email}</strong></div>
+        <div class="dossier-box"><small>Status</small><strong>${s.verified ? pack.verifiedLabel : pack.pendingLabel}</strong></div>
+      `;
+      $("admin-list").classList.add("hidden");
+      $("admin-dossier").classList.remove("hidden");
+    }
+
     async function loadProfilesFromSupabase() {
       const pack = t();
       const box = $("pendingAdminList");
       if (!sb) return;
       const { data, error } = await sb.from("profiles").select("*").order("created_at", { ascending: false });
       if (error) return setMsg($("adminRequestsMsg"), error.message, "err");
+      state.students = (data || []).map((p, idx) => ({
+        id: p.id, code: p.student_code || `AGD-${String(idx + 1).padStart(3, "0")}`,
+        name: p.full_name || p.email, email: p.email,
+        section: p.role === "admin" ? "Admin" : `${p.study_year || "1ere"} — Prothèse Dentaire`,
+        verified: Boolean(p.verified), role: p.role || "student"
+      }));
+      renderStudentsList();
       box.innerHTML = (data || []).map((p) => `
         <div class="student-row" style="flex-wrap:wrap;cursor:default;">
           <div style="flex:1;min-width:180px;"><strong>${p.full_name || p.email}</strong><div class="student-meta">${p.email} • ${p.role} • ${p.verified ? pack.verifiedLabel : pack.pendingLabel}</div></div>
@@ -685,7 +926,6 @@
         </div>
       `).join("");
     }
-
     window.updateAccess = async function (id, role, verified) {
       if (!sb) return;
       const { error } = await sb.from("profiles").update({ role, verified }).eq("id", id);
@@ -705,6 +945,9 @@
       $("bottomNav").classList.toggle("hidden", !authed || state.user.role === "admin");
       $("userPill").classList.toggle("hidden", !authed && !hasPending);
 
+      renderAvatar();
+      renderFavorites();
+
       if (hasPending) {
         $("pillName").textContent = state.pending.name || state.pending.email;
         $("pendingRoleBadge").textContent = pack.pendingLabel;
@@ -718,11 +961,34 @@
 
       $("homeName").textContent = state.user.name || state.user.email;
       $("homeYearLabel").textContent = state.year;
+      $("coursesYearBadge").textContent = state.year;
       $("profileName").textContent = state.user.name || "—";
       $("profileEmail").textContent = state.user.email || "—";
-      ["home", "courses", "quiz", "grades", "profile", "settings", "favorites"].forEach((v) => $("view-" + v).classList.toggle("hidden", state.view !== v));
+      ["home", "courses", "quiz", "grades", "profile", "settings", "favorites"].forEach((v) => {
+        const el = $("view-" + v);
+        if (!el) return;
+        const show = state.view === v;
+        el.classList.toggle("hidden", !show);
+        if (show) { el.classList.remove("portal-anim"); void el.offsetWidth; el.classList.add("portal-anim"); }
+      });
       document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === state.view));
+      document.querySelectorAll("#yearPicker .chip").forEach((b) => b.classList.toggle("active", b.dataset.year === state.year));
     }
+
+    function openCmd(open) {
+      $("cmdModal").classList.toggle("hidden", !open);
+      if (open) { $("cmdInput").value = ""; renderCmd(""); $("cmdInput").focus(); }
+    }
+    function renderCmd(q) {
+      const pack = t();
+      const items = [
+        { label: pack.home, view: "home" }, { label: pack.courses, view: "courses" }, { label: pack.quiz, view: "quiz" },
+        { label: pack.grades, view: "grades" }, { label: pack.profile, view: "profile" },
+        { label: pack.settings, view: "settings" }, { label: pack.favorites, view: "favorites" }
+      ].filter((x) => !q || x.label.toLowerCase().includes(q.toLowerCase()));
+      $("cmdResults").innerHTML = items.map((x) => `<button class="drawer-item" type="button" onclick="jumpCmd('${x.view}')"><span>${x.label}</span><span>↵</span></button>`).join("");
+    }
+    window.jumpCmd = function (view) { state.view = view; openCmd(false); render(); };
 
     $("authForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -746,11 +1012,8 @@
 
       if (sb && email) {
         try {
-          if (state.mode === "signup") {
-            await sb.auth.signUp({ email, password: pass, options: { data: { full_name: name, study_year: year, role: "student" } } });
-          } else {
-            await sb.auth.signInWithPassword({ email, password: pass });
-          }
+          if (state.mode === "signup") await sb.auth.signUp({ email, password: pass, options: { data: { full_name: name, study_year: year, role: "student" } } });
+          else await sb.auth.signInWithPassword({ email, password: pass });
         } catch (_) {}
       }
 
@@ -764,19 +1027,25 @@
     $("btnBioLogin").addEventListener("click", () => loginWithPasskey().catch(() => setMsg($("authMsg"), "تعذر التحقق بالبصمة.", "err")));
     $("btnQuickBioForm").addEventListener("click", () => loginWithPasskey().catch(() => setMsg($("authMsg"), "تعذر التحقق بالبصمة.", "err")));
     $("btnEnrollBio").addEventListener("click", () => enrollPasskey().catch(() => setMsg($("settingsMsg"), "تعذر تفعيل البصمة.", "err")));
-    $("btnForgetSaved").addEventListener("click", () => {
-      state.savedAccount = null;
-      try { localStorage.removeItem("agodent_saved_account"); } catch (_) {}
-      renderSavedBanner();
-    });
+    $("btnForgetSaved").addEventListener("click", () => { state.savedAccount = null; try { localStorage.removeItem("agodent_saved_account"); } catch (_) {} renderSavedBanner(); });
 
-    $("btnLogout").addEventListener("click", async () => {
-      if (sb) { try { await sb.auth.signOut(); } catch (_) {} }
-      state.user = null; state.pending = null; state.view = "home";
-      render();
-    });
+    $("btnLogout").addEventListener("click", async () => { if (sb) { try { await sb.auth.signOut(); } catch (_) {} } state.user = null; state.pending = null; state.view = "home"; render(); });
     $("btnPendingLogout").addEventListener("click", () => { state.user = null; state.pending = null; render(); });
     $("btnRecheck").addEventListener("click", () => { if (state.pending) { state.user = { ...state.pending }; state.pending = null; render(); } });
+    $("btnRefreshProfiles").addEventListener("click", loadProfilesFromSupabase);
+    $("studentSearch").addEventListener("input", renderStudentsList);
+    $("btnBackToList").addEventListener("click", () => { $("admin-dossier").classList.add("hidden"); $("admin-list").classList.remove("hidden"); });
+    $("btnToggleVerify").addEventListener("click", async () => {
+      const s = state.students.find((x) => String(x.id) === String(state.selectedStudentId));
+      if (!s) return;
+      await window.updateAccess(s.id, s.role || "student", !s.verified);
+      openStudentDossier(s.id);
+    });
+    $("btnCopyDossier").addEventListener("click", async () => {
+      const s = state.students.find((x) => String(x.id) === String(state.selectedStudentId));
+      if (!s) return;
+      try { await navigator.clipboard.writeText(`${s.name} | ${s.email} | ${s.section}`); } catch (_) {}
+    });
 
     $("btnTheme").addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
     $("btnMenu").addEventListener("click", () => { $("sideDrawer").classList.add("open"); $("drawerBackdrop").classList.remove("hidden"); });
@@ -788,10 +1057,17 @@
       if (act === "lang") $("langModal").classList.remove("hidden");
       if (act === "settings") { state.view = "settings"; render(); }
       if (act === "favorites") { state.view = "favorites"; render(); }
+      if (act === "cmd") openCmd(true);
       if (act === "biometric") enrollPasskey().catch(() => {});
     }));
     $("btnCloseLangModal").addEventListener("click", () => $("langModal").classList.add("hidden"));
     document.querySelectorAll("[data-select-lang]").forEach((b) => b.addEventListener("click", () => { applyLang(b.dataset.selectLang); $("langModal").classList.add("hidden"); }));
+    $("btnCloseCmd").addEventListener("click", () => openCmd(false));
+    $("cmdInput").addEventListener("input", (e) => renderCmd(e.target.value.trim()));
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openCmd(true); }
+      if (e.key === "Escape") { $("sideDrawer").classList.remove("open"); $("drawerBackdrop").classList.add("hidden"); $("langModal").classList.add("hidden"); openCmd(false); }
+    });
 
     $("roleStudent").addEventListener("click", () => { state.role = "student"; syncAuthUI(); });
     $("roleAdmin").addEventListener("click", () => { state.role = "admin"; syncAuthUI(); });
@@ -803,15 +1079,14 @@
     $("inpAvatarFile").addEventListener("change", (e) => {
       const f = e.target.files?.[0]; if (!f) return;
       const r = new FileReader();
-      r.onload = () => { state.avatar = String(r.result || ""); try { localStorage.setItem("agodent_avatar", state.avatar); } catch (_) {} $("settingsAvatarPreview").innerHTML = `<img src="${state.avatar}" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;"/>`; };
+      r.onload = () => { state.avatar = String(r.result || ""); try { localStorage.setItem("agodent_avatar", state.avatar); } catch (_) {} renderAvatar(); setMsg($("settingsMsg"), "✓", "ok"); };
       r.readAsDataURL(f);
     });
-    $("btnRemoveAvatar").addEventListener("click", () => { state.avatar = ""; try { localStorage.removeItem("agodent_avatar"); } catch (_) {} $("settingsAvatarPreview").textContent = "GA"; });
+    $("btnRemoveAvatar").addEventListener("click", () => { state.avatar = ""; try { localStorage.removeItem("agodent_avatar"); } catch (_) {} renderAvatar(); setMsg($("settingsMsg"), "✓", "ok"); });
     $("btnAddSampleFav").addEventListener("click", () => {
-      state.favorites.push({ title: `${state.year} #${state.favorites.length + 1}` });
+      state.favorites.push({ title: `${state.year} — #${state.favorites.length + 1}`, year: state.year });
       try { localStorage.setItem("agodent_favorites", JSON.stringify(state.favorites)); } catch (_) {}
-      $("favCountBadge").textContent = String(state.favorites.length);
-      $("favoritesList").innerHTML = state.favorites.map((x) => `<div class="student-row" style="cursor:default;"><strong>${x.title}</strong></div>`).join("");
+      renderFavorites();
     });
 
     window.addEventListener("scroll", () => {
@@ -826,6 +1101,7 @@
         applyLang(localStorage.getItem("agodent_lang") || "ar");
         state.savedAccount = JSON.parse(localStorage.getItem("agodent_saved_account") || "null");
         state.passkeyCredId = localStorage.getItem("agodent_passkey_id") || "";
+        state.avatar = localStorage.getItem("agodent_avatar") || "";
         state.favorites = JSON.parse(localStorage.getItem("agodent_favorites") || "[]");
       } catch (_) {}
       render();
