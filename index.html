@@ -11,24 +11,29 @@
       --navy-2: #071b42;
       --red: #d91e36;
       --bg: #eef3fa;
-      --glass: rgba(255, 255, 255, 0.72);
-      --glass-strong: rgba(255, 255, 255, 0.88);
-      --glass-border: rgba(255, 255, 255, 0.65);
+      --glass: rgba(255, 255, 255, 0.76);
+      --glass-strong: rgba(255, 255, 255, 0.9);
+      --glass-border: rgba(255, 255, 255, 0.72);
       --text: #0f172a;
       --muted: #526071;
-      --border: rgba(15, 23, 42, 0.1);
-      --soft: rgba(255, 255, 255, 0.55);
-      --empty-bg: rgba(248, 250, 252, 0.62);
-      --empty-border: rgba(12, 45, 107, 0.22);
+      --border: rgba(15, 23, 42, 0.12);
+      --soft: rgba(255, 255, 255, 0.62);
+      --empty-bg: rgba(248, 250, 252, 0.72);
+      --empty-border: rgba(12, 45, 107, 0.24);
       --badge-bg: rgba(12, 45, 107, 0.1);
       --badge-text: #0c2d6b;
-      --shadow: 0 12px 32px rgba(7, 27, 66, 0.1);
+      --shadow: 0 12px 32px rgba(7, 27, 66, 0.12);
       --ok: #15803d;
       --ok-bg: rgba(21, 128, 61, 0.16);
       --err: #b91c1c;
       --err-bg: rgba(185, 28, 28, 0.16);
+      --warn: #b45309;
+      --warn-bg: rgba(245, 158, 11, 0.18);
       --pill-bg: rgba(255, 255, 255, 0.16);
       --pill-border: rgba(255, 255, 255, 0.28);
+      --bg-img-opacity: 0.14;
+      --bg-img-filter: saturate(0.85) contrast(1.02);
+      --bg-overlay: linear-gradient(180deg, rgba(238, 243, 250, 0.76), rgba(238, 243, 250, 0.92));
     }
 
     html[data-theme="dark"] {
@@ -36,24 +41,29 @@
       --navy-2: #050c1d;
       --red: #f43f5e;
       --bg: #050a14;
-      --glass: rgba(15, 23, 42, 0.66);
-      --glass-strong: rgba(11, 18, 34, 0.86);
-      --glass-border: rgba(148, 163, 184, 0.22);
+      --glass: rgba(15, 23, 42, 0.72);
+      --glass-strong: rgba(11, 18, 34, 0.9);
+      --glass-border: rgba(148, 163, 184, 0.24);
       --text: #f1f5f9;
       --muted: #94a3b8;
-      --border: rgba(148, 163, 184, 0.16);
-      --soft: rgba(30, 41, 59, 0.65);
-      --empty-bg: rgba(9, 15, 30, 0.65);
-      --empty-border: rgba(148, 163, 184, 0.28);
+      --border: rgba(148, 163, 184, 0.18);
+      --soft: rgba(30, 41, 59, 0.68);
+      --empty-bg: rgba(9, 15, 30, 0.72);
+      --empty-border: rgba(148, 163, 184, 0.3);
       --badge-bg: rgba(59, 130, 246, 0.2);
       --badge-text: #93c5fd;
-      --shadow: 0 16px 36px rgba(0, 0, 0, 0.52);
+      --shadow: 0 16px 36px rgba(0, 0, 0, 0.56);
       --ok: #4ade80;
       --ok-bg: rgba(21, 128, 61, 0.24);
       --err: #fda4af;
       --err-bg: rgba(185, 28, 28, 0.28);
+      --warn: #fcd34d;
+      --warn-bg: rgba(180, 83, 9, 0.28);
       --pill-bg: rgba(15, 23, 42, 0.58);
       --pill-border: rgba(148, 163, 184, 0.3);
+      --bg-img-opacity: 0.11;
+      --bg-img-filter: brightness(0.45) contrast(1.15) saturate(0.75);
+      --bg-overlay: linear-gradient(180deg, rgba(5, 10, 20, 0.8), rgba(5, 10, 20, 0.94));
     }
 
     * {
@@ -64,13 +74,35 @@
 
     body {
       margin: 0;
-      background:
-        radial-gradient(circle at 12% 8%, rgba(217, 30, 54, 0.14), transparent 36%),
-        radial-gradient(circle at 88% 18%, rgba(29, 78, 216, 0.18), transparent 40%),
-        var(--bg);
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 92px;
+      padding-bottom: 96px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* خلفية البوستر مع الدارك مود */
+    .bg-poster {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image: var(--bg-poster-url, none);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: var(--bg-img-opacity);
+      filter: var(--bg-img-filter);
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .bg-poster-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: var(--bg-overlay);
+      pointer-events: none;
     }
 
     .topbar {
@@ -88,7 +120,7 @@
     }
 
     .topbar-inner {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -97,119 +129,36 @@
       flex-wrap: wrap;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 800;
-      min-width: 0;
-      flex: 1 1 auto;
-    }
-
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; min-width: 0; flex: 1 1 auto; }
     .logo-dot {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      backdrop-filter: blur(10px);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 13px;
-      flex-shrink: 0;
+      width: 34px; height: 34px; border-radius: 11px;
+      background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(10px); color: #fff; display: grid; place-items: center;
+      font-weight: 900; font-size: 13px; flex-shrink: 0;
     }
+    .brand-title { font-size: 13px; line-height: 1.15; white-space: nowrap; }
+    .brand-sub { font-size: 10px; opacity: 0.82; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 160px; }
 
-    .brand-title {
-      font-size: 13px;
-      line-height: 1.15;
-      white-space: nowrap;
-    }
-
-    .brand-sub {
-      font-size: 10px;
-      opacity: 0.82;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 150px;
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .glass-icon-btn {
-      width: 36px;
-      height: 36px;
-      padding: 0;
-      border-radius: 11px;
-      background: var(--pill-bg);
-      border: 1px solid var(--pill-border);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      flex-shrink: 0;
+      width: 36px; height: 36px; padding: 0; border-radius: 11px;
+      background: var(--pill-bg); border: 1px solid var(--pill-border);
+      backdrop-filter: blur(10px); color: #fff; display: grid; place-items: center; cursor: pointer;
     }
-
-    .glass-icon-btn:hover { background: rgba(255, 255, 255, 0.24); }
-    .glass-icon-btn svg {
-      width: 18px;
-      height: 18px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
+    .glass-icon-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
 
     .user-pill {
-      background: var(--pill-bg);
-      border: 1px solid var(--pill-border);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      color: #fff;
-      padding: 4px 6px 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      max-width: 170px;
+      background: var(--pill-bg); border: 1px solid var(--pill-border); backdrop-filter: blur(10px);
+      color: #fff; padding: 4px 6px 4px 10px; border-radius: 999px; font-size: 11px;
+      display: flex; align-items: center; gap: 6px; max-width: 175px;
     }
-
-    .user-pill-name {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      max-width: 96px;
-      font-weight: 700;
-    }
-
+    .user-pill-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 98px; font-weight: 700; }
     .btn-logout-sm {
-      width: auto;
-      padding: 4px 8px;
-      border-radius: 999px;
-      font-size: 10px;
-      background: rgba(255, 255, 255, 0.2);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      flex-shrink: 0;
+      width: auto; padding: 4px 8px; border-radius: 999px; font-size: 10px;
+      background: rgba(255, 255, 255, 0.2); color: #fff; border: 1px solid rgba(255, 255, 255, 0.25);
     }
 
-    main {
-      max-width: 960px;
-      margin: -8px auto 0;
-      padding: 0 14px;
-    }
-
+    main { max-width: 980px; margin: -8px auto 0; padding: 0 14px; }
     .card {
       background: var(--glass);
       backdrop-filter: blur(18px);
@@ -222,218 +171,98 @@
     }
 
     .role-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: var(--soft);
-      padding: 5px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      margin-bottom: 12px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      background: var(--soft); padding: 5px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 12px;
     }
+    .role-btn { background: transparent; color: var(--muted); border: 1px solid transparent; padding: 9px 10px; border-radius: 10px; font-size: 13px; }
+    .role-btn.active { background: var(--glass-strong); color: var(--text); border-color: var(--glass-border); }
 
-    .role-btn {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid transparent;
-      padding: 9px 10px;
-      border-radius: 10px;
-      font-size: 13px;
-    }
-
-    .role-btn.active {
-      background: var(--glass-strong);
-      color: var(--text);
-      border-color: var(--glass-border);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
-    }
-
-    label {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
-
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
     input, select, button {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      font-size: 14px;
+      width: 100%; padding: 11px 13px; border-radius: 12px;
+      border: 1px solid var(--border); font-size: 14px;
     }
+    input, select { background: var(--empty-bg); color: var(--text); }
+    button { background: linear-gradient(135deg, var(--red), #be123c); color: #fff; border: none; font-weight: 700; cursor: pointer; }
+    button.navy { background: linear-gradient(135deg, var(--navy), #1e40af); }
+    button.ghost { background: var(--soft); color: var(--text); border: 1px solid var(--glass-border); }
 
-    input, select {
-      background: var(--empty-bg);
-      color: var(--text);
-      backdrop-filter: blur(8px);
-    }
-
-    button {
-      background: linear-gradient(135deg, var(--red), #be123c);
-      color: #fff;
-      border: none;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    button.navy {
-      background: linear-gradient(135deg, var(--navy), #1e40af);
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 10px 0;
-    }
-
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
     .chip {
-      width: auto;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: var(--soft);
-      backdrop-filter: blur(10px);
-      color: var(--text);
-      border: 1px solid var(--glass-border);
-      font-size: 13px;
+      width: auto; padding: 8px 14px; border-radius: 999px;
+      background: var(--soft); color: var(--text); border: 1px solid var(--glass-border); font-size: 13px;
     }
-
-    .chip.active {
-      background: linear-gradient(135deg, var(--navy), #2563eb);
-      color: #fff;
-      border-color: transparent;
-    }
+    .chip.active { background: linear-gradient(135deg, var(--navy), #2563eb); color: #fff; border-color: transparent; }
 
     .empty-box {
-      border: 1.5px dashed var(--empty-border);
-      border-radius: 16px;
-      padding: 28px 16px;
-      text-align: center;
-      color: var(--muted);
-      background: var(--empty-bg);
-      backdrop-filter: blur(10px);
-      font-size: 14px;
+      border: 1.5px dashed var(--empty-border); border-radius: 16px; padding: 24px 16px;
+      text-align: center; color: var(--muted); background: var(--empty-bg); font-size: 14px;
     }
+
+    .student-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 14px; border-radius: 15px; border: 1px solid var(--glass-border);
+      background: var(--glass-strong); margin-bottom: 8px; cursor: pointer; text-align: right;
+    }
+    .student-row:hover { border-color: var(--navy); }
+    .student-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .dossier-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 10px;
+    }
+    .dossier-box {
+      padding: 12px; border-radius: 14px; background: var(--empty-bg); border: 1px solid var(--border);
+    }
+    .dossier-box small { display: block; color: var(--muted); font-size: 11px; }
+    .dossier-box strong { font-size: 14px; }
 
     .badge {
-      font-size: 11px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      border: 1px solid var(--glass-border);
-      font-weight: 700;
-      white-space: nowrap;
+      font-size: 11px; padding: 4px 10px; border-radius: 999px;
+      background: var(--badge-bg); color: var(--badge-text); border: 1px solid var(--glass-border); font-weight: 700; white-space: nowrap;
     }
+    .badge.ok { background: var(--ok-bg); color: var(--ok); }
+    .badge.warn { background: var(--warn-bg); color: var(--warn); }
+    .badge.admin { background: rgba(244, 63, 94, 0.16); color: var(--red); }
 
-    .badge.admin {
-      background: rgba(244, 63, 94, 0.16);
-      color: var(--red);
-    }
-
-    .status {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 13px;
-      display: none;
-    }
-
+    .status { margin-top: 10px; padding: 10px 12px; border-radius: 12px; font-size: 13px; display: none; }
     .status.show { display: block; }
     .status.ok { background: var(--ok-bg); color: var(--ok); }
     .status.err { background: var(--err-bg); color: var(--err); }
+    .status.warn { background: var(--warn-bg); color: var(--warn); }
     .hidden { display: none !important; }
 
     .bottom-nav {
-      position: fixed;
-      bottom: 10px;
-      left: 12px;
-      right: 12px;
-      max-width: 960px;
-      margin: 0 auto;
-      background: var(--glass-strong);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--glass-border);
-      border-radius: 20px;
-      box-shadow: var(--shadow);
-      display: flex;
-      justify-content: space-around;
-      padding: 6px;
-      z-index: 30;
+      position: fixed; bottom: 10px; left: 12px; right: 12px; max-width: 980px; margin: 0 auto;
+      background: var(--glass-strong); backdrop-filter: blur(18px); border: 1px solid var(--glass-border);
+      border-radius: 20px; box-shadow: var(--shadow); display: flex; justify-content: space-around; padding: 6px; z-index: 30;
     }
-
     .nav-btn {
-      flex: 1;
-      background: transparent;
-      color: var(--muted);
-      border-radius: 14px;
-      padding: 8px 4px;
-      font-size: 11px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      border: 1px solid transparent;
+      flex: 1; background: transparent; color: var(--muted); border-radius: 14px; padding: 8px 4px;
+      font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 3px; border: 1px solid transparent;
     }
-
-    .nav-btn.active {
-      color: var(--text);
-      background: var(--soft);
-      border-color: var(--glass-border);
-      font-weight: 800;
-    }
-
-    .nav-ico {
-      width: 22px;
-      height: 22px;
-      border-radius: 8px;
-      display: grid;
-      place-items: center;
-      background: var(--badge-bg);
-      border: 1px solid var(--glass-border);
-    }
-
-    .nav-ico svg {
-      width: 13px;
-      height: 13px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2.1;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
+    .nav-btn.active { color: var(--text); background: var(--soft); border-color: var(--glass-border); font-weight: 800; }
+    .nav-ico { width: 22px; height: 22px; border-radius: 8px; display: grid; place-items: center; background: var(--badge-bg); border: 1px solid var(--glass-border); }
+    .nav-ico svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2.1; }
   </style>
 </head>
 <body>
+  <div id="bgPoster" class="bg-poster"></div>
+  <div class="bg-poster-overlay"></div>
+
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
         <div class="logo-dot">GA</div>
         <div style="min-width:0;">
           <div class="brand-title">GROUPE AGODENT</div>
-          <div class="brand-sub">Formation Paramédicale</div>
+          <div class="brand-sub">Prothèse Dentaire</div>
         </div>
       </div>
 
       <div class="top-actions">
-        <button
-          id="btnTheme"
-          class="glass-icon-btn"
-          type="button"
-          aria-label="تبديل الوضع الليلي والنهاري"
-          title="Dark / Light Mode"
-        >
-          <svg id="iconMoon" viewBox="0 0 24 24">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z" />
-          </svg>
+        <button id="btnTheme" class="glass-icon-btn" type="button" aria-label="تبديل الوضع الليلي والنهاري" title="Dark / Light Mode">
+          <svg id="iconMoon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z" /></svg>
           <svg id="iconSun" class="hidden" viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="4" />
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
@@ -449,9 +278,9 @@
   </header>
 
   <main>
-    <!-- Auth (طالب / إداري) -->
+    <!-- Auth -->
     <section id="authCard" class="card">
-      <div class="role-switch" role="tablist">
+      <div class="role-switch">
         <button id="roleStudent" class="role-btn active" type="button">تسجيل دخول الطالب</button>
         <button id="roleAdmin" class="role-btn" type="button">تسجيل دخول إداري (Admin)</button>
       </div>
@@ -459,7 +288,7 @@
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <div>
           <h2 id="authHeading" style="margin:0;font-size:18px;">فضاء الطالب — تسجيل الدخول</h2>
-          <p id="authDesc" style="margin:4px 0 0;color:var(--muted);font-size:13px;">دخل الجيمايل والرمز باش تفتح الصفحة الرئيسية.</p>
+          <p id="authDesc" style="margin:4px 0 0;color:var(--muted);font-size:13px;">دخل الاسم والجيمايل والرمز؛ ولن يُفتح السيت إلا بعد التحقق من الحساب.</p>
         </div>
         <div id="studentModeChips" style="display:flex;gap:6px;">
           <button id="tabLogin" class="chip active" type="button">دخول</button>
@@ -468,9 +297,9 @@
       </div>
 
       <form id="authForm" class="grid-2" style="margin-top:12px;">
-        <div id="fieldName" class="hidden">
-          <label>الاسم الكامل</label>
-          <input id="inpName" type="text" placeholder="الاسم الكامل" />
+        <div id="fieldName">
+          <label id="lblName">الاسم الكامل (مطلوب للتحقق)</label>
+          <input id="inpName" type="text" required placeholder="مثال: لحسين فرح" />
         </div>
         <div>
           <label id="lblEmail">البريد الإلكتروني (Gmail)</label>
@@ -480,7 +309,7 @@
           <label>كلمة السر</label>
           <input id="inpPass" type="password" required minlength="6" placeholder="••••••••" />
         </div>
-        <div id="fieldYear" class="hidden">
+        <div id="fieldYear">
           <label>السنة الدراسية</label>
           <select id="inpYear">
             <option value="1ere">1ère année</option>
@@ -489,38 +318,44 @@
           </select>
         </div>
         <div style="grid-column:1/-1;">
-          <button id="btnAuthSubmit" class="navy" type="submit">دخول الطالب</button>
+          <button id="btnAuthSubmit" class="navy" type="submit">إرسال للتحقق والدخول</button>
         </div>
       </form>
       <div id="authMsg" class="status"></div>
     </section>
 
-    <!-- App -->
-    <section id="appSection" class="hidden">
-      <!-- 1. الرئيسية -->
+    <!-- شاشة انتظار التحقق (تمنع الدخول حتى يتم التحقق) -->
+    <section id="pendingCard" class="card hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <h2 style="margin:0;">⏳ جاري التحقق من الحساب</h2>
+        <span id="pendingRoleBadge" class="badge warn">بانتظار التحقق</span>
+      </div>
+      <p id="pendingText" style="color:var(--muted);font-size:14px;line-height:1.7;margin:10px 0 14px;"></p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="btnRecheck" class="navy" style="width:auto;" type="button">إعادة فحص التحقق</button>
+        <button id="btnPendingLogout" class="ghost" style="width:auto;" type="button">تغيير الحساب</button>
+      </div>
+      <div id="pendingMsg" class="status"></div>
+    </section>
+
+    <!-- واجهة الطالب (بعد التحقق) -->
+    <section id="studentApp" class="hidden">
       <div id="view-home" class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
           <div>
             <h2 style="margin:0;">مرحباً، <span id="homeName">طالب</span></h2>
-            <p style="margin:4px 0 0;color:var(--muted);font-size:13px;">
-              السنة المختارة: <strong id="homeYearLabel">1ère année</strong>
-            </p>
+            <p style="margin:4px 0 0;color:var(--muted);font-size:13px;">السنة المختارة: <strong id="homeYearLabel">1ère année</strong></p>
           </div>
-          <span id="roleBadge" class="badge">طالب</span>
+          <span class="badge ok">تم التحقق ✓</span>
         </div>
-
         <div class="chips" id="yearPicker" style="margin-top:14px;">
           <button class="chip" data-year="1ere" type="button">1ère année</button>
           <button class="chip" data-year="2eme" type="button">2ème année</button>
           <button class="chip" data-year="3eme" type="button">3ème année</button>
         </div>
-
-        <div class="empty-box" style="margin-top:10px;">
-          الصفحة الرئيسية جاهزة — غادي نزيدو فيها الأقسام من بعد.
-        </div>
+        <div class="empty-box" style="margin-top:10px;">الصفحة الرئيسية جاهزة — غادي نزيدو فيها الأقسام من بعد.</div>
       </div>
 
-      <!-- 2. الدروس (خاوي) -->
       <div id="view-courses" class="card hidden">
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <h2 style="margin:0;">الدروس</h2>
@@ -529,78 +364,100 @@
         <div class="empty-box" style="margin-top:12px;">لا توجد دروس مضافة حالياً.</div>
       </div>
 
-      <!-- 3. التدريب (خاوي) -->
       <div id="view-quiz" class="card hidden">
         <h2 style="margin:0 0 10px;">التدريب</h2>
         <div class="empty-box">لا توجد تمارين أو أسئلة مضافة حالياً.</div>
       </div>
 
-      <!-- 4. النقط (خاوي) -->
       <div id="view-grades" class="card hidden">
         <h2 style="margin:0 0 10px;">النقط</h2>
         <div class="empty-box">لا توجد نقط مضافة حالياً.</div>
       </div>
 
-      <!-- 5. حسابي / الإدارة -->
       <div id="view-profile" class="card hidden">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <h2 style="margin:0;" id="profileHeading">حسابي</h2>
-          <span id="profileRoleBadge" class="badge">طالب</span>
-        </div>
+        <h2 style="margin:0 0 10px;">حسابي</h2>
         <div class="empty-box">
           <div id="profileName" style="font-weight:700;color:var(--text);">—</div>
           <div id="profileEmail" style="margin-top:4px;">—</div>
-          <div id="adminNotice" class="hidden" style="margin-top:10px;font-size:12px;color:var(--navy);">
-            وضع الإدارة مفعّل — جاهز لربط أدوات التدبير من بعد.
+        </div>
+      </div>
+    </section>
+
+    <!-- واجهة الإداري المختلفة (ملفات الطلبة) -->
+    <section id="adminApp" class="hidden">
+      <div id="admin-list" class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div>
+            <h2 style="margin:0;">ملفات الطلبة (الإدارة)</h2>
+            <p style="margin:4px 0 0;color:var(--muted);font-size:13px;">اضغط على اسم أي طالب لفتح ملفه الكامل.</p>
           </div>
+          <span class="badge admin">Admin Verified</span>
+        </div>
+        <input id="studentSearch" type="search" placeholder="ابحث بالاسم، القسم، أو الرقم..." style="margin-top:12px;" />
+        <div id="studentsList" style="margin-top:12px;"></div>
+      </div>
+
+      <div id="admin-dossier" class="card hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <h2 id="dossierTitle" style="margin:0;">ملف الطالب</h2>
+          <button id="btnBackToList" class="ghost" style="width:auto;" type="button">← رجوع للائحة</button>
+        </div>
+        <div id="dossierContent" class="dossier-grid"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
+          <button id="btnToggleVerify" class="navy" style="width:auto;" type="button">تبديل حالة التحقق</button>
         </div>
       </div>
     </section>
   </main>
 
   <nav id="bottomNav" class="bottom-nav hidden">
-    <button class="nav-btn active" data-view="home" type="button">
-      <span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></span>
-      <span>الرئيسية</span>
-    </button>
-    <button class="nav-btn" data-view="courses" type="button">
-      <span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z"/></svg></span>
-      <span>الدروس</span>
-    </button>
-    <button class="nav-btn" data-view="quiz" type="button">
-      <span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2h6c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg></span>
-      <span>التدريب</span>
-    </button>
-    <button class="nav-btn" data-view="grades" type="button">
-      <span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M12 20V4M20 20v-7"/></svg></span>
-      <span>النقط</span>
-    </button>
-    <button class="nav-btn" data-view="profile" type="button">
-      <span class="nav-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
-      <span id="navProfileLabel">حسابي</span>
-    </button>
+    <button class="nav-btn active" data-view="home" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></span><span>الرئيسية</span></button>
+    <button class="nav-btn" data-view="courses" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z"/></svg></span><span>الدروس</span></button>
+    <button class="nav-btn" data-view="quiz" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2h6c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg></span><span>التدريب</span></button>
+    <button class="nav-btn" data-view="grades" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M12 20V4M20 20v-7"/></svg></span><span>النقط</span></button>
+    <button class="nav-btn" data-view="profile" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>حسابي</span></button>
   </nav>
 
   <script>
     const SUPABASE_URL = "https://tizkbbaaltsvfrsjagom.supabase.co";
     const SUPABASE_KEY = "sb_publishable_tANhnwily9sA4EkaBPppQg_lXgSTo-J";
+
+    // ضع صورة البوستر في المستودع باسم assets/agodent-bg.jpg لتظهر في الخلفية
+    const BG_IMAGE_URL = "./assets/agodent-bg.jpg";
+
+    // أضف إيميلات الإداريين المعتمدين هنا (بالإضافة إلى التحقق في Supabase profiles/metadata)
+    const ALLOWED_ADMIN_EMAILS = [
+      "groupeagodent@gmail.com"
+    ];
+
     let sb = null;
     try {
-      if (window.supabase?.createClient) {
-        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-      }
+      if (window.supabase?.createClient) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
     } catch (_) {}
 
+    const DEMO_STUDENTS = [
+      { id: 1, code: "AGD-001", name: "لحسين فرح", email: "lahoussine.farah@gmail.com", section: "1ère année — Prothèse Dentaire", verified: true, phone: "06 61 06 00 87" },
+      { id: 2, code: "AGD-002", name: "مريم العمراني", email: "maryam.elamrani@gmail.com", section: "2ème année — Prothèse Dentaire", verified: true, phone: "06 60 11 22 33" },
+      { id: 3, code: "AGD-003", name: "يوسف بنعلي", email: "youssef.benali@gmail.com", section: "3ème année — Prothèse Dentaire", verified: false, phone: "06 62 44 55 66" }
+    ];
+
     const state = {
-      role: "student", // "student" | "admin"
+      role: "student",
       mode: "login",
       user: null,
+      pending: null,
       year: "1ere",
       view: "home",
-      theme: "light"
+      theme: "light",
+      students: [...DEMO_STUDENTS],
+      selectedStudentId: null
     };
 
     const $ = (id) => document.getElementById(id);
+
+    function applyPoster() {
+      $("bgPoster").style.setProperty("--bg-poster-url", `url("${BG_IMAGE_URL}")`);
+    }
 
     function applyTheme(theme) {
       const next = theme === "dark" ? "dark" : "light";
@@ -616,6 +473,35 @@
       el.className = `status show ${type}`;
     }
 
+    function normalizeEmail(e) { return (e || "").trim().toLowerCase(); }
+
+    function isAdminAllowed(email, meta = {}) {
+      const em = normalizeEmail(email);
+      return ALLOWED_ADMIN_EMAILS.map(normalizeEmail).includes(em) || meta.role === "admin";
+    }
+
+    function getVerifiedMap() {
+      try { return JSON.parse(localStorage.getItem("agodent_verified_users") || "{}"); } catch (_) { return {}; }
+    }
+
+    function setVerifiedForEmail(email, verified) {
+      const map = getVerifiedMap();
+      map[normalizeEmail(email)] = Boolean(verified);
+      try { localStorage.setItem("agodent_verified_users", JSON.stringify(map)); } catch (_) {}
+    }
+
+    function checkAccountVerified(user, isAdminAttempt) {
+      const em = normalizeEmail(user.email);
+      const map = getVerifiedMap();
+      const emailConfirmed = Boolean(user.email_confirmed_at);
+      const localApproved = Boolean(map[em]);
+
+      if (isAdminAttempt) {
+        return isAdminAllowed(em, user.meta) && (emailConfirmed || localApproved || ALLOWED_ADMIN_EMAILS.map(normalizeEmail).includes(em));
+      }
+      return emailConfirmed || localApproved;
+    }
+
     function syncAuthUI() {
       const isAdmin = state.role === "admin";
       $("roleStudent").classList.toggle("active", !isAdmin);
@@ -624,71 +510,121 @@
 
       if (isAdmin) {
         state.mode = "login";
-        $("fieldName").classList.add("hidden");
         $("fieldYear").classList.add("hidden");
+        $("inpName").required = false;
+        $("lblName").textContent = "اسم الإداري (اختياري)";
         $("authHeading").textContent = "تسجيل دخول إداري (Admin)";
-        $("authDesc").textContent = "دخل بحساب الإدارة (أو صلاحية admin في Supabase) للوصول لفضاء الإدارة.";
+        $("authDesc").textContent = "لن يُفتح فضاء الإدارة إلا بعد التحقق من البريد الإداري المعتمد.";
         $("lblEmail").textContent = "البريد الإداري";
-        $("btnAuthSubmit").textContent = "دخول الإدارة";
+        $("btnAuthSubmit").textContent = "تحقق ودخول الإدارة";
         $("btnAuthSubmit").className = "";
       } else {
         const isSignup = state.mode === "signup";
         $("tabLogin").classList.toggle("active", !isSignup);
         $("tabSignup").classList.toggle("active", isSignup);
-        $("fieldName").classList.toggle("hidden", !isSignup);
         $("fieldYear").classList.toggle("hidden", !isSignup);
-        $("authHeading").textContent = isSignup ? "فضاء الطالب — إنشاء حساب جديد" : "فضاء الطالب — تسجيل الدخول";
-        $("authDesc").textContent = "دخل الجيمايل والرمز باش تفتح الصفحة الرئيسية.";
+        $("inpName").required = true;
+        $("lblName").textContent = "الاسم الكامل (مطلوب للتحقق)";
+        $("authHeading").textContent = isSignup ? "فضاء الطالب — تسجيل حساب للتحقق" : "فضاء الطالب — تسجيل الدخول";
+        $("authDesc").textContent = "أدخل الاسم والجيمايل والرمز؛ إذا لم يتم التحقق بعد ستبقى في شاشة الانتظار.";
         $("lblEmail").textContent = "البريد الإلكتروني (Gmail)";
-        $("btnAuthSubmit").textContent = isSignup ? "إنشاء الحساب" : "دخول الطالب";
+        $("btnAuthSubmit").textContent = isSignup ? "إرسال للتحقق" : "دخول الطالب";
         $("btnAuthSubmit").className = "navy";
       }
       $("authMsg").className = "status";
     }
 
+    function renderStudentsList() {
+      const q = normalizeEmail($("studentSearch").value);
+      const list = state.students.filter((s) =>
+        !q ||
+        normalizeEmail(s.name).includes(q) ||
+        normalizeEmail(s.section).includes(q) ||
+        normalizeEmail(s.code).includes(q)
+      );
+
+      $("studentsList").innerHTML = list.length
+        ? list.map((s, idx) => `
+          <button class="student-row" data-id="${s.id}" type="button">
+            <div>
+              <strong>#${idx + 1} — ${s.name}</strong>
+              <div class="student-meta">${s.section} • رقم: ${s.code}</div>
+            </div>
+            <span class="badge ${s.verified ? "ok" : "warn"}">${s.verified ? "متحقق ✓" : "بانتظار التحقق"}</span>
+          </button>
+        `).join("")
+        : `<div class="empty-box">لا توجد نتائج مطابقة.</div>`;
+
+      document.querySelectorAll(".student-row").forEach((btn) => {
+        btn.addEventListener("click", () => openStudentDossier(Number(btn.dataset.id)));
+      });
+    }
+
+    function openStudentDossier(id) {
+      const s = state.students.find((x) => x.id === id);
+      if (!s) return;
+      state.selectedStudentId = id;
+      const rank = state.students.findIndex((x) => x.id === id) + 1;
+
+      $("dossierTitle").textContent = `ملف ${s.name}`;
+      $("dossierContent").innerHTML = `
+        <div class="dossier-box"><small>الاسم الكامل</small><strong>${s.name}</strong></div>
+        <div class="dossier-box"><small>الرقم في اللائحة</small><strong>#${rank} (${s.code})</strong></div>
+        <div class="dossier-box"><small>القسم / السنة</small><strong>${s.section}</strong></div>
+        <div class="dossier-box"><small>البريد الإلكتروني</small><strong>${s.email}</strong></div>
+        <div class="dossier-box"><small>الهاتف</small><strong>${s.phone || "—"}</strong></div>
+        <div class="dossier-box"><small>حالة التحقق</small><strong>${s.verified ? "متحقق ✓" : "غير متحقق"}</strong></div>
+      `;
+      $("admin-list").classList.add("hidden");
+      $("admin-dossier").classList.remove("hidden");
+    }
+
     function render() {
+      const hasPending = Boolean(state.pending) && !state.user;
       const authed = Boolean(state.user);
-      $("authCard").classList.toggle("hidden", authed);
-      $("appSection").classList.toggle("hidden", !authed);
-      $("bottomNav").classList.toggle("hidden", !authed);
-      $("userPill").classList.toggle("hidden", !authed);
+
+      $("authCard").classList.toggle("hidden", authed || hasPending);
+      $("pendingCard").classList.toggle("hidden", !hasPending);
+      $("studentApp").classList.toggle("hidden", !authed || state.user.role === "admin");
+      $("adminApp").classList.toggle("hidden", !authed || state.user.role !== "admin");
+      $("bottomNav").classList.toggle("hidden", !authed || state.user.role === "admin");
+      $("userPill").classList.toggle("hidden", !authed && !hasPending);
+
+      if (hasPending) {
+        $("pillName").textContent = state.pending.name || state.pending.email;
+        $("pendingRoleBadge").textContent = state.pending.role === "admin" ? "إدارة — بانتظار التحقق" : "طالب — بانتظار التحقق";
+        $("pendingText").textContent =
+          state.pending.role === "admin"
+            ? `الحساب (${state.pending.email}) باسم (${state.pending.name || "إداري"}) لم يتم التحقق من صلاحيته الإدارية بعد. يجب اعتماد البريد أولاً لفتح لوحة الإدارة.`
+            : `تم تسجيل طلب التحقق للحساب (${state.pending.email}) باسم (${state.pending.name}). المرجو تفعيل البريد أو اعتماد الحساب من الإدارة قبل الدخول.`;
+        return;
+      }
+
       if (!authed) {
         syncAuthUI();
         return;
       }
 
-      const isAdmin = state.user.role === "admin";
       const label = state.user.name || state.user.email;
       $("pillName").textContent = label;
+
+      if (state.user.role === "admin") {
+        renderStudentsList();
+        return;
+      }
+
       $("homeName").textContent = label;
       $("profileName").textContent = label;
-      $("profileEmail").textContent = state.user.email || "—";
+      $("profileEmail").textContent = state.user.email;
       $("homeYearLabel").textContent = state.year;
       $("coursesYearBadge").textContent = state.year;
 
-      $("roleBadge").textContent = isAdmin ? "إدارة (Admin)" : "طالب";
-      $("roleBadge").className = isAdmin ? "badge admin" : "badge";
-      $("profileRoleBadge").textContent = isAdmin ? "إدارة (Admin)" : "طالب";
-      $("profileRoleBadge").className = isAdmin ? "badge admin" : "badge";
-      $("profileHeading").textContent = isAdmin ? "لوحة الإدارة" : "حسابي";
-      $("navProfileLabel").textContent = isAdmin ? "الإدارة" : "حسابي";
-      $("adminNotice").classList.toggle("hidden", !isAdmin);
-
-      document.querySelectorAll("#yearPicker .chip").forEach((b) => {
-        b.classList.toggle("active", b.dataset.year === state.year);
-      });
-      document.querySelectorAll(".nav-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.view === state.view);
-      });
-      ["home", "courses", "quiz", "grades", "profile"].forEach((v) => {
-        $("view-" + v).classList.toggle("hidden", state.view !== v);
-      });
+      document.querySelectorAll("#yearPicker .chip").forEach((b) => b.classList.toggle("active", b.dataset.year === state.year));
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === state.view));
+      ["home", "courses", "quiz", "grades", "profile"].forEach((v) => $("view-" + v).classList.toggle("hidden", state.view !== v));
     }
 
-    $("btnTheme").addEventListener("click", () => {
-      applyTheme(state.theme === "dark" ? "light" : "dark");
-    });
-
+    $("btnTheme").addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
     $("roleStudent").addEventListener("click", () => { state.role = "student"; syncAuthUI(); });
     $("roleAdmin").addEventListener("click", () => { state.role = "admin"; syncAuthUI(); });
     $("tabLogin").addEventListener("click", () => { state.mode = "login"; syncAuthUI(); });
@@ -696,91 +632,131 @@
 
     $("authForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const email = $("inpEmail").value.trim();
+      const name = $("inpName").value.trim();
+      const email = normalizeEmail($("inpEmail").value);
       const password = $("inpPass").value;
-      const fullName = $("inpName").value.trim() || email.split("@")[0];
-      const chosenYear = $("inpYear").value || "1ere";
+      const year = $("inpYear").value || "1ere";
       const msg = $("authMsg");
 
-      if (state.role === "student" && state.mode === "signup") {
-        state.year = chosenYear;
-        if (sb) {
+      if (!email || (!state.role === "admin" && !name)) {
+        return setMsg(msg, "المرجو إدخال الاسم والبريد الإلكتروني.", "err");
+      }
+
+      let authUser = { email, name: name || email.split("@")[0], email_confirmed_at: null, meta: {} };
+
+      if (sb) {
+        if (state.role === "student" && state.mode === "signup") {
           const { data, error } = await sb.auth.signUp({
             email,
             password,
-            options: { data: { full_name: fullName, study_year: chosenYear, role: "student" } }
+            options: { data: { full_name: name, study_year: year, role: "student" } }
           });
           if (error) return setMsg(msg, error.message, "err");
-          if (data?.user && !data.session) return setMsg(msg, "تم إنشاء الحساب! فعّل الجيمايل ثم ادخل.", "ok");
+          authUser.email_confirmed_at = data?.user?.email_confirmed_at || null;
+          authUser.meta = data?.user?.user_metadata || {};
+        } else {
+          const { data, error } = await sb.auth.signInWithPassword({ email, password });
+          if (error) return setMsg(msg, error.message, "err");
+          authUser.email = data?.user?.email || email;
+          authUser.email_confirmed_at = data?.user?.email_confirmed_at || null;
+          authUser.meta = data?.user?.user_metadata || {};
+          authUser.name = name || authUser.meta.full_name || email.split("@")[0];
         }
-        state.user = { email, name: fullName, role: "student" };
-        localStorage.setItem("agodent_user", JSON.stringify({ user: state.user, year: state.year }));
-        return render();
       }
 
-      if (sb) {
-        const { data, error } = await sb.auth.signInWithPassword({ email, password });
-        if (error) return setMsg(msg, error.message, "err");
-        const meta = data?.user?.user_metadata || {};
-        const resolvedRole = state.role === "admin" ? "admin" : (meta.role || "student");
-        state.user = {
-          email: data.user.email,
-          name: meta.full_name || (resolvedRole === "admin" ? "الإدارة" : email.split("@")[0]),
-          role: resolvedRole
-        };
-        state.year = meta.study_year || state.year;
-        localStorage.setItem("agodent_user", JSON.stringify({ user: state.user, year: state.year }));
-        return render();
+      const verified = checkAccountVerified(authUser, state.role === "admin");
+      if (!verified) {
+        state.pending = { email: authUser.email, name: authUser.name, role: state.role, year };
+        state.user = null;
+        localStorage.setItem("agodent_pending", JSON.stringify(state.pending));
+        render();
+        return;
       }
 
-      state.user = {
-        email,
-        name: state.role === "admin" ? "الإدارة" : fullName,
-        role: state.role
-      };
+      state.pending = null;
+      localStorage.removeItem("agodent_pending");
+      state.user = { email: authUser.email, name: authUser.name, role: state.role };
+      state.year = authUser.meta.study_year || year;
       localStorage.setItem("agodent_user", JSON.stringify({ user: state.user, year: state.year }));
       render();
     });
 
-    $("btnLogout").addEventListener("click", async () => {
-      if (sb) { try { await sb.auth.signOut(); } catch (_) {} }
-      localStorage.removeItem("agodent_user");
-      state.user = null;
-      state.view = "home";
+    $("btnRecheck").addEventListener("click", async () => {
+      if (!state.pending) return;
+      let confirmed = false;
+      if (sb) {
+        try {
+          const { data } = await sb.auth.getUser();
+          if (data?.user && normalizeEmail(data.user.email) === normalizeEmail(state.pending.email)) {
+            confirmed = Boolean(data.user.email_confirmed_at);
+          }
+        } catch (_) {}
+      }
+      const verified = confirmed || checkAccountVerified({ email: state.pending.email, email_confirmed_at: confirmed, meta: {} }, state.pending.role === "admin");
+      if (!verified) {
+        return setMsg($("pendingMsg"), "مازال التحقق لم يكتمل بعد.", "warn");
+      }
+      state.user = { email: state.pending.email, name: state.pending.name, role: state.pending.role };
+      state.year = state.pending.year || "1ere";
+      state.pending = null;
+      localStorage.removeItem("agodent_pending");
+      localStorage.setItem("agodent_user", JSON.stringify({ user: state.user, year: state.year }));
       render();
     });
 
-    document.querySelectorAll(".nav-btn").forEach((b) => {
-      b.addEventListener("click", () => { state.view = b.dataset.view; render(); });
+    async function logoutAll() {
+      if (sb) { try { await sb.auth.signOut(); } catch (_) {} }
+      localStorage.removeItem("agodent_user");
+      localStorage.removeItem("agodent_pending");
+      state.user = null;
+      state.pending = null;
+      state.view = "home";
+      render();
+    }
+
+    $("btnLogout").addEventListener("click", logoutAll);
+    $("btnPendingLogout").addEventListener("click", logoutAll);
+
+    $("studentSearch").addEventListener("input", renderStudentsList);
+    $("btnBackToList").addEventListener("click", () => {
+      $("admin-dossier").classList.add("hidden");
+      $("admin-list").classList.remove("hidden");
     });
-    document.querySelectorAll("#yearPicker .chip").forEach((b) => {
-      b.addEventListener("click", () => { state.year = b.dataset.year; render(); });
+
+    $("btnToggleVerify").addEventListener("click", () => {
+      const s = state.students.find((x) => x.id === state.selectedStudentId);
+      if (!s) return;
+      s.verified = !s.verified;
+      setVerifiedForEmail(s.email, s.verified);
+      openStudentDossier(s.id);
     });
+
+    document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => { state.view = b.dataset.view; render(); }));
+    document.querySelectorAll("#yearPicker .chip").forEach((b) => b.addEventListener("click", () => { state.year = b.dataset.year; render(); }));
 
     (async function init() {
-      try {
-        applyTheme(localStorage.getItem("agodent_theme") === "dark" ? "dark" : "light");
-      } catch (_) {
-        applyTheme("light");
-      }
+      applyPoster();
+      try { applyTheme(localStorage.getItem("agodent_theme") === "dark" ? "dark" : "light"); } catch (_) { applyTheme("light"); }
 
       try {
+        const pending = JSON.parse(localStorage.getItem("agodent_pending") || "null");
         const saved = JSON.parse(localStorage.getItem("agodent_user") || "null");
-        if (saved?.user) {
-          state.user = saved.user;
-          state.year = saved.year || "1ere";
-        }
+        if (pending) state.pending = pending;
+        if (saved?.user) { state.user = saved.user; state.year = saved.year || "1ere"; }
         if (sb) {
           const { data } = await sb.auth.getSession();
           if (data?.session?.user) {
             const u = data.session.user;
             const m = u.user_metadata || {};
-            state.user = {
-              email: u.email,
-              name: m.full_name || u.email.split("@")[0],
-              role: m.role || "student"
-            };
-            state.year = m.study_year || state.year;
+            const role = m.role === "admin" && isAdminAllowed(u.email, m) ? "admin" : "student";
+            const ok = checkAccountVerified({ email: u.email, email_confirmed_at: u.email_confirmed_at, meta: m }, role === "admin");
+            if (ok) {
+              state.user = { email: u.email, name: m.full_name || u.email.split("@")[0], role };
+              state.pending = null;
+            } else {
+              state.pending = { email: u.email, name: m.full_name || u.email.split("@")[0], role, year: m.study_year || "1ere" };
+              state.user = null;
+            }
           }
         }
       } catch (_) {}
