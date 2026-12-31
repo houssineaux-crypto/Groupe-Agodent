@@ -172,7 +172,7 @@
         </div>
       </div>
       <div class="top-actions">
-        <button id="btnNotifications" class="glass-icon-btn" type="button" aria-label="Notifications">
+        <button id="btnNotifications" class="glass-icon-btn hidden" type="button" aria-label="Notifications">
           <svg viewBox="0 0 24 24">
             <path d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14.2V11a6 6 0 1 0-12 0v3.2a2 2 0 0 1-.6 1.4L4 17h5" />
             <path d="M9.5 17a2.5 2.5 0 0 0 5 0" />
@@ -223,10 +223,10 @@
     </div>
     <button id="drawerVerificationItem" class="drawer-item hidden" data-drawer-action="verification" type="button"><span data-i18n="drawerVerify"></span><span id="pendingVerifyBadge" class="badge warn">0</span></button>
     <button id="drawerAuditLogItem" class="drawer-item hidden" data-drawer-action="auditlog" type="button"><span data-i18n="drawerAuditLog"></span><span id="auditLogBadge" class="badge">0</span></button>
-    <button class="drawer-item" data-drawer-action="settings" type="button"><span data-i18n="settings"></span><span>›</span></button>
-    <button class="drawer-item" data-drawer-action="favorites" type="button"><span data-i18n="favorites"></span><span id="favCountBadge" class="badge">0</span></button>
+    <button id="drawerSettingsItem" class="drawer-item hidden" data-drawer-action="settings" type="button"><span data-i18n="settings"></span><span>›</span></button>
+    <button id="drawerFavoritesItem" class="drawer-item hidden" data-drawer-action="favorites" type="button"><span data-i18n="favorites"></span><span id="favCountBadge" class="badge">0</span></button>
     <button class="drawer-item" data-drawer-action="lang" type="button"><span data-i18n="language"></span><span id="langBadge" class="badge">🇲🇦 العربية</span></button>
-    <button class="drawer-item" data-drawer-action="cmd" type="button"><span data-i18n="quickSearch"></span><span class="badge">Ctrl+K</span></button>
+    <button id="drawerCmdItem" class="drawer-item hidden" data-drawer-action="cmd" type="button"><span data-i18n="quickSearch"></span><span class="badge">Ctrl+K</span></button>
   </aside>
 
   <div id="langModal" class="modal-backdrop hidden">
@@ -254,7 +254,6 @@
     </div>
   </div>
 
-  <!-- مودال الملف الشخصي للطالب -->
   <div id="studentProfileModal" class="modal-backdrop hidden">
     <div class="lang-modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
@@ -614,7 +613,9 @@
     const $ = (id) => document.getElementById(id);
     const t = () => I18N[state.lang] || I18N.ar;
     const norm = (s) => (s || "").trim().toLowerCase();
+    const isLoggedIn = () => Boolean(state.user);
     const isAdminSession = () => state.user?.role === "admin";
+    const isStudentSession = () => state.user?.role === "student";
     const activeNotifChannel = () => isAdminSession() ? "admin" : "student";
     const yearLabel = (y) => t().years?.[y] || y || "1ere";
     const categoryLabel = (c) => t().categories?.[c] || c || "عادي";
@@ -630,10 +631,19 @@
     }
 
     function syncRoleVisibility() {
+      const loggedIn = isLoggedIn();
       const admin = isAdminSession();
-      $("btnNotifications").classList.remove("hidden");
+      const student = isStudentSession();
+
+      // خارج الحساب: الجرس مخفي، وفي القائمة كيبان غير تغيير اللغة
+      $("btnNotifications").classList.toggle("hidden", !loggedIn);
+      if (!loggedIn) $("notifPopover").classList.add("hidden");
+
       $("drawerVerificationItem").classList.toggle("hidden", !admin);
       $("drawerAuditLogItem").classList.toggle("hidden", !admin);
+      $("drawerSettingsItem").classList.toggle("hidden", !student);
+      $("drawerFavoritesItem").classList.toggle("hidden", !student);
+      $("drawerCmdItem").classList.toggle("hidden", !student);
     }
 
     function loadAuditLogs() {
@@ -679,6 +689,7 @@
     }
 
     function renderNotifications() {
+      if (!isLoggedIn()) { $("notifBadge").classList.add("hidden"); return; }
       const pack = t();
       const channel = activeNotifChannel();
       const items = loadNotifications(channel);
@@ -943,7 +954,6 @@
 
     function renderAdminList(rows) {
       const pack = t();
-      // استبعاد المرفوضين نهائياً من اللائحة حتى يقدموا طلب تحقق جديد
       const visibleRows = (rows || []).filter((p) => p.status !== "rejected");
       state.adminProfiles = visibleRows;
       updatePendingVerifyBadge(visibleRows);
@@ -1017,10 +1027,9 @@
       const isAccepted = decision === "accepted";
       const isRejected = decision === "rejected";
       const studentName = displayStudentName(target);
-
       const allLocal = loadLocalRequests();
+
       if (isRejected) {
-        // إزالة الطلب نهائياً من اللائحة المحلية ومن adminProfiles حتى يقدم طلب تحقق جديد
         const filtered = allLocal.filter((x) => String(x.id) !== String(target.id) && norm(x.full_name_ar) !== norm(target.full_name_ar));
         saveLocalRequests(filtered);
         if (sb && !String(target.id || "").startsWith("local-")) {
@@ -1156,7 +1165,7 @@
       document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === state.view));
     }
 
-    $("btnNotifications").addEventListener("click", (e) => { e.stopPropagation(); renderNotifications(); $("notifPopover").classList.toggle("hidden"); });
+    $("btnNotifications").addEventListener("click", (e) => { if (!isLoggedIn()) return; e.stopPropagation(); renderNotifications(); $("notifPopover").classList.toggle("hidden"); });
     document.addEventListener("click", (e) => {
       const pop = $("notifPopover");
       if (pop && !pop.classList.contains("hidden") && !pop.contains(e.target) && !$("btnNotifications").contains(e.target)) pop.classList.add("hidden");
@@ -1185,7 +1194,7 @@
         const localMatch = loadLocalRequests().find((x) => norm(x.full_name_ar) === norm(nameAr) && x.code === code);
         let remoteMatch = null;
         if (sb) { try { const { data } = await sb.from("profiles").select("*").eq("full_name_ar", nameAr).maybeSingle(); remoteMatch = data || null; } catch (_) {} }
-        const acc = state.account || (remoteMatch ? { nameAr: remoteMatch.full_name_ar, nameFr: remoteMatch.full_name_fr || "", code, year: remoteMatch.study_year || "1ere", category: localMatch?.student_category || "عادي", verified: Boolean(remoteMatch.verified) } : (localMatch ? { nameAr: localMatch.full_name_ar, nameFr: localMatch.full_name_fr || "", code: localMatch.code, year: localMatch.study_year || "1ere", category: localMatch.student_category || "عادي", verified: Boolean(localMatch.verified) } : null));
+        const acc = state.account || (remoteMatch ? { nameAr: remoteMatch.full_name_ar, nameFr: remoteMatch.full_name_fr || "", code, year: remoteMatch.study_year || "1ere", category: localMatch?.student_category || "عادي", verified: Boolean(remoteMatch.verified) } : (localMatch ? { nameAr: localMatch.full_name_ar, nameFr: localMatch.full_name_fr || "", code: localMatch.code, year: localMatch.study_year || "1ere", category: localMatch?.student_category || "عادي", verified: Boolean(localMatch.verified) } : null));
         if (!acc || norm(nameAr) !== norm(acc.nameAr) || code !== acc.code) return setMsg($("authMsg"), "Invalid credentials", "err");
         if (!acc.verified) { state.pending = { ...acc }; persistSession(); return render(); }
         state.account = acc; state.user = { ...acc, role: "student" }; state.year = acc.year || "1ere"; state.category = acc.category || "عادي"; persistSession(); return render();
@@ -1212,7 +1221,7 @@
         } catch (_) {}
       }
       if (localMatch?.verified) {
-        state.account = { ...state.pending, verified: true, year: localMatch.study_year || state.pending.year || "1ere", category: localMatch.student_category || "عادي" };
+        state.account = { ...state.pending, verified: true, year: localMatch.study_year || state.pending.year || "1ere", category: localMatch?.student_category || "عادي" };
         try { localStorage.setItem("agodent_account", JSON.stringify(state.account)); } catch (_) {}
         state.user = { ...state.account, role: "student" }; state.pending = null; state.year = state.account.year; state.category = state.account.category; persistSession(); return render();
       }
@@ -1239,12 +1248,13 @@
     document.querySelectorAll("[data-drawer-action]").forEach((b) => b.addEventListener("click", () => {
       const act = b.dataset.drawerAction;
       $("sideDrawer").classList.remove("open"); $("drawerBackdrop").classList.add("hidden");
+      if (act === "lang") { $("langModal").classList.remove("hidden"); return; }
+      if (!isLoggedIn()) return;
       if (act === "verification") { if (isAdminSession()) { state.adminSection = "verification"; persistSession(); render(); loadAdminRequests(false); } return; }
       if (act === "auditlog") { if (isAdminSession()) { state.adminSection = "auditlog"; persistSession(); render(); } return; }
-      if (act === "lang") $("langModal").classList.remove("hidden");
-      if (act === "settings") { state.view = "settings"; persistSession(); render(); }
-      if (act === "favorites") { state.view = "favorites"; persistSession(); render(); }
-      if (act === "cmd") { $("cmdModal").classList.remove("hidden"); $("cmdInput").focus(); }
+      if (act === "settings" && isStudentSession()) { state.view = "settings"; persistSession(); render(); }
+      if (act === "favorites" && isStudentSession()) { state.view = "favorites"; persistSession(); render(); }
+      if (act === "cmd" && isStudentSession()) { $("cmdModal").classList.remove("hidden"); $("cmdInput").focus(); }
     }));
     $("btnCloseLangModal").addEventListener("click", () => $("langModal").classList.add("hidden"));
     document.querySelectorAll("[data-select-lang]").forEach((b) => b.addEventListener("click", () => { applyLang(b.dataset.selectLang); $("langModal").classList.add("hidden"); }));
