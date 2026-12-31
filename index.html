@@ -82,39 +82,8 @@
     .glass-icon-btn { position: relative; width: 36px; height: 36px; padding: 0; border-radius: 11px; background: var(--pill-bg); border: 1px solid var(--pill-border); color: #fff; display: grid; place-items: center; cursor: pointer; }
     .glass-icon-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
 
-    .notif-badge {
-      position: absolute;
-      top: -5px;
-      inset-inline-end: -5px;
-      min-width: 18px;
-      height: 18px;
-      padding: 0 5px;
-      border-radius: 999px;
-      background: var(--red);
-      color: #fff;
-      font-size: 10px;
-      font-weight: 900;
-      line-height: 18px;
-      text-align: center;
-      border: 2px solid var(--navy-2);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-    }
-
-    .notif-popover {
-      position: fixed;
-      top: 66px;
-      inset-inline-end: 14px;
-      width: min(370px, calc(100vw - 28px));
-      max-height: 72vh;
-      overflow-y: auto;
-      background: var(--glass-strong);
-      backdrop-filter: blur(22px);
-      border: 1px solid var(--glass-border);
-      border-radius: 18px;
-      box-shadow: var(--shadow);
-      padding: 12px;
-      z-index: 56;
-    }
+    .notif-badge { position: absolute; top: -5px; inset-inline-end: -5px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--red); color: #fff; font-size: 10px; font-weight: 900; line-height: 18px; text-align: center; border: 2px solid var(--navy-2); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); }
+    .notif-popover { position: fixed; top: 66px; inset-inline-end: 14px; width: min(370px, calc(100vw - 28px)); max-height: 72vh; overflow-y: auto; background: var(--glass-strong); backdrop-filter: blur(22px); border: 1px solid var(--glass-border); border-radius: 18px; box-shadow: var(--shadow); padding: 12px; z-index: 56; }
     .notif-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
     .notif-actions { display: flex; gap: 6px; }
     .notif-mini-btn { width: auto; padding: 5px 9px; font-size: 11px; border-radius: 9px; }
@@ -149,14 +118,13 @@
     .chip.active { background: linear-gradient(135deg, var(--navy), #2563eb); color: #fff; border-color: transparent; }
     .empty-box { border: 1.5px dashed var(--empty-border); border-radius: 16px; padding: 24px 16px; text-align: center; color: var(--muted); background: var(--empty-bg); font-size: 14px; }
     .course-card { padding: 14px; border-radius: 16px; background: var(--glass-strong); border: 1px solid var(--glass-border); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .student-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 15px; border: 1px solid var(--glass-border); background: var(--glass-strong); margin-bottom: 8px; text-align: right; }
+    .student-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 15px; border: 1px solid var(--glass-border); background: var(--glass-strong); margin-bottom: 8px; text-align: start; }
     .student-row.focused { outline: 2px solid #2563eb; box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.16); }
     .student-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .badge { font-size: 11px; padding: 4px 10px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); border: 1px solid var(--glass-border); font-weight: 700; white-space: nowrap; }
     .badge.ok { background: var(--ok-bg); color: var(--ok); }
     .badge.warn { background: var(--warn-bg); color: var(--warn); }
-    .badge.err { background: var(--err-bg); color: var(--err); }
-    .status { margin-top: 10px; padding: 10px 12px; border-radius: 12px; font-size: 13px; display: none; }
+    .status { margin-top: 10px; padding: 10px 12px; border-radius: 12px; font-size: 13px; display: none; white-space: pre-wrap; }
     .status.show { display: block; }
     .status.ok { background: var(--ok-bg); color: var(--ok); }
     .status.err { background: var(--err-bg); color: var(--err); }
@@ -230,10 +198,10 @@
 
   <div id="notifPopover" class="notif-popover hidden" role="dialog" aria-label="Notifications">
     <div class="notif-header">
-      <strong id="notifTitleText" style="font-size:14px;">الإشعارات (<span id="notifCounterText">0</span>)</strong>
+      <strong id="notifTitleText" style="font-size:14px;"></strong>
       <div class="notif-actions">
-        <button id="btnMarkAllNotifsRead" class="ghost notif-mini-btn" type="button">تحديد الكل كمقروء</button>
-        <button id="btnClearAllNotifs" class="ghost notif-mini-btn" type="button">مسح الكل</button>
+        <button id="btnMarkAllNotifsRead" class="ghost notif-mini-btn" type="button" data-i18n="markAllRead"></button>
+        <button id="btnClearAllNotifs" class="ghost notif-mini-btn" type="button" data-i18n="clearAll"></button>
       </div>
     </div>
     <div class="notif-table-wrap">
@@ -241,8 +209,8 @@
         <thead>
           <tr>
             <th>#</th>
-            <th>الإشعار</th>
-            <th>الوقت</th>
+            <th data-i18n="notifColMsg"></th>
+            <th data-i18n="notifColTime"></th>
           </tr>
         </thead>
         <tbody id="notifTableBody"></tbody>
@@ -253,21 +221,21 @@
   <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
   <aside id="sideDrawer" class="drawer">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-      <strong style="font-size:16px;" data-i18n="menuTitle">القائمة</strong>
+      <strong style="font-size:16px;" data-i18n="menuTitle"></strong>
       <button id="btnCloseDrawer" class="ghost" style="width:auto;padding:6px 12px;" type="button">✕</button>
     </div>
-    <button id="drawerVerificationItem" class="drawer-item hidden" data-drawer-action="verification" type="button"><span>✅ التحقق من الحساب</span><span id="pendingVerifyBadge" class="badge warn">0</span></button>
-    <button class="drawer-item" data-drawer-action="settings" type="button"><span data-i18n="settings">⚙️ الإعدادات</span><span>›</span></button>
-    <button class="drawer-item" data-drawer-action="favorites" type="button"><span data-i18n="favorites">⭐ الدروس المفضلة</span><span id="favCountBadge" class="badge">0</span></button>
-    <button class="drawer-item" data-drawer-action="lang" type="button"><span data-i18n="language">🌐 تغيير اللغة</span><span id="langBadge" class="badge">🇲🇦 العربية</span></button>
-    <button class="drawer-item" data-drawer-action="cmd" type="button"><span data-i18n="quickSearch">⚡ انتقال سريع</span><span class="badge">Ctrl+K</span></button>
-    <button class="drawer-item" data-drawer-action="biometric" type="button"><span>👆 البصمة (Passkey)</span><span id="bioStatusBadge" class="badge">OFF</span></button>
+    <button id="drawerVerificationItem" class="drawer-item hidden" data-drawer-action="verification" type="button"><span data-i18n="drawerVerify"></span><span id="pendingVerifyBadge" class="badge warn">0</span></button>
+    <button class="drawer-item" data-drawer-action="settings" type="button"><span data-i18n="settings"></span><span>›</span></button>
+    <button class="drawer-item" data-drawer-action="favorites" type="button"><span data-i18n="favorites"></span><span id="favCountBadge" class="badge">0</span></button>
+    <button class="drawer-item" data-drawer-action="lang" type="button"><span data-i18n="language"></span><span id="langBadge" class="badge">🇲🇦 العربية</span></button>
+    <button class="drawer-item" data-drawer-action="cmd" type="button"><span data-i18n="quickSearch"></span><span class="badge">Ctrl+K</span></button>
+    <button class="drawer-item" data-drawer-action="biometric" type="button"><span data-i18n="biometricLabel"></span><span id="bioStatusBadge" class="badge">OFF</span></button>
   </aside>
 
   <div id="langModal" class="modal-backdrop hidden">
     <div class="lang-modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div><h2 style="margin:0;font-size:18px;" data-i18n="langModalTitle">اختيار لغة المنصة</h2><p style="margin:3px 0 0;color:var(--muted);font-size:12px;" data-i18n="langModalDesc"></p></div>
+        <div><h2 style="margin:0;font-size:18px;" data-i18n="langModalTitle"></h2><p style="margin:3px 0 0;color:var(--muted);font-size:12px;" data-i18n="langModalDesc"></p></div>
         <button id="btnCloseLangModal" class="ghost" style="width:auto;padding:7px 12px;" type="button">✕</button>
       </div>
       <div class="lang-table">
@@ -282,7 +250,7 @@
   <div id="cmdModal" class="cmd-modal hidden">
     <div class="cmd-box">
       <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;">
-        <input id="cmdInput" type="search" data-i18n-placeholder="cmdPlaceholder" placeholder="ابحث عن بوابة أو تبويب..." />
+        <input id="cmdInput" type="search" />
         <button id="btnCloseCmd" class="ghost" style="width:auto;" type="button">✕</button>
       </div>
       <div id="cmdResults"></div>
@@ -294,8 +262,8 @@
     <div class="lang-modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
         <div>
-          <h2 style="margin:0;font-size:18px;">الملف الشخصي للطالب</h2>
-          <p style="margin:3px 0 0;color:var(--muted);font-size:12px;">معلومات الطالب، الصنف، السنة، الحالة وإعادة فتح القرار.</p>
+          <h2 style="margin:0;font-size:18px;" data-i18n="profileModalTitle"></h2>
+          <p style="margin:3px 0 0;color:var(--muted);font-size:12px;" data-i18n="profileModalDesc"></p>
         </div>
         <button id="btnCloseProfileModal" class="ghost" style="width:auto;padding:7px 12px;" type="button">✕</button>
       </div>
@@ -303,15 +271,15 @@
       <form id="editStudentProfileForm" class="grid-2" style="margin-top:12px;">
         <input id="editProfileId" type="hidden" />
         <div>
-          <label>الاسم الكامل بالعربية</label>
+          <label data-i18n="lblNameAr"></label>
           <input id="editNameAr" type="text" required />
         </div>
         <div>
-          <label>الاسم الكامل بالفرنسية</label>
+          <label data-i18n="lblNameFr"></label>
           <input id="editNameFr" type="text" />
         </div>
         <div>
-          <label>السنة الدراسية</label>
+          <label data-i18n="studyYear"></label>
           <select id="editYear">
             <option value="1ere">1ère année</option>
             <option value="2eme">2ème année</option>
@@ -319,25 +287,25 @@
           </select>
         </div>
         <div>
-          <label>صنف الطالب</label>
+          <label data-i18n="lblCategory"></label>
           <select id="editCategory">
-            <option value="عادي">عادي</option>
-            <option value="متفوق">متفوق</option>
-            <option value="منحة">منحة</option>
-            <option value="متأخر">متأخر</option>
+            <option value="عادي">عادي / Normal</option>
+            <option value="متفوق">متفوق / Excellent</option>
+            <option value="منحة">منحة / Bourse</option>
+            <option value="متأخر">متأخر / Retard</option>
           </select>
         </div>
         <div style="grid-column:1/-1;">
-          <label>الحالة</label>
+          <label data-i18n="lblStatus"></label>
           <select id="editStatus">
-            <option value="accepted">مقبول ✓</option>
-            <option value="pending">قيد الانتظار ⏳</option>
-            <option value="rejected">مرفوض ✕</option>
+            <option value="accepted" data-i18n="statusAcceptedOpt"></option>
+            <option value="pending" data-i18n="statusPendingOpt"></option>
+            <option value="rejected" data-i18n="statusRejectedOpt"></option>
           </select>
         </div>
         <div style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
-          <button class="navy" style="flex:1;min-width:160px;" type="submit">حفظ التعديلات</button>
-          <button id="btnModalReopen" class="ghost" style="width:auto;" type="button">↩️ إعادة فتح الطلب</button>
+          <button class="navy" style="flex:1;min-width:160px;" type="submit" data-i18n="saveChanges"></button>
+          <button id="btnModalReopen" class="ghost" style="width:auto;" type="button" data-i18n="reopenBtn"></button>
         </div>
       </form>
       <div id="editProfileMsg" class="status"></div>
@@ -345,31 +313,30 @@
   </div>
 
   <main>
-    <!-- الواجهة الرئيسية للبوابة -->
     <section id="authCard" class="card portal-anim">
       <div class="role-switch">
-        <button id="roleStudent" class="role-btn active" type="button" data-i18n="roleStudent">تسجيل دخول كطالب</button>
-        <button id="roleAdmin" class="role-btn" type="button" data-i18n="roleAdmin">تسجيل دخول كإداري</button>
+        <button id="roleStudent" class="role-btn active" type="button" data-i18n="roleStudent"></button>
+        <button id="roleAdmin" class="role-btn" type="button" data-i18n="roleAdmin"></button>
       </div>
 
       <div id="returningBox" class="course-card hidden" style="margin-bottom:12px;">
         <div>
           <strong id="returningName">—</strong>
-          <div id="returningSub" class="student-meta">حساب محفوظ — دخول بالبصمة أو بالاسم والرمز</div>
+          <div id="returningSub" class="student-meta"></div>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button id="btnReturningBio" class="navy" style="width:auto;padding:8px 12px;font-size:12px;" type="button">👆 دخول بالبصمة</button>
-          <button id="btnSwitchNewAccount" class="ghost" style="width:auto;padding:8px 12px;font-size:12px;" type="button">حساب آخر</button>
+          <button id="btnReturningBio" class="navy" style="width:auto;padding:8px 12px;font-size:12px;" type="button" data-i18n="bioLoginBtn"></button>
+          <button id="btnSwitchNewAccount" class="ghost" style="width:auto;padding:8px 12px;font-size:12px;" type="button" data-i18n="otherAccountBtn"></button>
         </div>
       </div>
 
       <div id="returningAdminBox" class="course-card hidden" style="margin-bottom:12px;">
         <div>
           <strong id="returningAdminName">Admin</strong>
-          <div class="student-meta">حساب الإدارة محفوظ — دخول مباشر بالبصمة</div>
+          <div class="student-meta" data-i18n="adminSavedSub"></div>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button id="btnReturningAdminBio" class="navy" style="width:auto;padding:8px 12px;font-size:12px;" type="button">👆 دخول الإدارة بالبصمة</button>
+          <button id="btnReturningAdminBio" class="navy" style="width:auto;padding:8px 12px;font-size:12px;" type="button" data-i18n="adminBioBtn"></button>
         </div>
       </div>
 
@@ -379,26 +346,26 @@
           <p id="authDesc" style="margin:4px 0 0;color:var(--muted);font-size:13px;"></p>
         </div>
         <div id="studentModeChips" style="display:flex;gap:6px;">
-          <button id="tabSignup" class="chip active" type="button" data-i18n="signup">حساب جديد</button>
-          <button id="tabLogin" class="chip" type="button" data-i18n="login">دخول بالرمز</button>
+          <button id="tabSignup" class="chip active" type="button" data-i18n="signup"></button>
+          <button id="tabLogin" class="chip" type="button" data-i18n="login"></button>
         </div>
       </div>
 
       <form id="authForm" class="grid-2" style="margin-top:12px;">
         <div id="fieldNameAr">
-          <label id="lblNameAr">الاسم الكامل بالعربية</label>
-          <input id="inpNameAr" type="text" required placeholder="مثال: لحسين فرح" />
+          <label id="lblNameAr"></label>
+          <input id="inpNameAr" type="text" required />
         </div>
         <div id="fieldNameFr">
-          <label id="lblNameFr">الاسم الكامل بالفرنسية</label>
-          <input id="inpNameFr" type="text" required placeholder="Ex: Lahoussine Farah" />
+          <label id="lblNameFr"></label>
+          <input id="inpNameFr" type="text" required />
         </div>
         <div>
-          <label id="lblCode">الرمز / الكود</label>
+          <label id="lblCode"></label>
           <input id="inpCode" type="password" required minlength="4" placeholder="••••" />
         </div>
         <div id="fieldYear">
-          <label data-i18n="studyYear">السنة الدراسية</label>
+          <label data-i18n="studyYear"></label>
           <select id="inpYear">
             <option value="1ere">1ère année</option>
             <option value="2eme">2ème année</option>
@@ -408,40 +375,38 @@
         <div id="fieldEnrollBio" style="grid-column:1/-1;">
           <label class="check-row">
             <input id="chkEnrollBio" type="checkbox" />
-            <span>تفعيل البصمة (Passkey) على هذا الهاتف للدخول التلقائي مستقبلاً</span>
+            <span data-i18n="enrollBioText"></span>
           </label>
         </div>
         <div style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;">
           <button id="btnAuthSubmit" class="navy" style="flex:1;min-width:180px;" type="submit"></button>
-          <button id="btnFormBio" class="ghost" style="width:auto;" type="button">👆 البصمة</button>
+          <button id="btnFormBio" class="ghost" style="width:auto;" type="button" data-i18n="bioShortBtn"></button>
         </div>
       </form>
       <div id="authMsg" class="status"></div>
     </section>
 
-    <!-- شاشة انتظار القبول -->
     <section id="pendingCard" class="card portal-anim hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-        <h2 style="margin:0;">⏳ طلبك قيد القبول من الإدارة</h2>
+        <h2 style="margin:0;" data-i18n="pendingTitle"></h2>
         <span class="badge warn">En attente</span>
       </div>
       <p id="pendingText" style="color:var(--muted);font-size:14px;line-height:1.7;margin:10px 0 14px;"></p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button id="btnRecheck" class="navy" style="width:auto;" type="button">فحص هل تم القبول</button>
-        <button id="btnPendingLogout" class="ghost" style="width:auto;" type="button">خروج</button>
+        <button id="btnRecheck" class="navy" style="width:auto;" type="button" data-i18n="recheckBtn"></button>
+        <button id="btnPendingLogout" class="ghost" style="width:auto;" type="button" data-i18n="logout"></button>
       </div>
       <div id="pendingMsg" class="status"></div>
     </section>
 
-    <!-- فضاء الطالب -->
     <section id="studentApp" class="hidden">
       <div id="view-home" class="card portal-anim">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
           <div>
-            <h2 style="margin:0;"><span data-i18n="welcome">مرحباً</span>، <span id="homeName">طالب</span></h2>
+            <h2 style="margin:0;"><span data-i18n="welcome"></span>، <span id="homeName"></span></h2>
             <p style="margin:4px 0 0;color:var(--muted);font-size:13px;">
-              <span data-i18n="selectedYear">السنة الدراسية</span>: <strong id="homeYearLabel">1ère année</strong>
-              • الصنف: <strong id="homeCategoryLabel">عادي</strong>
+              <span data-i18n="selectedYear"></span>: <strong id="homeYearLabel">1ère année</strong>
+              • <span data-i18n="lblCategory"></span>: <strong id="homeCategoryLabel">عادي</strong>
             </p>
           </div>
           <span class="badge ok">✓ Accepted</span>
@@ -450,15 +415,15 @@
       </div>
 
       <div id="view-courses" class="card portal-anim hidden">
-        <div style="display:flex;justify-content:space-between;align-items:center;"><h2 style="margin:0;" data-i18n="courses">الدروس</h2><span id="coursesYearBadge" class="badge">1ère année</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;"><h2 style="margin:0;" data-i18n="courses"></h2><span id="coursesYearBadge" class="badge">1ère année</span></div>
         <div id="coursesContent" style="margin-top:12px;"></div>
       </div>
 
-      <div id="view-quiz" class="card portal-anim hidden"><h2 style="margin:0 0 10px;" data-i18n="quiz">التدريب</h2><div id="quizContent"></div></div>
-      <div id="view-grades" class="card portal-anim hidden"><h2 style="margin:0 0 10px;" data-i18n="grades">النقط</h2><div class="empty-box" data-i18n="noGrades"></div></div>
+      <div id="view-quiz" class="card portal-anim hidden"><h2 style="margin:0 0 10px;" data-i18n="quiz"></h2><div id="quizContent"></div></div>
+      <div id="view-grades" class="card portal-anim hidden"><h2 style="margin:0 0 10px;" data-i18n="grades"></h2><div class="empty-box" data-i18n="noGrades"></div></div>
 
       <div id="view-profile" class="card portal-anim hidden">
-        <h2 style="margin:0 0 10px;" data-i18n="profile">حسابي</h2>
+        <h2 style="margin:0 0 10px;" data-i18n="profile"></h2>
         <div class="empty-box">
           <div id="profileNameAr" style="font-weight:700;color:var(--text);">—</div>
           <div id="profileNameFr" style="margin-top:4px;">—</div>
@@ -466,15 +431,15 @@
       </div>
 
       <div id="view-settings" class="card portal-anim hidden">
-        <h2 style="margin:0 0 12px;" data-i18n="settings">⚙️ الإعدادات</h2>
+        <h2 style="margin:0 0 12px;" data-i18n="settings"></h2>
         <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
           <div id="settingsAvatarPreview" class="avatar-preview">GA</div>
           <div style="flex:1;min-width:200px;">
-            <label data-i18n="changeAvatar">تغيير صورة الحساب</label>
+            <label data-i18n="changeAvatar"></label>
             <input id="inpAvatarFile" type="file" accept="image/*" />
             <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
-              <button id="btnEnrollBio" class="navy" style="width:auto;" type="button">👆 تفعيل البصمة</button>
-              <button id="btnRemoveAvatar" class="ghost" style="width:auto;" type="button" data-i18n="removeAvatar">إزالة الصورة</button>
+              <button id="btnEnrollBio" class="navy" style="width:auto;" type="button" data-i18n="enableBioBtn"></button>
+              <button id="btnRemoveAvatar" class="ghost" style="width:auto;" type="button" data-i18n="removeAvatar"></button>
             </div>
           </div>
         </div>
@@ -483,24 +448,23 @@
 
       <div id="view-favorites" class="card portal-anim hidden">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <h2 style="margin:0;" data-i18n="favorites">⭐ الدروس المفضلة</h2>
+          <h2 style="margin:0;" data-i18n="favorites"></h2>
           <button id="btnAddSampleFav" class="navy" style="width:auto;padding:8px 14px;font-size:12px;" type="button">+ Fav</button>
         </div>
         <div id="favoritesList" style="margin-top:12px;"></div>
       </div>
     </section>
 
-    <!-- فضاء الإدارة -->
     <section id="adminApp" class="hidden">
       <div id="adminVerificationSection" class="card portal-anim">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
           <div>
-            <h2 style="margin:0;">✅ التحقق من الحساب</h2>
-            <p style="margin:4px 0 0;color:var(--muted);font-size:13px;">مزامنة مباشرة عبر Supabase بين جميع الأجهزة.</p>
+            <h2 style="margin:0;" data-i18n="adminTitle"></h2>
+            <p style="margin:4px 0 0;color:var(--muted);font-size:13px;" data-i18n="adminSubtitle"></p>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button id="btnAdminEnrollBio" class="navy" style="width:auto;" type="button">👆 حفظ بصمة الإدارة</button>
-            <button id="btnRefreshProfiles" class="ghost" style="width:auto;" type="button">تحديث</button>
+            <button id="btnAdminEnrollBio" class="navy" style="width:auto;" type="button" data-i18n="adminSaveBioBtn"></button>
+            <button id="btnRefreshProfiles" class="ghost" style="width:auto;" type="button" data-i18n="refreshBtn"></button>
           </div>
         </div>
         <div id="adminMsg" class="status"></div>
@@ -510,11 +474,11 @@
   </main>
 
   <nav id="bottomNav" class="bottom-nav hidden">
-    <button class="nav-btn active" data-view="home" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></span><span data-i18n="home">الرئيسية</span></button>
-    <button class="nav-btn" data-view="courses" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z"/></svg></span><span data-i18n="courses">الدروس</span></button>
-    <button class="nav-btn" data-view="quiz" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2h6c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg></span><span data-i18n="quiz">التدريب</span></button>
-    <button class="nav-btn" data-view="grades" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M12 20V4M20 20v-7"/></svg></span><span data-i18n="grades">النقط</span></button>
-    <button class="nav-btn" data-view="profile" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span data-i18n="profile">حسابي</span></button>
+    <button class="nav-btn active" data-view="home" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></span><span data-i18n="home"></span></button>
+    <button class="nav-btn" data-view="courses" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z"/></svg></span><span data-i18n="courses"></span></button>
+    <button class="nav-btn" data-view="quiz" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2h6c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg></span><span data-i18n="quiz"></span></button>
+    <button class="nav-btn" data-view="grades" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M12 20V4M20 20v-7"/></svg></span><span data-i18n="grades"></span></button>
+    <button class="nav-btn" data-view="profile" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span data-i18n="profile"></span></button>
   </nav>
 
   <script>
@@ -530,10 +494,110 @@
     const ADMIN_ACCESS_CODES = ["AGODENT-ADMIN-2026"];
 
     const I18N = {
-      ar: { dir: "rtl", badge: "🇲🇦 العربية", brandSub: "Prothèse Dentaire", logout: "خروج", menuTitle: "القائمة", settings: "⚙️ الإعدادات", favorites: "⭐ الدروس المفضلة", language: "🌐 تغيير اللغة", quickSearch: "⚡ انتقال سريع", langModalTitle: "اختيار لغة المنصة", langModalDesc: "يتحول المحتوى فوراً.", roleStudent: "تسجيل دخول كطالب", roleAdmin: "تسجيل دخول كإداري", signup: "حساب جديد", login: "دخول بالرمز", studyYear: "السنة الدراسية", welcome: "مرحباً", selectedYear: "السنة الدراسية", homeReady: "الفضاء جاهز.", home: "الرئيسية", courses: "الدروس", quiz: "التدريب", grades: "النقط", profile: "حسابي", noGrades: "لا توجد نقط.", changeAvatar: "تغيير صورة الحساب", removeAvatar: "إزالة الصورة", sampleCourses: [{ title: "التشريح السني", tag: "Anatomie", desc: "مقدمة في التشريح السني." }, { title: "الأطقم الجزئية PAPR", tag: "Prothèse", desc: "تصميم الهياكل." }] },
-      fr: { dir: "ltr", badge: "🇫🇷 Français", brandSub: "Prothèse Dentaire", logout: "Déconnexion", menuTitle: "Menu", settings: "⚙️ Paramètres", favorites: "⭐ Favoris", language: "🌐 Langue", quickSearch: "⚡ Recherche", langModalTitle: "Langue", langModalDesc: "Changement instantané.", roleStudent: "Étudiant", roleAdmin: "Admin", signup: "Nouveau compte", login: "Connexion code", studyYear: "Année", welcome: "Bienvenue", selectedYear: "Année", homeReady: "Espace prêt.", home: "Accueil", courses: "Cours", quiz: "Quiz", grades: "Notes", profile: "Profil", noGrades: "Aucune note.", changeAvatar: "Photo", removeAvatar: "Supprimer", sampleCourses: [{ title: "Anatomie dentaire", tag: "Anatomie", desc: "Introduction." }, { title: "PAPR", tag: "Prothèse", desc: "Conception." }] },
-      de: { dir: "ltr", badge: "🇩🇪 Deutsch", brandSub: "Zahntechnik", logout: "Abmelden", menuTitle: "Menü", settings: "⚙️ Einstellungen", favorites: "⭐ Favoriten", language: "🌐 Sprache", quickSearch: "⚡ Suche", langModalTitle: "Sprache", langModalDesc: "Sofort.", roleStudent: "Student", roleAdmin: "Admin", signup: "Neu", login: "Code-Login", studyYear: "Jahr", welcome: "Willkommen", selectedYear: "Jahr", homeReady: "Bereit.", home: "Start", courses: "Kurse", quiz: "Quiz", grades: "Noten", profile: "Profil", noGrades: "Keine Noten.", changeAvatar: "Foto", removeAvatar: "Entfernen", sampleCourses: [{ title: "Zahnanatomie", tag: "Anatomie", desc: "Einführung." }] },
-      en: { dir: "ltr", badge: "🇬🇧 English", brandSub: "Dental Prosthetics", logout: "Logout", menuTitle: "Menu", settings: "⚙️ Settings", favorites: "⭐ Favorites", language: "🌐 Language", quickSearch: "⚡ Jump", langModalTitle: "Language", langModalDesc: "Instant.", roleStudent: "Student", roleAdmin: "Admin", signup: "Sign Up", login: "Code Login", studyYear: "Year", welcome: "Welcome", selectedYear: "Year", homeReady: "Ready.", home: "Home", courses: "Courses", quiz: "Quiz", grades: "Grades", profile: "Profile", noGrades: "No grades.", changeAvatar: "Photo", removeAvatar: "Remove", sampleCourses: [{ title: "Dental Anatomy", tag: "Anatomy", desc: "Overview." }] }
+      ar: {
+        dir: "rtl", badge: "🇲🇦 العربية", brandSub: "Prothèse Dentaire", logout: "خروج", menuTitle: "القائمة",
+        settings: "⚙️ الإعدادات", favorites: "⭐ الدروس المفضلة", language: "🌐 تغيير اللغة", quickSearch: "⚡ انتقال سريع",
+        biometricLabel: "👆 البصمة (Passkey)", drawerVerify: "✅ التحقق من الحساب",
+        langModalTitle: "اختيار لغة المنصة", langModalDesc: "يتحول المحتوى فوراً في جميع الفضاءات.",
+        roleStudent: "تسجيل دخول كطالب", roleAdmin: "تسجيل دخول كإداري", signup: "حساب جديد", login: "دخول بالرمز",
+        studyYear: "السنة الدراسية", lblNameAr: "الاسم الكامل بالعربية", lblNameFr: "الاسم الكامل بالفرنسية",
+        lblCode: "الرمز / الكود", lblCategory: "صنف الطالب", lblStatus: "الحالة",
+        enrollBioText: "تفعيل البصمة (Passkey) على هذا الهاتف للدخول التلقائي مستقبلاً",
+        bioLoginBtn: "👆 دخول بالبصمة", otherAccountBtn: "حساب آخر", adminSavedSub: "حساب الإدارة محفوظ — دخول مباشر بالبصمة",
+        adminBioBtn: "👆 دخول الإدارة بالبصمة", bioShortBtn: "👆 البصمة", enableBioBtn: "👆 تفعيل البصمة",
+        pendingTitle: "⏳ طلبك قيد القبول من الإدارة", recheckBtn: "فحص هل تم القبول",
+        welcome: "مرحباً", selectedYear: "السنة الدراسية", homeReady: "الفضاء جاهز.",
+        home: "الرئيسية", courses: "الدروس", quiz: "التدريب", grades: "النقط", profile: "حسابي",
+        noGrades: "لا توجد نقط.", changeAvatar: "تغيير صورة الحساب", removeAvatar: "إزالة الصورة",
+        adminTitle: "✅ التحقق من الحساب", adminSubtitle: "مزامنة مباشرة عبر Supabase بين جميع الأجهزة.",
+        adminSaveBioBtn: "👆 حفظ بصمة الإدارة", refreshBtn: "تحديث",
+        acceptBtn: "قبول", rejectBtn: "رفض", reopenBtn: "↩️ إعادة فتح الطلب", profileBtn: "👤 الملف الشخصي",
+        statusAccepted: "مقبول ✓", statusRejected: "مرفوض ✕", statusPending: "بانتظار التحقق ⏳",
+        statusAcceptedOpt: "مقبول ✓", statusPendingOpt: "قيد الانتظار ⏳", statusRejectedOpt: "مرفوض ✕",
+        profileModalTitle: "الملف الشخصي للطالب", profileModalDesc: "معلومات الطالب، الصنف، السنة، الحالة وإعادة فتح القرار.",
+        saveChanges: "حفظ التعديلات", notifAdmin: "إشعارات الإدارة", notifStudent: "إشعاراتي",
+        markAllRead: "تحديد الكل كمقروء", clearAll: "مسح الكل", notifColMsg: "الإشعار", notifColTime: "الوقت",
+        noNotifs: "لا توجد إشعارات", noRequests: "لا توجد طلبات تحقق حالياً.",
+        sampleCourses: [{ title: "التشريح السني", tag: "Anatomie", desc: "مقدمة في التشريح السني." }, { title: "الأطقم الجزئية PAPR", tag: "Prothèse", desc: "تصميم الهياكل." }]
+      },
+      fr: {
+        dir: "ltr", badge: "🇫🇷 Français", brandSub: "Prothèse Dentaire", logout: "Déconnexion", menuTitle: "Menu",
+        settings: "⚙️ Paramètres", favorites: "⭐ Favoris", language: "🌐 Langue", quickSearch: "⚡ Recherche",
+        biometricLabel: "👆 Biométrie (Passkey)", drawerVerify: "✅ Vérification",
+        langModalTitle: "Langue de la plateforme", langModalDesc: "Changement instantané sur tous les espaces.",
+        roleStudent: "Étudiant", roleAdmin: "Admin", signup: "Nouveau compte", login: "Connexion code",
+        studyYear: "Année d'étude", lblNameAr: "Nom complet (Arabe)", lblNameFr: "Nom complet (Français)",
+        lblCode: "Code / PIN", lblCategory: "Catégorie", lblStatus: "Statut",
+        enrollBioText: "Activer la biométrie (Passkey) sur cet appareil",
+        bioLoginBtn: "👆 Biométrie", otherAccountBtn: "Autre compte", adminSavedSub: "Compte admin enregistré — connexion biométrique",
+        adminBioBtn: "👆 Connexion Admin", bioShortBtn: "👆 Passkey", enableBioBtn: "👆 Activer biométrie",
+        pendingTitle: "⏳ Demande en attente de validation", recheckBtn: "Vérifier l'acceptation",
+        welcome: "Bienvenue", selectedYear: "Année", homeReady: "Espace prêt.",
+        home: "Accueil", courses: "Cours", quiz: "Quiz", grades: "Notes", profile: "Profil",
+        noGrades: "Aucune note.", changeAvatar: "Photo", removeAvatar: "Supprimer",
+        adminTitle: "✅ Vérification des comptes", adminSubtitle: "Synchronisation en direct via Supabase.",
+        adminSaveBioBtn: "👆 Enregistrer biométrie Admin", refreshBtn: "Actualiser",
+        acceptBtn: "Accepter", rejectBtn: "Refuser", reopenBtn: "↩️ Rouvrir", profileBtn: "👤 Profil",
+        statusAccepted: "Accepté ✓", statusRejected: "Refusé ✕", statusPending: "En attente ⏳",
+        statusAcceptedOpt: "Accepté ✓", statusPendingOpt: "En attente ⏳", statusRejectedOpt: "Refusé ✕",
+        profileModalTitle: "Profil étudiant", profileModalDesc: "Infos, catégorie, année, statut et réouverture.",
+        saveChanges: "Enregistrer", notifAdmin: "Notifications Admin", notifStudent: "Mes notifications",
+        markAllRead: "Tout lire", clearAll: "Effacer", notifColMsg: "Notification", notifColTime: "Heure",
+        noNotifs: "Aucune notification", noRequests: "Aucune demande en attente.",
+        sampleCourses: [{ title: "Anatomie dentaire", tag: "Anatomie", desc: "Introduction." }, { title: "PAPR", tag: "Prothèse", desc: "Conception." }]
+      },
+      de: {
+        dir: "ltr", badge: "🇩🇪 Deutsch", brandSub: "Zahntechnik", logout: "Abmelden", menuTitle: "Menü",
+        settings: "⚙️ Einstellungen", favorites: "⭐ Favoriten", language: "🌐 Sprache", quickSearch: "⚡ Suche",
+        biometricLabel: "👆 Biometrie (Passkey)", drawerVerify: "✅ Verifizierung",
+        langModalTitle: "Sprache wählen", langModalDesc: "Sofort in allen Bereichen aktiv.",
+        roleStudent: "Student", roleAdmin: "Admin", signup: "Neu", login: "Code-Login",
+        studyYear: "Studienjahr", lblNameAr: "Name (Arabisch)", lblNameFr: "Name (Französisch)",
+        lblCode: "Code", lblCategory: "Kategorie", lblStatus: "Status",
+        enrollBioText: "Passkey auf diesem Gerät aktivieren",
+        bioLoginBtn: "👆 Passkey", otherAccountBtn: "Anderes Konto", adminSavedSub: "Admin gespeichert — Passkey aktiv",
+        adminBioBtn: "👆 Admin Passkey", bioShortBtn: "👆 Passkey", enableBioBtn: "👆 Passkey aktivieren",
+        pendingTitle: "⏳ Anfrage wartet auf Freigabe", recheckBtn: "Status prüfen",
+        welcome: "Willkommen", selectedYear: "Jahr", homeReady: "Bereit.",
+        home: "Start", courses: "Kurse", quiz: "Quiz", grades: "Noten", profile: "Profil",
+        noGrades: "Keine Noten.", changeAvatar: "Foto", removeAvatar: "Entfernen",
+        adminTitle: "✅ Kontoverifizierung", adminSubtitle: "Live-Sync über Supabase.",
+        adminSaveBioBtn: "👆 Admin-Passkey speichern", refreshBtn: "Aktualisieren",
+        acceptBtn: "Annehmen", rejectBtn: "Ablehnen", reopenBtn: "↩️ Neu öffnen", profileBtn: "👤 Profil",
+        statusAccepted: "Akzeptiert ✓", statusRejected: "Abgelehnt ✕", statusPending: "Ausstehend ⏳",
+        statusAcceptedOpt: "Akzeptiert ✓", statusPendingOpt: "Ausstehend ⏳", statusRejectedOpt: "Abgelehnt ✕",
+        profileModalTitle: "Studentenprofil", profileModalDesc: "Details, Kategorie, Jahr und Status.",
+        saveChanges: "Speichern", notifAdmin: "Admin-Meldungen", notifStudent: "Meine Meldungen",
+        markAllRead: "Alle gelesen", clearAll: "Leeren", notifColMsg: "Meldung", notifColTime: "Zeit",
+        noNotifs: "Keine Meldungen", noRequests: "Keine Anfragen.",
+        sampleCourses: [{ title: "Zahnanatomie", tag: "Anatomie", desc: "Einführung." }]
+      },
+      en: {
+        dir: "ltr", badge: "🇬🇧 English", brandSub: "Dental Prosthetics", logout: "Logout", menuTitle: "Menu",
+        settings: "⚙️ Settings", favorites: "⭐ Favorites", language: "🌐 Language", quickSearch: "⚡ Jump",
+        biometricLabel: "👆 Passkey", drawerVerify: "✅ Verification",
+        langModalTitle: "Platform Language", langModalDesc: "Applies across all panels immediately.",
+        roleStudent: "Student", roleAdmin: "Admin", signup: "Sign Up", login: "Code Login",
+        studyYear: "Study Year", lblNameAr: "Full Name (Arabic)", lblNameFr: "Full Name (French)",
+        lblCode: "Code / PIN", lblCategory: "Category", lblStatus: "Status",
+        enrollBioText: "Enable Passkey on this device for future login",
+        bioLoginBtn: "👆 Passkey", otherAccountBtn: "Other account", adminSavedSub: "Admin saved — Passkey login",
+        adminBioBtn: "👆 Admin Passkey", bioShortBtn: "👆 Passkey", enableBioBtn: "👆 Enable Passkey",
+        pendingTitle: "⏳ Pending Admin Approval", recheckBtn: "Check Approval",
+        welcome: "Welcome", selectedYear: "Year", homeReady: "Space ready.",
+        home: "Home", courses: "Courses", quiz: "Quiz", grades: "Grades", profile: "Profile",
+        noGrades: "No grades.", changeAvatar: "Photo", removeAvatar: "Remove",
+        adminTitle: "✅ Account Verification", adminSubtitle: "Cross-device sync via Supabase.",
+        adminSaveBioBtn: "👆 Save Admin Passkey", refreshBtn: "Refresh",
+        acceptBtn: "Accept", rejectBtn: "Reject", reopenBtn: "↩️ Reopen", profileBtn: "👤 Profile",
+        statusAccepted: "Accepted ✓", statusRejected: "Rejected ✕", statusPending: "Pending ⏳",
+        statusAcceptedOpt: "Accepted ✓", statusPendingOpt: "Pending ⏳", statusRejectedOpt: "Rejected ✕",
+        profileModalTitle: "Student Profile", profileModalDesc: "Info, category, year, status and reopen.",
+        saveChanges: "Save Changes", notifAdmin: "Admin Notifications", notifStudent: "My Notifications",
+        markAllRead: "Mark all read", clearAll: "Clear all", notifColMsg: "Notification", notifColTime: "Time",
+        noNotifs: "No notifications", noRequests: "No verification requests.",
+        sampleCourses: [{ title: "Dental Anatomy", tag: "Anatomy", desc: "Overview." }]
+      }
     };
 
     let sb = null;
@@ -542,7 +606,8 @@
     const state = {
       role: "student", mode: "signup", user: null, pending: null, year: "1ere", category: "عادي", view: "home",
       theme: "light", lang: "ar", avatar: "", favorites: [], account: null, passkeyId: "",
-      adminAccount: null, adminPasskeyId: "", adminProfiles: [], acceptedIds: {}, decidedIds: {}, focusedRequestId: ""
+      adminAccount: null, adminPasskeyId: "", adminProfiles: [], acceptedIds: {}, decidedIds: {}, focusedRequestId: "",
+      pollTimer: null
     };
 
     const $ = (id) => document.getElementById(id);
@@ -554,65 +619,51 @@
     function persistSession() {
       try {
         localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({
-          user: state.user,
-          pending: state.pending,
-          year: state.year,
-          category: state.category,
-          view: state.view
+          user: state.user, pending: state.pending, year: state.year, category: state.category, view: state.view
         }));
       } catch (_) {}
     }
 
     function syncRoleVisibility() {
-      const admin = isAdminSession();
       $("btnNotifications").classList.remove("hidden");
-      $("drawerVerificationItem").classList.toggle("hidden", !admin);
+      $("drawerVerificationItem").classList.toggle("hidden", !isAdminSession());
     }
 
     function loadNotifications(channel = activeNotifChannel()) {
       const key = channel === "admin" ? ADMIN_NOTIF_STORAGE_KEY : STUDENT_NOTIF_STORAGE_KEY;
       try {
-        const raw = localStorage.getItem(key);
-        const parsed = raw ? JSON.parse(raw) : [];
+        const parsed = JSON.parse(localStorage.getItem(key) || "[]");
         return Array.isArray(parsed) ? parsed : [];
-      } catch (_) {
-        return [];
-      }
+      } catch (_) { return []; }
     }
 
     function saveNotifications(items, channel = activeNotifChannel()) {
       const key = channel === "admin" ? ADMIN_NOTIF_STORAGE_KEY : STUDENT_NOTIF_STORAGE_KEY;
-      try {
-        localStorage.setItem(key, JSON.stringify(items.slice(0, 100)));
-      } catch (_) {}
+      try { localStorage.setItem(key, JSON.stringify(items.slice(0, 100))); } catch (_) {}
     }
 
     function renderNotifications() {
+      const pack = t();
       const channel = activeNotifChannel();
       const items = loadNotifications(channel);
       const unreadCount = items.filter((n) => !n.read).length;
       const badge = $("notifBadge");
-      if (badge) {
-        badge.textContent = unreadCount > 99 ? "99+" : String(unreadCount);
-        badge.classList.toggle("hidden", unreadCount === 0);
-      }
-      if ($("notifTitleText")) {
-        const label = channel === "admin" ? "إشعارات الإدارة" : "إشعاراتي";
-        $("notifTitleText").innerHTML = `${label} (<span id="notifCounterText">${unreadCount}</span>)`;
-      }
+      badge.textContent = unreadCount > 99 ? "99+" : String(unreadCount);
+      badge.classList.toggle("hidden", unreadCount === 0);
+
+      const label = channel === "admin" ? pack.notifAdmin : pack.notifStudent;
+      $("notifTitleText").innerHTML = `${label} (<span id="notifCounterText">${unreadCount}</span>)`;
 
       const tbody = $("notifTableBody");
-      if (!tbody) return;
-
       if (!items.length) {
-        tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:var(--muted);padding:14px;">لا توجد إشعارات</td></tr>';
+        tbody.innerHTML = `<tr><td colspan="3" style="text-align:center;color:var(--muted);padding:14px;">${pack.noNotifs}</td></tr>`;
         return;
       }
 
       tbody.innerHTML = items.map((n, idx) => `
         <tr class="${n.read ? "" : "unread"}" data-notif-id="${n.id}" data-request-id="${n.requestId || ""}" style="cursor:pointer;">
           <td>${idx + 1}</td>
-          <td><div>${n.title || "إشعار"}</div><div style="font-size:11px;color:var(--muted);">${n.body || ""}</div></td>
+          <td><div>${n.title || ""}</div><div style="font-size:11px;color:var(--muted);">${n.body || ""}</div></td>
           <td style="white-space:nowrap;font-size:11px;color:var(--muted);">${new Date(n.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</td>
         </tr>
       `).join("");
@@ -625,7 +676,6 @@
           saveNotifications(loadNotifications(currentChannel).map((n) => n.id === id ? { ...n, read: true } : n), currentChannel);
           renderNotifications();
           $("notifPopover").classList.add("hidden");
-
           if (currentChannel === "admin" && isAdminSession()) {
             state.focusedRequestId = requestId;
             await loadAdminRequests();
@@ -638,37 +688,25 @@
     function pushNotification(channel, title, body, requestId = "") {
       const target = channel === "admin" ? "admin" : "student";
       const items = loadNotifications(target);
-      items.unshift({
-        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-        title,
-        body,
-        requestId,
-        read: false,
-        createdAt: new Date().toISOString()
-      });
+      items.unshift({ id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, title, body, requestId, read: false, createdAt: new Date().toISOString() });
       saveNotifications(items, target);
       renderNotifications();
     }
 
     function loadLocalRequests() {
       try {
-        const raw = localStorage.getItem(LOCAL_REQUESTS_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
+        const parsed = JSON.parse(localStorage.getItem(LOCAL_REQUESTS_KEY) || "[]");
         return Array.isArray(parsed) ? parsed : [];
-      } catch (_) {
-        return [];
-      }
+      } catch (_) { return []; }
     }
 
     function saveLocalRequests(list) {
-      try {
-        localStorage.setItem(LOCAL_REQUESTS_KEY, JSON.stringify(list));
-      } catch (_) {}
+      try { localStorage.setItem(LOCAL_REQUESTS_KEY, JSON.stringify(list)); } catch (_) {}
     }
 
     function updatePendingVerifyBadge(list) {
       const pendingCount = (list || []).filter((p) => !p.verified && p.status !== "rejected").length;
-      if ($("pendingVerifyBadge")) $("pendingVerifyBadge").textContent = String(pendingCount);
+      $("pendingVerifyBadge").textContent = String(pendingCount);
     }
 
     function subscribeRealtimeNotifications() {
@@ -679,18 +717,25 @@
             const rec = payload?.new || {};
             const name = rec.full_name_ar || rec.full_name_fr || rec.full_name || "طالب جديد";
             const yr = rec.study_year ? ` (${rec.study_year})` : "";
-            pushNotification("admin", "طلب تحقق جديد", `${name}${yr} — بانتظار القبول أو الرفض`, String(rec.id || ""));
+            pushNotification("admin", t().notifAdmin, `${name}${yr}`, String(rec.id || ""));
             if (isAdminSession()) loadAdminRequests();
           })
           .on("postgres_changes", { event: "UPDATE", schema: "public", table: "profiles" }, (payload) => {
             const rec = payload?.new || {};
             if (isAdminSession()) loadAdminRequests();
             if (state.pending && norm(rec.full_name_ar) === norm(state.pending.nameAr) && rec.verified) {
-              pushNotification("student", "تم قبول حسابك ✓", "اضغط على «فحص هل تم القبول» للدخول.", String(rec.id || ""));
+              pushNotification("student", t().statusAccepted, rec.full_name_ar || "", String(rec.id || ""));
             }
           })
           .subscribe();
       } catch (_) {}
+    }
+
+    function startAdminPolling() {
+      if (state.pollTimer) clearInterval(state.pollTimer);
+      state.pollTimer = setInterval(() => {
+        if (isAdminSession() && document.visibilityState === "visible") loadAdminRequests(true);
+      }, 8000);
     }
 
     function applyPoster() { $("bgPoster").style.setProperty("--bg-poster-url", `url("${encodeURI(BG_IMAGE_URL)}")`); }
@@ -716,24 +761,22 @@
       $("returningBox").classList.toggle("hidden", isAdmin || !hasAccount);
       if (hasAccount) {
         $("returningName").textContent = `${state.account.nameAr} — ${state.account.nameFr}`;
-        $("returningSub").textContent = state.account.verified ? "مقبول ✓ — دخول بالبصمة أو بالرمز" : "بانتظار قبول الإدارة ⏳";
+        $("returningSub").textContent = state.account.verified ? pack.statusAccepted : pack.statusPending;
       }
 
       const hasAdminPasskey = Boolean(state.adminPasskeyId) && Boolean(state.adminAccount);
       $("returningAdminBox").classList.toggle("hidden", !isAdmin || !hasAdminPasskey);
-      if (hasAdminPasskey) {
-        $("returningAdminName").textContent = state.adminAccount.name || "Admin";
-      }
+      if (hasAdminPasskey) $("returningAdminName").textContent = state.adminAccount.name || "Admin";
 
       if (isAdmin) {
         $("fieldNameFr").classList.add("hidden");
         $("fieldYear").classList.add("hidden");
         $("fieldEnrollBio").classList.add("hidden");
         $("inpNameFr").required = false;
-        $("lblNameAr").textContent = "اسم الإداري";
-        $("lblCode").textContent = "رمز الإدارة";
+        $("lblNameAr").textContent = pack.roleAdmin;
+        $("lblCode").textContent = pack.lblCode;
         $("authHeading").textContent = pack.roleAdmin;
-        $("authDesc").textContent = "سجّل مرة واحدة بالاسم والرمز، وبعدها يمكنك الدخول بالبصمة.";
+        $("authDesc").textContent = pack.adminSavedSub;
         $("btnAuthSubmit").textContent = pack.roleAdmin;
       } else {
         const isSignup = state.mode === "signup";
@@ -743,12 +786,12 @@
         $("fieldYear").classList.toggle("hidden", !isSignup);
         $("fieldEnrollBio").classList.toggle("hidden", !isSignup);
         $("inpNameFr").required = isSignup;
-        $("lblNameAr").textContent = "الاسم الكامل بالعربية";
-        $("lblNameFr").textContent = "الاسم الكامل بالفرنسية";
-        $("lblCode").textContent = "الرمز / الكود";
-        $("authHeading").textContent = isSignup ? "حساب جديد — طالب" : "دخول الطالب بالاسم والرمز";
-        $("authDesc").textContent = isSignup ? "أدخل الاسم بالعربية والفرنسية والرمز، ثم فعّل البصمة إن أردت." : "أدخل الاسم والرمز فقط بدون بريد إلكتروني.";
-        $("btnAuthSubmit").textContent = isSignup ? "إرسال طلب الدخول" : "دخول";
+        $("lblNameAr").textContent = pack.lblNameAr;
+        $("lblNameFr").textContent = pack.lblNameFr;
+        $("lblCode").textContent = pack.lblCode;
+        $("authHeading").textContent = isSignup ? pack.signup : pack.login;
+        $("authDesc").textContent = pack.roleStudent;
+        $("btnAuthSubmit").textContent = isSignup ? pack.signup : pack.login;
       }
     }
 
@@ -762,8 +805,11 @@
       document.querySelectorAll("[data-i18n]").forEach((el) => { if (pack[el.dataset.i18n]) el.textContent = pack[el.dataset.i18n]; });
       document.querySelectorAll("[data-select-lang]").forEach((b) => b.classList.toggle("active", b.dataset.selectLang === next));
       syncAuthUI();
+      renderNotifications();
       $("coursesContent").innerHTML = pack.sampleCourses.map((c) => `<div class="course-card"><div><span class="badge">${c.tag}</span><h3 style="margin:6px 0 4px;">${c.title}</h3><p style="margin:0;color:var(--muted);">${c.desc}</p></div></div>`).join("");
       $("quizContent").innerHTML = `<div class="empty-box">${pack.homeReady}</div>`;
+      if (isAdminSession() && state.adminProfiles.length) renderAdminList(state.adminProfiles);
+      render();
       try { localStorage.setItem("agodent_lang", next); } catch (_) {}
     }
 
@@ -773,11 +819,7 @@
         publicKey: {
           challenge: crypto.getRandomValues(new Uint8Array(16)),
           rp: { name: "GROUPE AGODENT" },
-          user: {
-            id: crypto.getRandomValues(new Uint8Array(16)),
-            name: targetRole === "admin" ? "admin@agodent.local" : "student@agodent.local",
-            displayName: label || (targetRole === "admin" ? "Admin" : "Student")
-          },
+          user: { id: crypto.getRandomValues(new Uint8Array(16)), name: `${targetRole}@agodent.local`, displayName: label || targetRole },
           pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
           authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required" }
         }
@@ -798,51 +840,54 @@
 
     async function loginWithPasskey(preferredRole = null) {
       const targetRole = preferredRole || state.role;
-      if (!window.PublicKeyCredential || !navigator.credentials?.get) {
-        return setMsg($("authMsg"), "البصمة غير مدعومة على هذا المتصفح أو الجهاز.", "warn");
-      }
-
+      if (!window.PublicKeyCredential || !navigator.credentials?.get) return setMsg($("authMsg"), "Passkey unavailable", "warn");
       if (targetRole === "admin") {
-        if (!state.adminPasskeyId || !state.adminAccount) {
-          return setMsg($("authMsg"), "سجّل دخولك كإداري مرة واحدة أولاً ثم احفظ البصمة.", "warn");
-        }
+        if (!state.adminPasskeyId || !state.adminAccount) return setMsg($("authMsg"), "Admin passkey not enrolled", "warn");
         const raw = Uint8Array.from(atob(state.adminPasskeyId.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
-        await navigator.credentials.get({
-          publicKey: {
-            challenge: crypto.getRandomValues(new Uint8Array(16)),
-            allowCredentials: [{ type: "public-key", id: raw, transports: ["internal"] }],
-            userVerification: "required"
-          }
-        });
+        await navigator.credentials.get({ publicKey: { challenge: crypto.getRandomValues(new Uint8Array(16)), allowCredentials: [{ type: "public-key", id: raw, transports: ["internal"] }], userVerification: "required" } });
         state.user = { name: state.adminAccount.name || "Admin", role: "admin" };
         state.pending = null;
         persistSession();
         return render();
       }
-
-      if (!state.passkeyId || !state.account) {
-        return setMsg($("authMsg"), "البصمة غير مفعلة على هذا الجهاز بعد.", "warn");
-      }
+      if (!state.passkeyId || !state.account) return setMsg($("authMsg"), "Passkey not enrolled", "warn");
       const raw = Uint8Array.from(atob(state.passkeyId.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
-      await navigator.credentials.get({
-        publicKey: {
-          challenge: crypto.getRandomValues(new Uint8Array(16)),
-          allowCredentials: [{ type: "public-key", id: raw, transports: ["internal"] }],
-          userVerification: "required"
-        }
-      });
-      if (!state.account.verified) {
-        state.pending = { ...state.account };
-        state.user = null;
-        persistSession();
-        return render();
-      }
+      await navigator.credentials.get({ publicKey: { challenge: crypto.getRandomValues(new Uint8Array(16)), allowCredentials: [{ type: "public-key", id: raw, transports: ["internal"] }], userVerification: "required" } });
+      if (!state.account.verified) { state.pending = { ...state.account }; state.user = null; persistSession(); return render(); }
       state.user = { ...state.account, role: "student" };
       state.pending = null;
       state.year = state.account.year || "1ere";
       state.category = state.account.category || "عادي";
       persistSession();
       render();
+    }
+
+    async function syncRequestToSupabase(recordObj) {
+      if (!sb) return { ok: false, reason: "no_client" };
+      const baseRow = {
+        full_name: recordObj.full_name,
+        full_name_ar: recordObj.full_name_ar,
+        full_name_fr: recordObj.full_name_fr,
+        study_year: recordObj.study_year,
+        role: "student",
+        verified: Boolean(recordObj.verified)
+      };
+
+      // محاولة 1: upsert على full_name
+      let res = await sb.from("profiles").upsert(baseRow, { onConflict: "full_name" }).select().maybeSingle();
+      if (!res.error) return { ok: true, data: res.data };
+
+      // محاولة 2: تحديث إن كان موجوداً، وإلا insert مباشر
+      const existing = await sb.from("profiles").select("id").eq("full_name_ar", recordObj.full_name_ar).maybeSingle();
+      if (existing.data?.id) {
+        res = await sb.from("profiles").update({ verified: baseRow.verified, study_year: baseRow.study_year, full_name_fr: baseRow.full_name_fr }).eq("id", existing.data.id).select().maybeSingle();
+        if (!res.error) return { ok: true, data: res.data };
+      } else {
+        res = await sb.from("profiles").insert(baseRow).select().maybeSingle();
+        if (!res.error) return { ok: true, data: res.data };
+      }
+
+      return { ok: false, reason: res.error?.message || "supabase_error" };
     }
 
     async function notifyAdminRequest(payload) {
@@ -863,21 +908,12 @@
         created_at: new Date().toISOString()
       };
 
-      if (sb) {
-        try {
-          const { data, error } = await sb.from("profiles").upsert({
-            full_name: recordObj.full_name,
-            full_name_ar: payload.nameAr,
-            full_name_fr: payload.nameFr,
-            study_year: payload.year,
-            role: "student",
-            verified: false
-          }, { onConflict: "full_name" }).select().maybeSingle();
-          if (!error && data?.id) {
-            reqId = String(data.id);
-            recordObj.id = reqId;
-          }
-        } catch (_) {}
+      const sync = await syncRequestToSupabase(recordObj);
+      if (sync.ok && sync.data?.id) {
+        reqId = String(sync.data.id);
+        recordObj.id = reqId;
+      } else if (!sync.ok && sync.reason !== "no_client") {
+        setMsg($("authMsg"), `تنبيه: لم تتم مزامنة الطلب مع Supabase (${sync.reason}). تأكد من سياسات RLS على جدول profiles.`, "warn");
       }
 
       if (existingIdx >= 0) localList[existingIdx] = recordObj;
@@ -885,11 +921,12 @@
       saveLocalRequests(localList);
       updatePendingVerifyBadge(localList);
 
-      pushNotification("admin", "طلب تحقق جديد", `${payload.nameAr} (${payload.nameFr}) • ${payload.year} — اضغط للمراجعة`, String(reqId));
-      pushNotification("student", "تم إرسال طلبك", "طلب الانضمام بانتظار مراجعة الإدارة.", String(reqId));
+      pushNotification("admin", t().notifAdmin, `${payload.nameAr} (${payload.nameFr}) • ${payload.year}`, String(reqId));
+      pushNotification("student", t().statusPending, payload.nameAr, String(reqId));
     }
 
     function renderAdminList(rows) {
+      const pack = t();
       state.adminProfiles = rows || [];
       updatePendingVerifyBadge(state.adminProfiles);
 
@@ -900,40 +937,42 @@
         const isDecided = isAccepted || isRejected || Boolean(state.decidedIds[pid]);
         const isFocused = state.focusedRequestId && String(p.id) === state.focusedRequestId;
         const category = p.student_category || "عادي";
-        const statusText = isRejected ? "مرفوض ✕" : (isAccepted ? "مقبول ✓" : "بانتظار التحقق ⏳");
+        const statusText = isRejected ? pack.statusRejected : (isAccepted ? pack.statusAccepted : pack.statusPending);
 
         return `
           <div class="student-row ${isFocused ? "focused" : ""}" style="flex-direction:column;align-items:stretch;gap:8px;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
               <div>
-                <strong>${p.full_name_ar || p.full_name || "طالب"}</strong>
-                <div class="student-meta">${p.full_name_fr || ""} • السنة: ${p.study_year || "1ere"} • الصنف: ${category} • الحالة: ${statusText}</div>
+                <strong>${p.full_name_ar || p.full_name || "Student"}</strong>
+                <div class="student-meta">${p.full_name_fr || ""} • ${pack.selectedYear}: ${p.study_year || "1ere"} • ${pack.lblCategory}: ${category} • ${statusText}</div>
               </div>
               ${!isDecided ? `
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                  <button class="navy" style="width:auto;padding:7px 12px;font-size:12px;" onclick="setStudentApproval('${encodeURIComponent(pid)}', 'accepted')">قبول</button>
-                  <button style="width:auto;padding:7px 12px;font-size:12px;" onclick="setStudentApproval('${encodeURIComponent(pid)}', 'rejected')">رفض</button>
+                  <button class="navy" style="width:auto;padding:7px 12px;font-size:12px;" onclick="setStudentApproval('${encodeURIComponent(pid)}', 'accepted')">${pack.acceptBtn}</button>
+                  <button style="width:auto;padding:7px 12px;font-size:12px;" onclick="setStudentApproval('${encodeURIComponent(pid)}', 'rejected')">${pack.rejectBtn}</button>
                 </div>
               ` : ""}
             </div>
             <div style="border-top:1px dashed var(--border);padding-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
-              ${isAccepted ? `<button class="ghost" style="width:auto;padding:7px 14px;font-size:12px;" onclick="openStudentProfileModal('${encodeURIComponent(pid)}')">👤 الملف الشخصي</button>` : ""}
+              ${isAccepted ? `<button class="ghost" style="width:auto;padding:7px 14px;font-size:12px;" onclick="openStudentProfileModal('${encodeURIComponent(pid)}')">${pack.profileBtn}</button>` : ""}
               ${isRejected ? `
-                <button class="navy" style="width:auto;padding:7px 14px;font-size:12px;" onclick="setStudentApproval('${encodeURIComponent(pid)}', 'pending')">↩️ إعادة فتح الطلب</button>
-                <button class="ghost" style="width:auto;padding:7px 14px;font-size:12px;" onclick="openStudentProfileModal('${encodeURIComponent(pid)}')">👤 الملف الشخصي</button>
+                <button class="navy" style="width:auto;padding:7px 14px;font-size:12px;" onclick="setStudentApproval('${encodeURIComponent(pid)}', 'pending')">${pack.reopenBtn}</button>
+                <button class="ghost" style="width:auto;padding:7px 14px;font-size:12px;" onclick="openStudentProfileModal('${encodeURIComponent(pid)}')">${pack.profileBtn}</button>
               ` : ""}
             </div>
           </div>
         `;
-      }).join("") || `<div class="empty-box">لا توجد طلبات تحقق حالياً.</div>`;
+      }).join("") || `<div class="empty-box">${pack.noRequests}</div>`;
     }
 
-    async function loadAdminRequests() {
+    async function loadAdminRequests(silent = false) {
       let rows = loadLocalRequests();
       if (sb) {
         try {
           const { data, error } = await sb.from("profiles").select("*").order("created_at", { ascending: false });
-          if (!error && Array.isArray(data) && data.length) {
+          if (error) {
+            if (!silent) setMsg($("adminMsg"), `خطأ قراءة Supabase: ${error.message}\nتأكد من RLS policies على جدول profiles.`, "err");
+          } else if (Array.isArray(data)) {
             const merged = data.map((remote) => {
               const localMatch = rows.find((lr) => String(lr.id) === String(remote.id) || norm(lr.full_name_ar) === norm(remote.full_name_ar));
               return {
@@ -949,7 +988,9 @@
             rows = merged;
             saveLocalRequests(rows);
           }
-        } catch (_) {}
+        } catch (err) {
+          if (!silent) setMsg($("adminMsg"), `تعذر الاتصال بـ Supabase: ${err?.message || err}`, "err");
+        }
       }
       renderAdminList(rows);
     }
@@ -964,22 +1005,12 @@
       const isPending = decision === "pending";
       const verified = isAccepted;
 
-      if (isPending) {
-        delete state.decidedIds[id];
-        delete state.acceptedIds[id];
-      } else {
-        state.decidedIds[id] = true;
-        if (isAccepted) state.acceptedIds[id] = true;
-        else delete state.acceptedIds[id];
-      }
+      if (isPending) { delete state.decidedIds[id]; delete state.acceptedIds[id]; }
+      else { state.decidedIds[id] = true; if (isAccepted) state.acceptedIds[id] = true; else delete state.acceptedIds[id]; }
 
       const localList = loadLocalRequests();
       const idx = localList.findIndex((x) => String(x.id) === String(target.id) || norm(x.full_name_ar) === norm(target.full_name_ar));
-      if (idx >= 0) {
-        localList[idx].verified = verified;
-        localList[idx].status = decision;
-        saveLocalRequests(localList);
-      }
+      if (idx >= 0) { localList[idx].verified = verified; localList[idx].status = decision; saveLocalRequests(localList); }
 
       if (state.account && norm(state.account.nameAr) === norm(target.full_name_ar)) {
         state.account.verified = verified;
@@ -988,17 +1019,16 @@
 
       if (sb && !String(target.id || "").startsWith("local-")) {
         try {
-          await sb.from("profiles").update({ verified }).eq("id", target.id);
+          const { error } = await sb.from("profiles").update({ verified }).eq("id", target.id);
+          if (error) setMsg($("adminMsg"), `تنبيه تحديث Supabase: ${error.message}`, "warn");
         } catch (_) {}
       }
 
       target.verified = verified;
       target.status = decision;
-      const studentName = target.full_name_ar || target.full_name || "طالب";
-      const notifTitle = isPending ? "تمت إعادة فتح الطلب ↩️" : (isAccepted ? "تم قبول حسابك ✓" : "تم تعليق حسابك");
-      const notifBody = isPending ? "طلبك رجع لقيد المراجعة من الإدارة." : (isAccepted ? `مرحباً ${studentName}، يمكنك الدخول الآن.` : "يرجى مراجعة الإدارة.");
-      pushNotification("student", notifTitle, notifBody, String(target.id || ""));
-      setMsg($("adminMsg"), isPending ? "تمت إعادة فتح الطلب ↩️ يمكنك الآن قبوله أو رفضه." : (isAccepted ? "تم قبول الحساب ✓ ظهر زر «الملف الشخصي»." : "تم رفض الحساب ✓ يمكنك إعادة فتحه."), isAccepted ? "ok" : "warn");
+      const studentName = target.full_name_ar || target.full_name || "Student";
+      pushNotification("student", isPending ? t().reopenBtn : (isAccepted ? t().statusAccepted : t().statusRejected), studentName, String(target.id || ""));
+      setMsg($("adminMsg"), isPending ? t().reopenBtn : (isAccepted ? t().statusAccepted : t().statusRejected), isAccepted ? "ok" : "warn");
       renderAdminList(state.adminProfiles);
     };
 
@@ -1010,6 +1040,7 @@
 
       const status = target.status === "rejected" ? "rejected" : (target.verified || state.acceptedIds[id] ? "accepted" : "pending");
       const category = target.student_category || "عادي";
+      const pack = t();
 
       $("editProfileId").value = String(target.id ?? id);
       $("editNameAr").value = target.full_name_ar || target.full_name || "";
@@ -1018,11 +1049,11 @@
       $("editCategory").value = category;
       $("editStatus").value = status;
       $("profileSummaryBox").innerHTML = `
-        <div><strong>الاسم بالعربية:</strong> ${target.full_name_ar || target.full_name || "—"}</div>
-        <div><strong>الاسم بالفرنسية:</strong> ${target.full_name_fr || "—"}</div>
-        <div><strong>السنة الدراسية:</strong> ${target.study_year || "1ere"}</div>
-        <div><strong>الصنف:</strong> ${category}</div>
-        <div><strong>الحالة:</strong> ${status === "accepted" ? "مقبول ✓" : (status === "rejected" ? "مرفوض ✕" : "قيد الانتظار ⏳")}</div>
+        <div><strong>${pack.lblNameAr}:</strong> ${target.full_name_ar || target.full_name || "—"}</div>
+        <div><strong>${pack.lblNameFr}:</strong> ${target.full_name_fr || "—"}</div>
+        <div><strong>${pack.selectedYear}:</strong> ${target.study_year || "1ere"}</div>
+        <div><strong>${pack.lblCategory}:</strong> ${category}</div>
+        <div><strong>${pack.lblStatus}:</strong> ${status === "accepted" ? pack.statusAccepted : (status === "rejected" ? pack.statusRejected : pack.statusPending)}</div>
       `;
       $("editProfileMsg").className = "status";
       $("studentProfileModal").classList.remove("hidden");
@@ -1033,12 +1064,10 @@
       if (!id) return;
       await window.setStudentApproval(encodeURIComponent(id), "pending");
       $("editStatus").value = "pending";
-      setMsg($("editProfileMsg"), "تمت إعادة فتح الطلب ↩️", "warn");
+      setMsg($("editProfileMsg"), t().reopenBtn, "warn");
     });
 
-    $("btnCloseProfileModal").addEventListener("click", () => {
-      $("studentProfileModal").classList.add("hidden");
-    });
+    $("btnCloseProfileModal").addEventListener("click", () => $("studentProfileModal").classList.add("hidden"));
 
     $("editStudentProfileForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1054,53 +1083,27 @@
       const localList = loadLocalRequests();
       const idx = localList.findIndex((x) => String(x.id) === id);
       if (idx >= 0) {
-        localList[idx] = {
-          ...localList[idx],
-          full_name_ar: nameAr,
-          full_name_fr: nameFr,
-          full_name: `${nameAr} (${nameFr})`,
-          study_year: year,
-          student_category: category,
-          verified,
-          status
-        };
+        localList[idx] = { ...localList[idx], full_name_ar: nameAr, full_name_fr: nameFr, full_name: `${nameAr} (${nameFr})`, study_year: year, student_category: category, verified, status };
         saveLocalRequests(localList);
       }
 
       if (sb && !id.startsWith("local-")) {
         try {
-          await sb.from("profiles").update({
-            full_name_ar: nameAr,
-            full_name_fr: nameFr,
-            full_name: `${nameAr} (${nameFr})`,
-            study_year: year,
-            verified
-          }).eq("id", id);
+          await sb.from("profiles").update({ full_name_ar: nameAr, full_name_fr: nameFr, full_name: `${nameAr} (${nameFr})`, study_year: year, verified }).eq("id", id);
         } catch (_) {}
       }
 
-      state.adminProfiles = state.adminProfiles.map((p, i) => {
-        if (String(p.id ?? i) !== id) return p;
-        return { ...p, full_name_ar: nameAr, full_name_fr: nameFr, study_year: year, student_category: category, verified, status };
-      });
-      if (status === "pending") {
-        delete state.decidedIds[id];
-        delete state.acceptedIds[id];
-      } else {
-        state.decidedIds[id] = true;
-        if (verified) state.acceptedIds[id] = true;
-        else delete state.acceptedIds[id];
-      }
+      state.adminProfiles = state.adminProfiles.map((p, i) => String(p.id ?? i) !== id ? p : { ...p, full_name_ar: nameAr, full_name_fr: nameFr, study_year: year, student_category: category, verified, status });
+      if (status === "pending") { delete state.decidedIds[id]; delete state.acceptedIds[id]; }
+      else { state.decidedIds[id] = true; if (verified) state.acceptedIds[id] = true; else delete state.acceptedIds[id]; }
 
       if (state.account && norm(state.account.nameAr) === norm(nameAr)) {
-        state.account.year = year;
-        state.account.category = category;
-        state.account.verified = verified;
+        state.account.year = year; state.account.category = category; state.account.verified = verified;
         try { localStorage.setItem("agodent_account", JSON.stringify(state.account)); } catch (_) {}
       }
 
-      pushNotification("student", "تحديث الملف الدراسي", `السنة: ${year} • الصنف: ${category}`, id);
-      setMsg($("editProfileMsg"), "تم حفظ التعديلات ✓", "ok");
+      pushNotification("student", t().saveChanges, `${year} • ${category}`, id);
+      setMsg($("editProfileMsg"), `${t().saveChanges} ✓`, "ok");
       renderAdminList(state.adminProfiles);
     });
 
@@ -1119,13 +1122,16 @@
 
       if (hasPending) {
         $("pillName").textContent = state.pending.nameAr;
-        $("pendingText").textContent = `الطلب مسجل باسم: ${state.pending.nameAr} (${state.pending.nameFr}). بمجرد قبول الإدارة يمكنك الضغط على «فحص هل تم القبول».`;
+        $("pendingText").textContent = `${state.pending.nameAr} (${state.pending.nameFr})`;
         return;
       }
       if (!authed) return syncAuthUI();
 
       $("pillName").textContent = state.user.nameAr || state.user.name || "Admin";
-      if (state.user.role === "admin") return loadAdminRequests();
+      if (state.user.role === "admin") {
+        startAdminPolling();
+        return loadAdminRequests(true);
+      }
 
       $("homeName").textContent = state.user.nameAr;
       $("homeYearLabel").textContent = state.year;
@@ -1137,28 +1143,13 @@
       document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === state.view));
     }
 
-    $("btnNotifications").addEventListener("click", (e) => {
-      e.stopPropagation();
-      renderNotifications();
-      $("notifPopover").classList.toggle("hidden");
-    });
+    $("btnNotifications").addEventListener("click", (e) => { e.stopPropagation(); renderNotifications(); $("notifPopover").classList.toggle("hidden"); });
     document.addEventListener("click", (e) => {
       const pop = $("notifPopover");
-      if (!pop || pop.classList.contains("hidden")) return;
-      if (!pop.contains(e.target) && !$("btnNotifications").contains(e.target)) {
-        pop.classList.add("hidden");
-      }
+      if (pop && !pop.classList.contains("hidden") && !pop.contains(e.target) && !$("btnNotifications").contains(e.target)) pop.classList.add("hidden");
     });
-    $("btnMarkAllNotifsRead").addEventListener("click", () => {
-      const channel = activeNotifChannel();
-      saveNotifications(loadNotifications(channel).map((n) => ({ ...n, read: true })), channel);
-      renderNotifications();
-    });
-    $("btnClearAllNotifs").addEventListener("click", () => {
-      const channel = activeNotifChannel();
-      saveNotifications([], channel);
-      renderNotifications();
-    });
+    $("btnMarkAllNotifsRead").addEventListener("click", () => { const ch = activeNotifChannel(); saveNotifications(loadNotifications(ch).map((n) => ({ ...n, read: true })), ch); renderNotifications(); });
+    $("btnClearAllNotifs").addEventListener("click", () => { const ch = activeNotifChannel(); saveNotifications([], ch); renderNotifications(); });
 
     $("authForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1168,69 +1159,31 @@
       const year = $("inpYear").value || "1ere";
 
       if (state.role === "admin") {
-        if (!ADMIN_ACCESS_CODES.includes(code)) return setMsg($("authMsg"), "رمز الإدارة غير صحيح.", "err");
+        if (!ADMIN_ACCESS_CODES.includes(code)) return setMsg($("authMsg"), "Invalid admin code", "err");
         const adminAcc = { name: nameAr || "Admin", role: "admin" };
         state.adminAccount = adminAcc;
         try { localStorage.setItem(ADMIN_ACCOUNT_KEY, JSON.stringify(adminAcc)); } catch (_) {}
-        state.user = adminAcc;
-        state.pending = null;
-        persistSession();
-        return render();
+        state.user = adminAcc; state.pending = null; persistSession(); return render();
       }
 
       if (state.mode === "login") {
         const localMatch = loadLocalRequests().find((x) => norm(x.full_name_ar) === norm(nameAr) && x.code === code);
         let remoteMatch = null;
         if (sb) {
-          try {
-            const { data } = await sb.from("profiles").select("*").eq("full_name_ar", nameAr).maybeSingle();
-            remoteMatch = data || null;
-          } catch (_) {}
+          try { const { data } = await sb.from("profiles").select("*").eq("full_name_ar", nameAr).maybeSingle(); remoteMatch = data || null; } catch (_) {}
         }
-        const acc = state.account || (remoteMatch ? {
-          nameAr: remoteMatch.full_name_ar,
-          nameFr: remoteMatch.full_name_fr || "",
-          code,
-          year: remoteMatch.study_year || "1ere",
-          category: localMatch?.student_category || "عادي",
-          verified: Boolean(remoteMatch.verified)
-        } : (localMatch ? {
-          nameAr: localMatch.full_name_ar,
-          nameFr: localMatch.full_name_fr || "",
-          code: localMatch.code,
-          year: localMatch.study_year || "1ere",
-          category: localMatch.student_category || "عادي",
-          verified: Boolean(localMatch.verified)
-        } : null));
-
-        if (!acc || norm(nameAr) !== norm(acc.nameAr) || code !== acc.code) {
-          return setMsg($("authMsg"), "الاسم أو الرمز غير مطابق للحساب المحفوظ.", "err");
-        }
-        if (!acc.verified) {
-          state.pending = { ...acc };
-          persistSession();
-          return render();
-        }
-        state.account = acc;
-        state.user = { ...acc, role: "student" };
-        state.year = acc.year || "1ere";
-        state.category = acc.category || "عادي";
-        persistSession();
-        return render();
+        const acc = state.account || (remoteMatch ? { nameAr: remoteMatch.full_name_ar, nameFr: remoteMatch.full_name_fr || "", code, year: remoteMatch.study_year || "1ere", category: localMatch?.student_category || "عادي", verified: Boolean(remoteMatch.verified) } : (localMatch ? { nameAr: localMatch.full_name_ar, nameFr: localMatch.full_name_fr || "", code: localMatch.code, year: localMatch.study_year || "1ere", category: localMatch.student_category || "عادي", verified: Boolean(localMatch.verified) } : null));
+        if (!acc || norm(nameAr) !== norm(acc.nameAr) || code !== acc.code) return setMsg($("authMsg"), "Invalid credentials", "err");
+        if (!acc.verified) { state.pending = { ...acc }; persistSession(); return render(); }
+        state.account = acc; state.user = { ...acc, role: "student" }; state.year = acc.year || "1ere"; state.category = acc.category || "عادي"; persistSession(); return render();
       }
 
       const payload = { nameAr, nameFr, code, year, category: "عادي", verified: false };
       state.account = payload;
       try { localStorage.setItem("agodent_account", JSON.stringify(payload)); } catch (_) {}
-
-      if ($("chkEnrollBio").checked) {
-        try { await enrollPasskey(nameFr || nameAr, "student"); } catch (_) {}
-      }
-
+      if ($("chkEnrollBio").checked) { try { await enrollPasskey(nameFr || nameAr, "student"); } catch (_) {} }
       await notifyAdminRequest(payload);
-      state.pending = payload;
-      persistSession();
-      render();
+      state.pending = payload; persistSession(); render();
     });
 
     $("btnRecheck").addEventListener("click", async () => {
@@ -1240,58 +1193,30 @@
         try {
           const { data } = await sb.from("profiles").select("verified,study_year").eq("full_name_ar", state.pending.nameAr).maybeSingle();
           if (data?.verified) {
-            state.account = {
-              ...state.pending,
-              verified: true,
-              year: data.study_year || state.pending.year || "1ere",
-              category: localMatch?.student_category || "عادي"
-            };
+            state.account = { ...state.pending, verified: true, year: data.study_year || state.pending.year || "1ere", category: localMatch?.student_category || "عادي" };
             try { localStorage.setItem("agodent_account", JSON.stringify(state.account)); } catch (_) {}
-            state.user = { ...state.account, role: "student" };
-            state.pending = null;
-            state.year = state.account.year || "1ere";
-            state.category = state.account.category || "عادي";
-            persistSession();
-            return render();
+            state.user = { ...state.account, role: "student" }; state.pending = null; state.year = state.account.year; state.category = state.account.category; persistSession(); return render();
           }
         } catch (_) {}
       }
       if (localMatch?.verified) {
         state.account = { ...state.pending, verified: true, year: localMatch.study_year || state.pending.year || "1ere", category: localMatch.student_category || "عادي" };
         try { localStorage.setItem("agodent_account", JSON.stringify(state.account)); } catch (_) {}
-        state.user = { ...state.account, role: "student" };
-        state.pending = null;
-        state.year = state.account.year || "1ere";
-        state.category = state.account.category || "عادي";
-        persistSession();
-        return render();
+        state.user = { ...state.account, role: "student" }; state.pending = null; state.year = state.account.year; state.category = state.account.category; persistSession(); return render();
       }
-      setMsg($("pendingMsg"), "مازال الطلب قيد الانتظار من الإدارة.", "warn");
+      setMsg($("pendingMsg"), t().statusPending, "warn");
     });
 
-    $("btnReturningBio").addEventListener("click", () => loginWithPasskey("student").catch(() => setMsg($("authMsg"), "تعذر الدخول بالبصمة.", "err")));
-    $("btnReturningAdminBio").addEventListener("click", () => loginWithPasskey("admin").catch(() => setMsg($("authMsg"), "تعذر دخول الإدارة بالبصمة.", "err")));
-    $("btnFormBio").addEventListener("click", () => loginWithPasskey(state.role).catch(() => setMsg($("authMsg"), "تعذر الدخول بالبصمة.", "err")));
-    $("btnAdminEnrollBio").addEventListener("click", () => {
-      const label = state.user?.name || state.adminAccount?.name || "Admin";
-      enrollPasskey(label, "admin")
-        .then((ok) => setMsg($("adminMsg"), ok ? "تم حفظ بصمة الإدارة ✓ من بعد غتقدر تدخل بالبصمة." : "البصمة غير مدعومة على هذا الجهاز.", ok ? "ok" : "warn"))
-        .catch(() => setMsg($("adminMsg"), "تعذر حفظ بصمة الإدارة.", "err"));
-    });
-    $("btnEnrollBio").addEventListener("click", () => enrollPasskey(state.user?.nameFr || "Student", "student").then((ok) => setMsg($("settingsMsg"), ok ? "تم تفعيل البصمة ✓" : "غير مدعوم", ok ? "ok" : "warn")));
+    $("btnReturningBio").addEventListener("click", () => loginWithPasskey("student").catch(() => setMsg($("authMsg"), "Passkey failed", "err")));
+    $("btnReturningAdminBio").addEventListener("click", () => loginWithPasskey("admin").catch(() => setMsg($("authMsg"), "Passkey failed", "err")));
+    $("btnFormBio").addEventListener("click", () => loginWithPasskey(state.role).catch(() => setMsg($("authMsg"), "Passkey failed", "err")));
+    $("btnAdminEnrollBio").addEventListener("click", () => enrollPasskey(state.user?.name || "Admin", "admin").then((ok) => setMsg($("adminMsg"), ok ? "✓" : "OFF", ok ? "ok" : "warn")));
+    $("btnEnrollBio").addEventListener("click", () => enrollPasskey(state.user?.nameFr || "Student", "student").then((ok) => setMsg($("settingsMsg"), ok ? "✓" : "OFF", ok ? "ok" : "warn")));
     $("btnSwitchNewAccount").addEventListener("click", () => { state.account = null; try { localStorage.removeItem("agodent_account"); } catch (_) {} state.mode = "signup"; syncAuthUI(); });
 
-    $("btnLogout").addEventListener("click", () => {
-      const wasAdmin = isAdminSession();
-      state.user = null;
-      state.pending = null;
-      state.view = "home";
-      state.role = wasAdmin ? "admin" : "student";
-      persistSession();
-      render();
-    });
+    $("btnLogout").addEventListener("click", () => { const wasAdmin = isAdminSession(); state.user = null; state.pending = null; state.view = "home"; state.role = wasAdmin ? "admin" : "student"; persistSession(); render(); });
     $("btnPendingLogout").addEventListener("click", () => { state.user = null; state.pending = null; persistSession(); render(); });
-    $("btnRefreshProfiles").addEventListener("click", loadAdminRequests);
+    $("btnRefreshProfiles").addEventListener("click", () => loadAdminRequests(false));
     $("btnTheme").addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
     $("btnMenu").addEventListener("click", () => { syncRoleVisibility(); $("sideDrawer").classList.add("open"); $("drawerBackdrop").classList.remove("hidden"); });
     $("btnCloseDrawer").addEventListener("click", () => { $("sideDrawer").classList.remove("open"); $("drawerBackdrop").classList.add("hidden"); });
@@ -1299,13 +1224,7 @@
     document.querySelectorAll("[data-drawer-action]").forEach((b) => b.addEventListener("click", () => {
       const act = b.dataset.drawerAction;
       $("sideDrawer").classList.remove("open"); $("drawerBackdrop").classList.add("hidden");
-      if (act === "verification") {
-        if (isAdminSession()) {
-          $("adminVerificationSection").scrollIntoView({ behavior: "smooth" });
-          loadAdminRequests();
-        }
-        return;
-      }
+      if (act === "verification") { if (isAdminSession()) { $("adminVerificationSection").scrollIntoView({ behavior: "smooth" }); loadAdminRequests(false); } return; }
       if (act === "lang") $("langModal").classList.remove("hidden");
       if (act === "settings") { state.view = "settings"; persistSession(); render(); }
       if (act === "favorites") { state.view = "favorites"; persistSession(); render(); }
@@ -1341,6 +1260,10 @@
       $("favoritesList").innerHTML = state.favorites.map((x) => `<div class="student-row"><strong>${x.title}</strong></div>`).join("");
     });
 
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && isAdminSession()) loadAdminRequests(true);
+    });
+
     window.addEventListener("scroll", () => {
       const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
       $("scrollProgress").style.width = max > 0 ? `${(h.scrollTop / max) * 100}%` : "0%";
@@ -1350,7 +1273,6 @@
       applyPoster();
       try {
         applyTheme(localStorage.getItem("agodent_theme") === "dark" ? "dark" : "light");
-        applyLang(localStorage.getItem("agodent_lang") || "ar");
         state.account = JSON.parse(localStorage.getItem("agodent_account") || "null");
         state.passkeyId = localStorage.getItem("agodent_passkey_id") || "";
         state.adminAccount = JSON.parse(localStorage.getItem(ADMIN_ACCOUNT_KEY) || "null");
@@ -1359,13 +1281,11 @@
         state.favorites = JSON.parse(localStorage.getItem("agodent_favorites") || "[]");
         const sess = JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY) || "null");
         if (sess) {
-          state.user = sess.user || null;
-          state.pending = sess.pending || null;
-          state.year = sess.year || "1ere";
-          state.category = sess.category || "عادي";
-          state.view = sess.view || "home";
+          state.user = sess.user || null; state.pending = sess.pending || null;
+          state.year = sess.year || "1ere"; state.category = sess.category || "عادي"; state.view = sess.view || "home";
           if (state.user?.role === "admin") state.role = "admin";
         }
+        applyLang(localStorage.getItem("agodent_lang") || "ar");
       } catch (_) {}
       if (state.passkeyId || state.adminPasskeyId) $("bioStatusBadge").textContent = "ON";
       updatePendingVerifyBadge(loadLocalRequests());
