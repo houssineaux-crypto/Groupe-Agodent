@@ -72,55 +72,28 @@
     .bg-poster { position: fixed; inset: 0; z-index: -2; background-image: var(--bg-poster-url, none); background-size: cover; background-position: center; opacity: var(--bg-img-opacity); filter: var(--bg-img-filter); transform: scale(1.03); pointer-events: none; }
     .bg-poster-overlay { position: fixed; inset: 0; z-index: -1; background: var(--bg-overlay); pointer-events: none; }
 
-    /* === Brand Wave Animation (G -> T) === */
     @keyframes brandCharWave {
-      0%, 100% { transform: translateY(0) scale(1); color: #ffffff; text-shadow: 0 0 0 transparent; }
-      18% { transform: translateY(-3.2px) scale(1.14); color: #ffd6dc; text-shadow: 0 0 12px rgba(255, 120, 145, 0.85); }
-      36% { transform: translateY(0.8px) scale(0.98); color: #bae6fd; text-shadow: 0 0 8px rgba(125, 211, 252, 0.6); }
+      0%, 100% { transform: translateY(0) scale(1); color: #7dd3fc; text-shadow: 0 0 0 transparent; }
+      22% { transform: translateY(-3.4px) scale(1.12); color: #ff758f; text-shadow: 0 0 13px rgba(255, 117, 143, 0.82); }
+      48% { transform: translateY(0.8px) scale(0.99); color: #38bdf8; text-shadow: 0 0 11px rgba(56, 189, 248, 0.72); }
+      72% { transform: translateY(-1.5px) scale(1.05); color: #fda4af; text-shadow: 0 0 9px rgba(253, 164, 175, 0.55); }
     }
-    @keyframes logoAura {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(217, 30, 54, 0.45); transform: scale(1); }
-      50% { box-shadow: 0 0 0 7px rgba(217, 30, 54, 0); transform: scale(1.04); }
-    }
-    @keyframes bellRingIdle {
-      0%, 72%, 100% { transform: rotate(0deg); }
-      76% { transform: rotate(15deg); }
-      81% { transform: rotate(-13deg); }
-      86% { transform: rotate(9deg); }
-      91% { transform: rotate(-6deg); }
-    }
-    @keyframes bellAlertBurst {
-      0%, 100% { transform: rotate(0deg) scale(1); }
-      20% { transform: rotate(18deg) scale(1.15); }
-      40% { transform: rotate(-16deg) scale(1.15); }
-      60% { transform: rotate(12deg) scale(1.08); }
-      80% { transform: rotate(-8deg) scale(1.04); }
-    }
-    @keyframes iconFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-2.2px); }
-    }
-    @keyframes iconSpinSlow {
-      0%, 100% { transform: rotate(0deg) scale(1); }
-      50% { transform: rotate(14deg) scale(1.08); }
-    }
-    @keyframes navPulse {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-2.5px) scale(1.09); }
-    }
-    @keyframes toastSlideIn {
-      from { opacity: 0; transform: translateY(-16px) scale(0.95); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
+    @keyframes logoAura { 0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.42); transform: scale(1); } 50% { box-shadow: 0 0 0 8px rgba(255, 117, 143, 0); transform: scale(1.04); } }
+    @keyframes bellRingIdle { 0%, 72%, 100% { transform: rotate(0deg); } 76% { transform: rotate(15deg); } 81% { transform: rotate(-13deg); } 86% { transform: rotate(9deg); } 91% { transform: rotate(-6deg); } }
+    @keyframes bellAlertBurst { 0%, 100% { transform: rotate(0deg) scale(1); } 20% { transform: rotate(18deg) scale(1.15); } 40% { transform: rotate(-16deg) scale(1.15); } 60% { transform: rotate(12deg) scale(1.08); } 80% { transform: rotate(-8deg) scale(1.04); } }
+    @keyframes iconFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-2.2px); } }
+    @keyframes iconSpinSlow { 0%, 100% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(14deg) scale(1.08); } }
+    @keyframes navPulse { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-2.5px) scale(1.09); } }
+    @keyframes toastSlideIn { from { opacity: 0; transform: translateY(-16px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
     .topbar { background: linear-gradient(135deg, rgba(7, 27, 66, 0.92), rgba(12, 45, 107, 0.88)); backdrop-filter: blur(16px); color: #fff; padding: 12px 14px 18px; border-bottom: 3px solid var(--red); border-bottom-left-radius: 22px; border-bottom-right-radius: 22px; position: sticky; top: 0; z-index: 20; overflow: hidden; }
-    .topbar::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 20%, rgba(255,255,255,0.14) 50%, transparent 80%); transform: translateX(-120%); animation: barShine 5.5s ease-in-out infinite; pointer-events: none; }
+    .topbar::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 20%, rgba(125, 211, 252, 0.14) 48%, rgba(255, 117, 143, 0.12) 56%, transparent 80%); transform: translateX(-120%); animation: barShine 7.5s ease-in-out infinite; pointer-events: none; }
     @keyframes barShine { 0%, 65% { transform: translateX(-120%); } 100% { transform: translateX(130%); } }
     .topbar-inner { max-width: 980px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; position: relative; z-index: 1; }
     .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; min-width: 0; flex: 1 1 auto; }
-    .logo-dot { width: 36px; height: 36px; border-radius: 12px; background: linear-gradient(135deg, var(--red), #9f1239); border: 1px solid rgba(255,255,255,0.4); color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 13px; flex-shrink: 0; animation: logoAura 2.8s ease-in-out infinite; }
+    .logo-dot { width: 36px; height: 36px; border-radius: 12px; background: linear-gradient(135deg, var(--red), #0c2d6b); border: 1px solid rgba(125, 211, 252, 0.55); color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 13px; flex-shrink: 0; animation: logoAura 3.8s ease-in-out infinite; }
     .brand-title { font-size: 13.5px; line-height: 1.15; white-space: nowrap; letter-spacing: 0.4px; display: inline-flex; direction: ltr; }
-    .brand-char { display: inline-block; animation: brandCharWave 3.2s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 0.095s); }
+    .brand-char { display: inline-block; animation: brandCharWave 6.2s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 0.165s); }
     .brand-char.space { width: 0.34em; }
     .brand-sub { font-size: 10px; opacity: 0.88; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 195px; }
     .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; position: relative; }
@@ -133,7 +106,6 @@
     #btnTheme svg { animation: iconSpinSlow 5.5s ease-in-out infinite; }
     .notif-badge { position: absolute; top: -5px; inset-inline-end: -5px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--red); color: #fff; font-size: 10px; font-weight: 900; line-height: 18px; text-align: center; border: 2px solid var(--navy-2); animation: navPulse 1.4s ease-in-out infinite; }
 
-    /* === Live Entry Toast Banner === */
     .live-toast { position: fixed; top: 76px; inset-inline-start: 50%; transform: translateX(-50%); width: min(440px, calc(100vw - 28px)); z-index: 65; background: linear-gradient(135deg, rgba(7, 27, 66, 0.96), rgba(12, 45, 107, 0.95)); color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.28); border-inline-start: 5px solid var(--red); border-radius: 18px; padding: 12px 14px; box-shadow: 0 18px 40px rgba(2, 6, 23, 0.45); display: flex; align-items: center; justify-content: space-between; gap: 10px; animation: toastSlideIn 0.32s var(--ease-fast) both; }
     .live-toast-ico { width: 38px; height: 38px; border-radius: 12px; background: rgba(217, 30, 54, 0.28); border: 1px solid rgba(255,255,255,0.25); display: grid; place-items: center; font-size: 18px; flex-shrink: 0; animation: bellAlertBurst 1.1s ease-in-out infinite; }
     .live-toast-btn { width: auto; padding: 6px 11px; font-size: 11px; border-radius: 10px; background: var(--red); color: #fff; flex-shrink: 0; }
@@ -209,6 +181,7 @@
     .volume-control-wrap { width: 100%; display: flex; align-items: center; gap: 10px; margin-top: 8px; }
     .volume-slider { -webkit-appearance: none; appearance: none; flex: 1; height: 8px; border-radius: 999px; border: 0; padding: 0; background: linear-gradient(90deg, var(--navy) var(--vol-pct, 66%), var(--border) var(--vol-pct, 66%)); cursor: pointer; outline: none; }
     .volume-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 999px; background: #fff; border: 2.5px solid var(--red); box-shadow: 0 3px 10px rgba(7,27,66,0.28); cursor: pointer; }
+    .volume-slider::-moz-range-thumb { width: 20px; height: 20px; border-radius: 999px; background: #fff; border: 2.5px solid var(--red); box-shadow: 0 3px 10px rgba(7,27,66,0.28); cursor: pointer; }
     .vol-badge { min-width: 48px; text-align: center; font-weight: 800; font-size: 12px; padding: 4px 8px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
     .vol-test-btn { width: auto; padding: 6px 10px; font-size: 12px; border-radius: 10px; }
 
@@ -351,7 +324,7 @@
       <strong style="font-size:16px;" data-i18n="menuTitle"></strong>
       <button id="btnCloseDrawer" class="ghost" style="width:auto;padding:6px 12px;" type="button">✕</button>
     </div>
-    <button id="drawerSettingsItem" class="drawer-item hidden" data-drawer-action="settings" type="button"><span data-i18n="settings"></span><span>›</span></button>
+    <button id="drawerSettingsItem" class="drawer-item" data-drawer-action="settings" type="button"><span data-i18n="settings"></span><span>›</span></button>
     <button id="drawerFavoritesItem" class="drawer-item hidden" data-drawer-action="favorites" type="button"><span data-i18n="favorites"></span><span id="favCountBadge" class="badge">0</span></button>
     <button class="drawer-item" data-drawer-action="lang" type="button"><span data-i18n="language"></span><span id="langBadge" class="badge">🇲🇦 العربية</span></button>
     <button id="drawerCmdItem" class="drawer-item hidden" data-drawer-action="cmd" type="button"><span data-i18n="quickSearch"></span><span class="badge">Ctrl+K</span></button>
@@ -369,6 +342,25 @@
   </div>
 
   <div id="summaryModal" class="modal-backdrop hidden"><div class="lang-modal-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><h2 id="summaryModalTitle" style="margin:0;font-size:18px;"></h2><button id="btnCloseSummaryModal" class="ghost" style="width:auto;padding:7px 12px;" type="button">✕</button></div><div id="summaryModalBody" class="profile-summary-box"></div></div></div>
+
+  <div id="quickGradeModal" class="modal-backdrop hidden">
+    <div class="lang-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <h2 style="margin:0;font-size:18px;">إضافة نقطة جديدة</h2>
+          <p style="margin:3px 0 0;color:var(--muted);font-size:12px;">اختر التلميذ أو اكتب اسمه وأدخل المادة والنقطة (/20).</p>
+        </div>
+        <button id="btnCloseQuickGradeModal" class="ghost" style="width:auto;padding:7px 12px;" type="button">✕</button>
+      </div>
+      <form id="quickGradeForm" class="grid-2" style="margin-top:12px;">
+        <div style="grid-column:1/-1;"><label>اسم التلميذ (بالعربية)</label><input id="inpQuickGradeStudent" list="studentsDatalist" type="text" required placeholder="مثال: الحسين فراح" /><datalist id="studentsDatalist"></datalist></div>
+        <div><label data-i18n="lblSubject"></label><input id="inpQuickGradeSubject" type="text" required placeholder="Anatomie" /></div>
+        <div><label data-i18n="lblScore"></label><input id="inpQuickGradeScore" type="number" min="0" max="20" step="0.25" required placeholder="0 - 20" /></div>
+        <div style="grid-column:1/-1;"><button class="navy" type="submit" data-i18n="addGradeBtn"></button></div>
+      </form>
+      <div id="quickGradeMsg" class="status"></div>
+    </div>
+  </div>
 
   <div id="addCourseModal" class="modal-backdrop hidden">
     <div class="lang-modal-card">
@@ -421,7 +413,6 @@
           <label data-i18n="studyYear"></label>
           <select id="inpQuizYear"></select>
         </div>
-
         <div id="mcqBuilderFields" style="grid-column:1/-1;display:grid;gap:10px;">
           <div><label>نص السؤال (MCQ)</label><input id="inpMcqQuestion" type="text" placeholder="مثال: شنو هو دور العاج (Dentine)؟" /></div>
           <div class="grid-2">
@@ -435,7 +426,6 @@
             <div><label>شرح مختصر (اختياري)</label><input id="inpMcqExplain" type="text" placeholder="توضيح يظهر بعد الإجابة" /></div>
           </div>
         </div>
-
         <div id="flashcardBuilderFields" class="hidden" style="grid-column:1/-1;display:grid;gap:10px;">
           <div class="grid-2">
             <div><label>اسم الجزء الصحيح</label><input id="inpFcPart" type="text" placeholder="مثال: المينا" /></div>
@@ -444,12 +434,10 @@
           <div><label>تلميح / وصف الجزء</label><input id="inpFcHint" type="text" placeholder="مثال: الطبقة الخارجية الصلبة" /></div>
           <div><label>خيارات البطاقة (مفصولة بفاصلة)</label><input id="inpFcOptions" type="text" placeholder="المينا, العاج, اللب" /></div>
         </div>
-
         <div id="genericQuizFields" class="hidden" style="grid-column:1/-1;display:grid;gap:10px;">
           <div><label data-i18n="lblQuizTitle"></label><input id="inpQuizTitle" type="text" /></div>
           <div><label data-i18n="lblQuizBody"></label><textarea id="inpQuizBody"></textarea></div>
         </div>
-
         <div style="grid-column:1/-1;"><button class="navy" type="submit" data-i18n="saveQuizBtn"></button></div>
       </form>
       <div id="addQuizMsg" class="status"></div>
@@ -471,7 +459,7 @@
     </div>
   </div>
 
-  <div id="cmdModal" class="cmd-modal hidden"><div class="cmd-box"><div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;"><input id="cmdInput" type="search" /><button id="btnCloseCmd" class="ghost" style="width:auto;" type="button">✕</button></div><div id="cmdResults"></div></div></div>
+  <div id="cmdModal" class="cmd-modal hidden"><div class="cmd-box"><div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;"><input id="cmdInput" type="search" placeholder="ابحث عن درس أو صفحة..." /><button id="btnCloseCmd" class="ghost" style="width:auto;" type="button">✕</button></div><div id="cmdResults"></div></div></div>
 
   <div id="studentProfileModal" class="modal-backdrop hidden">
     <div class="lang-modal-card">
@@ -512,22 +500,10 @@
           </div>
         </div>
         <div class="staff-ranks-grid">
-          <button type="button" class="staff-rank-tile active" data-staff-rank="director">
-            <span>👔 مدير / مديرة</span>
-            <small>جميع الصلاحيات الكاملة</small>
-          </button>
-          <button type="button" class="staff-rank-tile" data-staff-rank="deputy">
-            <span>📋 نائب مدير / نائبة مديرة</span>
-            <small>جميع الصلاحيات الكاملة</small>
-          </button>
-          <button type="button" class="staff-rank-tile" data-staff-rank="secretary">
-            <span>🗂️ سيكيرتير / سيكيرتيرة</span>
-            <small>النقط والحسابات فقط</small>
-          </button>
-          <button type="button" class="staff-rank-tile" data-staff-rank="teacher">
-            <span>🎓 أستاذ / أستاذة</span>
-            <small>الدروس والتدريبات فقط</small>
-          </button>
+          <button type="button" class="staff-rank-tile active" data-staff-rank="director"><span>👔 مدير / مديرة</span><small>جميع الصلاحيات الكاملة</small></button>
+          <button type="button" class="staff-rank-tile" data-staff-rank="deputy"><span>📋 نائب مدير / نائبة مديرة</span><small>دروس، تمارين، نقط وحسابات</small></button>
+          <button type="button" class="staff-rank-tile" data-staff-rank="secretary"><span>🗂️ سيكيرتير / سيكيرتيرة</span><small>نقط، دروس، تمارين وحسابات</small></button>
+          <button type="button" class="staff-rank-tile" data-staff-rank="teacher"><span>🎓 أستاذ / أستاذة</span><small>دروس، تمارين، نقط وإعدادات</small></button>
         </div>
       </div>
 
@@ -634,6 +610,7 @@
                 <button id="btnEnrollBio" class="navy" style="width:auto;" type="button" data-i18n="enableBioBtn"></button>
                 <button id="btnRemoveAvatar" class="ghost" style="width:auto;" type="button" data-i18n="removeAvatar"></button>
               </div>
+              <div id="studentBioStatusText" class="student-meta" style="margin-top:6px;"></div>
             </div>
           </div>
         </div>
@@ -699,8 +676,20 @@
         </div>
         <div id="adminCoursesList"></div>
       </div>
-      <div id="admin-quiz" class="card portal-anim hidden"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><h2 style="margin:0;">إدارة التدريب والبطاقات</h2><button id="btnOpenAddQuizModal" class="navy" style="width:auto;padding:9px 14px;font-size:13px;" type="button" data-i18n="addQuizBtn"></button></div><div id="adminQuizList" style="margin-top:12px;"></div></div>
-      <div id="admin-grades" class="card portal-anim hidden"><h2 style="margin:0 0 10px;">سجل النقط العام</h2><div id="adminAllGradesList"></div></div>
+      <div id="admin-quiz" class="card portal-anim hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <h2 style="margin:0;">إدارة التدريب والتمارين والبطاقات</h2>
+          <button id="btnOpenAddQuizModal" class="navy" style="width:auto;padding:9px 14px;font-size:13px;" type="button" data-i18n="addQuizBtn"></button>
+        </div>
+        <div id="adminQuizList" style="margin-top:12px;"></div>
+      </div>
+      <div id="admin-grades" class="card portal-anim hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <h2 style="margin:0;">سجل النقط العام</h2>
+          <button id="btnOpenQuickGradeModal" class="navy" style="width:auto;padding:9px 14px;font-size:13px;" type="button">+ إضافة نقطة</button>
+        </div>
+        <div id="adminAllGradesList"></div>
+      </div>
       <div id="admin-accounts" class="card portal-anim hidden"><h2 style="margin:0 0 8px;" data-i18n="accountsTabTitle"></h2><div class="chips"><button class="chip active" data-year-filter="1ere" type="button" data-i18n="year1Students"></button><button class="chip" data-year-filter="2eme" type="button" data-i18n="year2Students"></button><button class="chip" data-year-filter="3eme" type="button" data-i18n="year3Students"></button></div><div id="adminYearStudentsList" style="margin-top:10px;"></div></div>
       <div id="admin-settings" class="card portal-anim hidden">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><h2 style="margin:0;" data-i18n="settings"></h2><span class="badge">إعدادات الإدارة</span></div>
@@ -770,6 +759,7 @@
     const PREFS_STORAGE_KEY = "agodent_prefs_v1";
     const ADMIN_ACCOUNT_KEY = "agodent_admin_account_v1";
     const ADMIN_PASSKEY_KEY = "agodent_admin_passkey_id_v1";
+    const STUDENT_PASSKEY_KEY = "agodent_passkey_id";
     const DELETED_COURSES_KEY = "agodent_deleted_courses_v1";
     const STAFF_ACCOUNTS_KEY = "agodent_staff_accounts_v1";
 
@@ -783,8 +773,8 @@
     const STAFF_PERMISSIONS = {
       director:  ["home", "courses", "quiz", "grades", "accounts", "settings", "verification", "auditlog"],
       deputy:    ["home", "courses", "quiz", "grades", "accounts", "settings", "verification", "auditlog"],
-      secretary: ["grades", "accounts", "settings"],
-      teacher:   ["courses", "quiz", "settings"]
+      secretary: ["home", "courses", "quiz", "grades", "accounts", "settings"],
+      teacher:   ["home", "courses", "quiz", "grades", "settings"]
     };
 
     const SWIPE_TABS = ["home", "courses", "quiz", "grades", "profile"];
@@ -820,8 +810,8 @@
         contactGmail: "جيمايل المدرسة", contactWhatsapp: "واتساب", contactPhone: "اتصال هاتفي",
         accGmail: "حساب الجيمايل", accFacebook: "حساب فيسبوك", accInstagram: "حساب إنستغرام", accYoutube: "حساب يوتيوب",
         notConfigured: "قريباً", openAction: "فتح ›", langModalTitle: "اختيار لغة المنصة", langModalDesc: "يتحول المحتوى والأسماء فوراً في جميع الفضاءات.",
-        roleStudent: "تسجيل دخول كطالب", roleAdmin: "تسجيل دخول كإداري", signup: "حساب جديد", login: "دخول بالرمز", studyYear: "السنة الدراسية",
-        lblNameAr: "الاسم الكامل بالعربية", lblNameFr: "الاسم الكامل بالفرنسية", lblCode: "الرمز / الكود", lblCategory: "صنف الطالب", lblStatus: "الحالة",
+        roleStudent: "تسجيل دخول كطالب", roleAdmin: "تسجيل دخول كإداري", signup: "حساب جديد", login: "دخول الحساب", studyYear: "السنة الدراسية",
+        lblNameAr: "الاسم الكامل بالعربية", lblNameFr: "الاسم الكامل بالفرنسية", lblCode: "الرمز / الكود (اختياري بعد القبول)", lblCategory: "صنف الطالب", lblStatus: "الحالة",
         studentBioTitle: "دخول الطالب بالبصمة", studentBioSub: "دخول سريع بالبصمة (أو فعّلها من الإعدادات)",
         bioLoginBtn: "👆 دخول بالبصمة", otherAccountBtn: "حساب آخر", adminSavedSub: "اختر الرتبة وأدخل الاسم والرمز (أو سجل حساب رتبة جديد)", adminBioBtn: "👆 دخول الإدارة بالبصمة",
         enableBioBtn: "👆 تفعيل / تعديل البصمة", pendingTitle: "⏳ طلبك قيد القبول من الإدارة", recheckBtn: "فحص هل تم القبول", welcome: "مرحباً",
@@ -833,7 +823,7 @@
         lblCourseTitle: "عنوان الدرس", lblCourseType: "نوع الدرس", lblCourseDuration: "المدة", lblCourseUrl: "رابط (YouTube / PDF / فيديو)",
         typeVideo: "فيديو", typeYoutube: "مقاطع يوتيوب", typePdf: "ملف PDF", typeImage: "صورة درس",
         lblCourseFile: "ملف الدرس (PDF / صورة / فيديو)", lblCourseDesc: "وصف / ملخص الدرس", saveCourseBtn: "حفظ وإضافة الدرس", saveCourseEditBtn: "حفظ التعديلات",
-        addQuizBtn: "+ إضافة تدريب / بطاقة", addQuizModalTitle: "إضافة سؤال MCQ أو بطاقة حفظ", addQuizModalDesc: "يظهر مباشرة للطلبة في التدريب وبطاقات الحفظ.",
+        addQuizBtn: "+ إضافة تدريب / تمرين", addQuizModalTitle: "إضافة سؤال MCQ أو تمرين أو بطاقة حفظ", addQuizModalDesc: "يظهر مباشرة للطلبة في التدريب وبطاقات الحفظ.",
         lblQuizType: "النوع", lblQuizTitle: "العنوان", lblQuizBody: "المحتوى / الأسئلة", saveQuizBtn: "نشر", noGrades: "لا توجد نقط مسجلة حالياً.",
         changeAvatar: "تغيير صورة الحساب", removeAvatar: "إزالة الصورة", addFavBtn: "+ إضافة للمفضلة", adminTitle: "✅ التحقق من الحساب", adminSubtitle: "مزامنة مباشرة عبر Supabase بين جميع الأجهزة.",
         gradesSectionTitle: "📊 نقط التلميذ", lblSubject: "المادة / الوحدة", lblScore: "النقطة (/20)", addGradeBtn: "+ إضافة النقطة",
@@ -883,6 +873,17 @@
     const categoryLabel = (c) => t().categories?.[c] || c || "عادي";
     const displayStudentName = (p) => p.full_name_ar || p.full_name_fr || p.full_name || "—";
     const staffRankLabel = (rk) => STAFF_RANKS[rk]?.label || STAFF_RANKS.director.label;
+
+    function loadLocalRequests() {
+      try { const p = JSON.parse(localStorage.getItem(LOCAL_REQUESTS_KEY) || "[]"); return Array.isArray(p) ? p : []; } catch (_) { return []; }
+    }
+    function saveLocalRequests(list) {
+      try { localStorage.setItem(LOCAL_REQUESTS_KEY, JSON.stringify(Array.isArray(list) ? list : [])); } catch (_) {}
+    }
+    function updatePendingVerifyBadge(rows = loadLocalRequests()) {
+      const pendingCount = (rows || []).filter((p) => p.status !== "rejected" && !p.verified).length;
+      if ($("pendingVerifyBadge")) $("pendingVerifyBadge").textContent = String(pendingCount);
+    }
 
     function buildBrandWave() {
       const el = $("brandWaveTitle");
@@ -935,24 +936,11 @@
       });
     }
 
-    function loadSeenProfileIds() {
-      try { const p = JSON.parse(localStorage.getItem(SEEN_PROFILES_KEY) || "[]"); return Array.isArray(p) ? p : []; } catch (_) { return []; }
-    }
-    function saveSeenProfileIds(ids) {
-      try { localStorage.setItem(SEEN_PROFILES_KEY, JSON.stringify(Array.from(new Set(ids)).slice(0, 400))); } catch (_) {}
-    }
-
-    function getAllowedSections(rk = state.user?.staffRank || state.staffRank || "director") {
-      return STAFF_PERMISSIONS[rk] || STAFF_PERMISSIONS.director;
-    }
-    function canAccessAdminSection(sec) {
-      if (!isAdminSession()) return false;
-      return getAllowedSections(state.user?.staffRank).includes(sec);
-    }
-    function getDefaultAdminSection(rk = state.user?.staffRank || state.staffRank || "director") {
-      const allowed = getAllowedSections(rk);
-      return allowed[0] || "home";
-    }
+    function loadSeenProfileIds() { try { const p = JSON.parse(localStorage.getItem(SEEN_PROFILES_KEY) || "[]"); return Array.isArray(p) ? p : []; } catch (_) { return []; } }
+    function saveSeenProfileIds(ids) { try { localStorage.setItem(SEEN_PROFILES_KEY, JSON.stringify(Array.from(new Set(ids)).slice(0, 400))); } catch (_) {} }
+    function getAllowedSections(rk = state.user?.staffRank || state.staffRank || "director") { return STAFF_PERMISSIONS[rk] || STAFF_PERMISSIONS.director; }
+    function canAccessAdminSection(sec) { if (!isAdminSession()) return false; return getAllowedSections(state.user?.staffRank).includes(sec); }
+    function getDefaultAdminSection(rk = state.user?.staffRank || state.staffRank || "director") { const allowed = getAllowedSections(rk); return allowed[0] || "home"; }
 
     const SoundFX = (() => {
       let ctx = null, lastTapAt = 0;
@@ -986,8 +974,8 @@
 
     function loadStaffAccounts() { try { const p = JSON.parse(localStorage.getItem(STAFF_ACCOUNTS_KEY) || "{}"); return p && typeof p === "object" ? p : {}; } catch (_) { return {}; } }
     function saveStaffAccounts(map) { try { localStorage.setItem(STAFF_ACCOUNTS_KEY, JSON.stringify(map)); } catch (_) {} }
-
     function savePrefs() { try { localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(state.prefs)); } catch (_) {} }
+
     function syncVolumeSliders() {
       const vol = Math.max(0, Math.min(150, Number(state.prefs.soundVolume ?? 100)));
       const pct = Math.round((vol / 150) * 100);
@@ -995,10 +983,9 @@
         const el = $(id);
         if (el) { el.value = String(vol); el.style.setProperty("--vol-pct", `${pct}%`); }
       });
-      ["lblSoundVolume", "lblAdminSoundVolume"].forEach((id) => {
-        if ($(id)) $(id).textContent = `${vol}%`;
-      });
+      ["lblSoundVolume", "lblAdminSoundVolume"].forEach((id) => { if ($(id)) $(id).textContent = `${vol}%`; });
     }
+
     function syncAvatarPreviews() {
       const html = state.avatar ? `<img src="${state.avatar}" alt="Avatar" />` : "GA";
       ["settingsAvatarPreview", "profileAvatarBox", "pillAvatar"].forEach((id) => { if ($(id)) $(id).innerHTML = html; });
@@ -1007,13 +994,16 @@
       const swipeLbl = state.prefs.swipeEnabled ? "مفعل" : "معطل", swipeCls = `toggle-btn ${state.prefs.swipeEnabled ? "navy" : "ghost"}`;
       ["btnToggleSwipe", "btnAdminToggleSwipe"].forEach((id) => { if ($(id)) { $(id).textContent = swipeLbl; $(id).className = swipeCls; } });
       ["selVideoQuality", "selAdminVideoQuality"].forEach((id) => { if ($(id)) $(id).value = state.prefs.videoQuality || "auto"; });
+      if ($("studentBioStatusText")) {
+        const hasBio = Boolean(state.passkeyId || state.account?.bioEnabled);
+        $("studentBioStatusText").textContent = hasBio ? "البصمة مفعلة لهذا الحساب ✓" : "البصمة غير مفعلة بعد — اضغط على «تفعيل / تعديل البصمة».";
+      }
       syncVolumeSliders();
     }
 
     function loadMistakes() { try { const p = JSON.parse(localStorage.getItem(MISTAKES_STORAGE_KEY) || "[]"); return Array.isArray(p) ? p : []; } catch (_) { return []; } }
     function saveMistakes(list) { state.mistakes = list; try { localStorage.setItem(MISTAKES_STORAGE_KEY, JSON.stringify(list)); } catch (_) {} }
     function recordMistake(item) { const list = loadMistakes(), idx = list.findIndex((x) => x.id === item.id); if (idx >= 0) { list[idx].count = (list[idx].count || 1) + 1; list[idx].lastAt = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); } else list.unshift({ ...item, count: 1, lastAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) }); saveMistakes(list); }
-
     function loadQuizzes() { try { const p = JSON.parse(localStorage.getItem(QUIZ_STORAGE_KEY) || "[]"); return Array.isArray(p) ? p : []; } catch (_) { return []; } }
     function saveQuizzes(list) { try { localStorage.setItem(QUIZ_STORAGE_KEY, JSON.stringify(list)); } catch (_) {} }
     window.removeQuiz = function (id) { if (!canAccessAdminSection("quiz")) return; saveQuizzes(loadQuizzes().filter((q) => String(q.id) !== String(id))); renderQuizViews(); renderStatsCards(); };
@@ -1075,36 +1065,13 @@
     async function getAllCoursesDB() {
       const deleted = state.deletedCourseIds || {};
       let rows = [];
-      try {
-        const db = await openCoursesDB();
-        rows = await new Promise((resolve, reject) => {
-          const tx = db.transaction("courses", "readonly"), req = tx.objectStore("courses").getAll();
-          req.onsuccess = () => resolve(req.result || []); req.onerror = () => reject(req.error);
-        });
-      } catch (_) { rows = []; }
+      try { const db = await openCoursesDB(); rows = await new Promise((resolve, reject) => { const tx = db.transaction("courses", "readonly"), req = tx.objectStore("courses").getAll(); req.onsuccess = () => resolve(req.result || []); req.onerror = () => reject(req.error); }); } catch (_) { rows = []; }
       const merged = rows.filter((x) => !deleted[String(x.id)]);
-      DEFAULT_COURSES.forEach((dc) => {
-        if (!deleted[String(dc.id)] && !merged.some((x) => String(x.id) === String(dc.id))) merged.push(dc);
-      });
+      DEFAULT_COURSES.forEach((dc) => { if (!deleted[String(dc.id)] && !merged.some((x) => String(x.id) === String(dc.id))) merged.push(dc); });
       return merged.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
     }
-    async function putCourseDB(rec) {
-      delete state.deletedCourseIds[String(rec.id)];
-      saveDeletedCourseIds();
-      try {
-        const db = await openCoursesDB();
-        return new Promise((resolve, reject) => { const tx = db.transaction("courses", "readwrite"); tx.objectStore("courses").put(rec); tx.oncomplete = () => resolve(true); tx.onerror = () => reject(tx.error); });
-      } catch (_) { return false; }
-    }
-    async function deleteCourseDB(id) {
-      const key = String(id);
-      state.deletedCourseIds[key] = true;
-      saveDeletedCourseIds();
-      try {
-        const db = await openCoursesDB();
-        return new Promise((resolve) => { const tx = db.transaction("courses", "readwrite"); tx.objectStore("courses").delete(key); tx.oncomplete = () => resolve(true); tx.onerror = () => resolve(true); });
-      } catch (_) { return true; }
-    }
+    async function putCourseDB(rec) { delete state.deletedCourseIds[String(rec.id)]; saveDeletedCourseIds(); try { const db = await openCoursesDB(); return new Promise((resolve, reject) => { const tx = db.transaction("courses", "readwrite"); tx.objectStore("courses").put(rec); tx.oncomplete = () => resolve(true); tx.onerror = () => reject(tx.error); }); } catch (_) { return false; } }
+    async function deleteCourseDB(id) { const key = String(id); state.deletedCourseIds[key] = true; saveDeletedCourseIds(); try { const db = await openCoursesDB(); return new Promise((resolve) => { const tx = db.transaction("courses", "readwrite"); tx.objectStore("courses").delete(key); tx.oncomplete = () => resolve(true); tx.onerror = () => resolve(true); }); } catch (_) { return true; } }
 
     function getYoutubeEmbed(url) { if (!url) return ""; const m = String(url).match(/(?:youtu\.be\/|v=|embed\/)([A-Za-z0-9_-]{11})/); return m ? `https://www.youtube.com/embed/${m[1]}` : ""; }
     function courseMediaUrl(course) { if (course.fileBlob && course.fileMime) return URL.createObjectURL(course.fileBlob); return course.url || ""; }
@@ -1150,8 +1117,7 @@
       const pack = t(), all = await getAllCoursesDB(), filtered = all.filter((c) => !c.year || c.year === state.year), list = filtered.length ? filtered : all;
       if (!list.some((c) => String(c.id) === String(state.activeCourseId))) state.activeCourseId = list.length ? String(list[0].id) : "";
       const activeIdx = Math.max(0, list.findIndex((c) => String(c.id) === String(state.activeCourseId)));
-      const active = list[activeIdx] || list[0];
-      const nextCourse = list[activeIdx + 1] || list[0];
+      const active = list[activeIdx] || list[0], nextCourse = list[activeIdx + 1] || list[0];
       const doneCount = list.filter((c) => state.completedCourses[String(c.id)]).length, pct = list.length ? Math.round((doneCount / list.length) * 100) : 0;
       if (!active) $("coursesContent").innerHTML = `<div class="empty-box">${pack.coursesEmpty}</div>`;
       else {
@@ -1165,6 +1131,7 @@
     function loadGradesMap() { try { const p = JSON.parse(localStorage.getItem(GRADES_STORAGE_KEY) || "{}"); return p && typeof p === "object" ? p : {}; } catch (_) { return {}; } }
     function saveGradesMap(map) { try { localStorage.setItem(GRADES_STORAGE_KEY, JSON.stringify(map)); } catch (_) {} }
     function studentGradeKey(nameAr) { return norm(nameAr || ""); }
+    function syncStudentsDatalist() { const dl = $("studentsDatalist"); if (!dl) return; const names = Array.from(new Set(loadLocalRequests().map((p) => p.full_name_ar || p.full_name).filter(Boolean))); dl.innerHTML = names.map((n) => `<option value="${n}"></option>`).join(""); }
     function renderAdminStudentGrades(nameAr) { const pack = t(), list = (loadGradesMap()[studentGradeKey(nameAr)]) || []; $("adminStudentGradesList").innerHTML = list.length ? list.map((g, i) => `<div class="student-row"><div><strong>${g.subject}</strong><div class="student-meta">${g.dateStr || ""}</div></div><div style="display:flex;align-items:center;gap:6px;"><span class="badge ok">${g.score} / 20</span><button style="width:auto;padding:4px 9px;font-size:11px;" type="button" onclick="deleteStudentGrade('${encodeURIComponent(nameAr)}', ${i})">✕</button></div></div>`).join("") : `<div class="empty-box" style="padding:14px;">${pack.noGrades}</div>`; }
     window.deleteStudentGrade = function (encodedNameAr, idx) { if (!canAccessAdminSection("grades")) return; const nameAr = decodeURIComponent(encodedNameAr), map = loadGradesMap(), k = studentGradeKey(nameAr); if (Array.isArray(map[k])) { map[k].splice(idx, 1); saveGradesMap(map); } renderAdminStudentGrades(nameAr); renderStudentGrades(); renderAdminAllGrades(); };
     function renderStudentGrades() { const pack = t(), list = (loadGradesMap()[studentGradeKey(state.user?.nameAr || "")]) || []; $("studentGradesContent").innerHTML = list.length ? list.map((g) => `<div class="student-row"><div><strong>${g.subject}</strong><div class="student-meta">${g.dateStr || ""}</div></div><span class="badge ok">${g.score} / 20</span></div>`).join("") : `<div class="empty-box">${pack.noGrades}</div>`; }
@@ -1195,7 +1162,7 @@
       $("btnNotifications").classList.toggle("hidden", !loggedIn); if (!loggedIn) $("notifPopover").classList.add("hidden");
       $("drawerVerificationItem").classList.toggle("hidden", !(admin && canAccessAdminSection("verification")));
       $("drawerAuditLogItem").classList.toggle("hidden", !(admin && canAccessAdminSection("auditlog")));
-      $("drawerSettingsItem").classList.toggle("hidden", !loggedIn);
+      $("drawerSettingsItem").classList.toggle("hidden", false);
       $("drawerFavoritesItem").classList.toggle("hidden", !student);
       $("drawerCmdItem").classList.toggle("hidden", !student);
     }
@@ -1220,8 +1187,7 @@
       const target = channel === "admin" ? "admin" : "student", items = loadNotifications(target);
       if (requestId && items.some((x) => String(x.requestId) === String(requestId) && x.title === title)) return false;
       items.unshift({ id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, title, body, requestId, read: false, createdAt: new Date().toISOString() });
-      saveNotifications(items, target);
-      renderNotifications();
+      saveNotifications(items, target); renderNotifications();
       if (target === "admin" && !opts.silentLog) appendAuditLog("logNotifSent", body || title);
       return true;
     }
@@ -1229,37 +1195,22 @@
     function subscribeRealtimeProfiles() {
       if (!sb || state.realtimeSub) return;
       try {
-        state.realtimeSub = sb
-          .channel("agodent-profiles-live")
-          .on("postgres_changes", { event: "*", schema: "public", table: "profiles" }, (payload) => {
-            const row = payload.new || {};
-            if (payload.eventType === "INSERT" && row.id && !row.verified && row.status !== "rejected") {
-              const name = displayStudentName(row);
-              const added = pushNotification("admin", "طلب تسجيل جديد بانتظار القبول", `${name} • ${yearLabel(row.study_year)}`, String(row.id), { silentLog: true });
-              if (added && isAdminSession()) {
-                SoundFX.success();
-                showLiveToast("إشعار جديد", `تسجيل طالب جديد: ${name}`, () => {
-                  state.adminSection = "verification";
-                  persistSession();
-                  render();
-                  loadAdminRequests(false);
-                });
-              }
-            }
-            if (isAdminSession() && canAccessAdminSection("verification")) loadAdminRequests(true);
-          })
-          .subscribe();
+        state.realtimeSub = sb.channel("agodent-profiles-live").on("postgres_changes", { event: "*", schema: "public", table: "profiles" }, (payload) => {
+          const row = payload.new || {};
+          if (payload.eventType === "INSERT" && row.id && !row.verified && row.status !== "rejected") {
+            const name = displayStudentName(row);
+            const added = pushNotification("admin", "طلب تسجيل جديد بانتظار القبول", `${name} • ${yearLabel(row.study_year)}`, String(row.id), { silentLog: true });
+            if (added && isAdminSession()) { SoundFX.success(); showLiveToast("إشعار جديد", `تسجيل طالب جديد: ${name}`, () => { state.adminSection = "verification"; persistSession(); render(); loadAdminRequests(false); }); }
+          }
+          if (isAdminSession() && canAccessAdminSection("verification")) loadAdminRequests(true);
+        }).subscribe();
       } catch (_) {}
     }
 
     function startAdminPolling() {
       if (state.pollTimer) clearInterval(state.pollTimer);
       subscribeRealtimeProfiles();
-      state.pollTimer = setInterval(() => {
-        if (isAdminSession() && document.visibilityState === "visible") {
-          loadAdminRequests(true);
-        }
-      }, 6000);
+      state.pollTimer = setInterval(() => { if (isAdminSession() && document.visibilityState === "visible") loadAdminRequests(true); }, 6000);
     }
     function applyPoster() { $("bgPoster").style.setProperty("--bg-poster-url", `url("${encodeURI(BG_IMAGE_URL)}")`); }
     function setMsg(el, text, type = "ok") { el.textContent = text; el.className = `status show ${type}`; }
@@ -1277,14 +1228,14 @@
       $("returningStudentBioBox").classList.toggle("hidden", isAdmin);
       $("btnSwitchNewAccount").classList.toggle("hidden", !hasAccount);
       $("returningStudentName").textContent = hasAccount ? displayStudentName({ full_name_ar: state.account.nameAr, full_name_fr: state.account.nameFr }) : pack.studentBioTitle;
-      $("returningStudentSub").textContent = hasAccount ? (state.account.verified ? pack.statusAccepted : pack.statusPending) : pack.studentBioSub;
+      $("returningStudentSub").textContent = hasAccount ? (state.account.verified ? `${pack.statusAccepted} • جاهز للدخول بالبصمة` : pack.statusPending) : pack.studentBioSub;
 
       const hasAdminPasskey = Boolean(state.adminPasskeyId) && Boolean(state.adminAccount);
       $("returningAdminBox").classList.toggle("hidden", !isAdmin || !hasAdminPasskey);
       if (hasAdminPasskey) $("returningAdminName").textContent = `${state.adminAccount.name || pack.roleAdmin} • ${staffRankLabel(state.adminAccount.staffRank || state.staffRank)}`;
 
       if (isAdmin) {
-        $("fieldNameFr").classList.add("hidden"); $("fieldYear").classList.add("hidden"); $("inpNameFr").required = false;
+        $("fieldNameFr").classList.add("hidden"); $("fieldYear").classList.add("hidden"); $("inpNameFr").required = false; $("inpCode").required = true;
         $("lblNameAr").textContent = `اسم ${rankLbl}`; $("lblCode").textContent = state.staffMode === "signup" ? "تعيين رمز جديد للرتبة" : "الرمز / الكود الخاص بالرتبة";
         $("authHeading").textContent = state.staffMode === "signup" ? `تسجيل حساب: ${rankLbl}` : `دخول: ${rankLbl}`;
         $("authDesc").textContent = pack.adminSavedSub;
@@ -1292,8 +1243,9 @@
       } else {
         const isSignup = state.mode === "signup";
         $("tabSignup").classList.toggle("active", isSignup); $("tabLogin").classList.toggle("active", !isSignup);
-        $("fieldNameFr").classList.toggle("hidden", !isSignup); $("fieldYear").classList.toggle("hidden", !isSignup); $("inpNameFr").required = isSignup;
-        $("lblNameAr").textContent = pack.lblNameAr; $("lblNameFr").textContent = pack.lblNameFr; $("lblCode").textContent = pack.lblCode;
+        $("fieldNameFr").classList.toggle("hidden", !isSignup); $("fieldYear").classList.toggle("hidden", !isSignup);
+        $("inpNameFr").required = isSignup; $("inpCode").required = isSignup;
+        $("lblNameAr").textContent = pack.lblNameAr; $("lblNameFr").textContent = pack.lblNameFr; $("lblCode").textContent = isSignup ? "الرمز / الكود" : pack.lblCode;
         $("authHeading").textContent = isSignup ? pack.signup : pack.login; $("authDesc").textContent = pack.roleStudent; $("btnAuthSubmit").textContent = isSignup ? pack.signup : pack.login;
       }
     }
@@ -1308,64 +1260,138 @@
 
     function base64UrlToBytes(b64url) { const padded = String(b64url || "").replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(String(b64url || "").length / 4) * 4, "="); const bin = atob(padded), arr = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i); return arr; }
     function isWebAuthnSupported() { return Boolean(window.PublicKeyCredential && navigator.credentials?.create && navigator.credentials?.get && window.isSecureContext); }
+
     async function enrollPasskey(label, targetRole = "student") {
-      if (!isWebAuthnSupported()) { const localId = `local-bio-${targetRole}-${Date.now()}`; if (targetRole === "admin") { state.adminPasskeyId = localId; try { localStorage.setItem(ADMIN_PASSKEY_KEY, localId); } catch (_) {} } else { state.passkeyId = localId; try { localStorage.setItem("agodent_passkey_id", localId); } catch (_) {} } return "local"; }
+      const saveLocalBio = (id) => {
+        if (targetRole === "admin") {
+          state.adminPasskeyId = id;
+          try { localStorage.setItem(ADMIN_PASSKEY_KEY, id); } catch (_) {}
+        } else {
+          state.passkeyId = id;
+          try { localStorage.setItem(STUDENT_PASSKEY_KEY, id); } catch (_) {}
+          if (state.account) {
+            state.account = { ...state.account, bioEnabled: true };
+            try { localStorage.setItem("agodent_account", JSON.stringify(state.account)); } catch (_) {}
+          }
+        }
+      };
+
+      if (!isWebAuthnSupported()) {
+        saveLocalBio(`local-bio-${targetRole}-${Date.now()}`);
+        syncAvatarPreviews();
+        return "local";
+      }
       try {
-        const cred = await navigator.credentials.create({ publicKey: { challenge: crypto.getRandomValues(new Uint8Array(16)), rp: { name: "GROUPE AGODENT" }, user: { id: crypto.getRandomValues(new Uint8Array(16)), name: `${targetRole}@agodent.local`, displayName: label || targetRole }, pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }], authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required" }, timeout: 45000 } });
-        if (cred?.id) { if (targetRole === "admin") { state.adminPasskeyId = cred.id; try { localStorage.setItem(ADMIN_PASSKEY_KEY, cred.id); } catch (_) {} } else { state.passkeyId = cred.id; try { localStorage.setItem("agodent_passkey_id", cred.id); } catch (_) {} } return "passkey"; }
-      } catch (err) { if (err?.name === "NotAllowedError") throw err; const fallbackId = `local-bio-${targetRole}-${Date.now()}`; if (targetRole === "admin") { state.adminPasskeyId = fallbackId; try { localStorage.setItem(ADMIN_PASSKEY_KEY, fallbackId); } catch (_) {} } else { state.passkeyId = fallbackId; try { localStorage.setItem("agodent_passkey_id", fallbackId); } catch (_) {} } return "local"; }
+        const cred = await navigator.credentials.create({
+          publicKey: {
+            challenge: crypto.getRandomValues(new Uint8Array(16)),
+            rp: { name: "GROUPE AGODENT" },
+            user: { id: crypto.getRandomValues(new Uint8Array(16)), name: `${targetRole}@agodent.local`, displayName: label || targetRole },
+            pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
+            authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "preferred" },
+            timeout: 45000
+          }
+        });
+        if (cred?.id) {
+          saveLocalBio(cred.id);
+          syncAvatarPreviews();
+          return "passkey";
+        }
+      } catch (err) {
+        if (err?.name === "NotAllowedError") throw err;
+        saveLocalBio(`local-bio-${targetRole}-${Date.now()}`);
+        syncAvatarPreviews();
+        return "local";
+      }
       return false;
     }
+
     async function loginWithPasskey(preferredRole = null) {
       const targetRole = preferredRole || state.role;
       if (targetRole === "admin") {
         if (!state.adminPasskeyId || !state.adminAccount) return setMsg($("authMsg"), "فعّل بصمة الإدارة أولاً من الإعدادات أو سجل الدخول بالرمز.", "warn");
-        if (!String(state.adminPasskeyId).startsWith("local-bio-") && isWebAuthnSupported()) { try { await navigator.credentials.get({ publicKey: { challenge: crypto.getRandomValues(new Uint8Array(16)), allowCredentials: [{ type: "public-key", id: base64UrlToBytes(state.adminPasskeyId), transports: ["internal"] }], userVerification: "required", timeout: 45000 } }); } catch (err) { if (err?.name === "NotAllowedError") return setMsg($("authMsg"), "تم إلغاء البصمة أو لم يتم التحقق.", "warn"); } }
+        if (!String(state.adminPasskeyId).startsWith("local-bio-") && isWebAuthnSupported()) {
+          try {
+            await navigator.credentials.get({
+              publicKey: {
+                challenge: crypto.getRandomValues(new Uint8Array(16)),
+                allowCredentials: [{ type: "public-key", id: base64UrlToBytes(state.adminPasskeyId), transports: ["internal"] }],
+                userVerification: "preferred",
+                timeout: 45000
+              }
+            });
+          } catch (err) {
+            if (err?.name === "NotAllowedError") return setMsg($("authMsg"), "تم إلغاء البصمة أو لم يتم التحقق.", "warn");
+          }
+        }
         const rk = state.adminAccount.staffRank || state.staffRank || "director";
         state.user = { name: state.adminAccount.name || "Admin", role: "admin", staffRank: rk };
         state.adminSection = getDefaultAdminSection(rk);
         state.pending = null; persistSession(); SoundFX.success(); appendAuditLog("logAdminLogin", state.user.name); render();
         await loadAdminRequests(true); triggerEntryAlertForCurrentUser(); return;
       }
-      if (!state.account) return setMsg($("authMsg"), `${t().studentBioSub} — ${t().enableBioBtn}`, "warn");
-      if (!state.passkeyId) { try { await enrollPasskey(state.account.nameFr || state.account.nameAr || "Student", "student"); } catch (_) {} }
-      if (state.passkeyId && !String(state.passkeyId).startsWith("local-bio-") && isWebAuthnSupported()) { try { await navigator.credentials.get({ publicKey: { challenge: crypto.getRandomValues(new Uint8Array(16)), allowCredentials: [{ type: "public-key", id: base64UrlToBytes(state.passkeyId), transports: ["internal"] }], userVerification: "required", timeout: 45000 } }); } catch (err) { if (err?.name === "NotAllowedError") return setMsg($("authMsg"), "تم إلغاء البصمة من الجهاز.", "warn"); } }
-      if (!state.account.verified) { state.pending = { ...state.account }; state.user = null; persistSession(); return render(); }
-      state.user = { ...state.account, role: "student" }; state.pending = null; state.year = state.account.year || "1ere"; state.category = state.account.category || "عادي"; persistSession(); SoundFX.success(); render(); triggerEntryAlertForCurrentUser();
+
+      let acc = state.account;
+      if (!acc) {
+        const acceptedLocal = loadLocalRequests().find((x) => x.verified || x.status === "accepted");
+        if (acceptedLocal) {
+          acc = {
+            nameAr: acceptedLocal.full_name_ar || acceptedLocal.full_name || "طالب",
+            nameFr: acceptedLocal.full_name_fr || "",
+            code: acceptedLocal.code || "",
+            year: acceptedLocal.study_year || "1ere",
+            category: acceptedLocal.student_category || "عادي",
+            verified: true
+          };
+          state.account = acc;
+        }
+      }
+      if (!acc) return setMsg($("authMsg"), `${t().studentBioSub} — ${t().enableBioBtn}`, "warn");
+
+      if (!state.passkeyId) {
+        try { await enrollPasskey(acc.nameFr || acc.nameAr || "Student", "student"); } catch (_) {}
+      }
+      if (state.passkeyId && !String(state.passkeyId).startsWith("local-bio-") && isWebAuthnSupported()) {
+        try {
+          await navigator.credentials.get({
+            publicKey: {
+              challenge: crypto.getRandomValues(new Uint8Array(16)),
+              allowCredentials: [{ type: "public-key", id: base64UrlToBytes(state.passkeyId), transports: ["internal"] }],
+              userVerification: "preferred",
+              timeout: 45000
+            }
+          });
+        } catch (err) {
+          if (err?.name === "NotAllowedError") return setMsg($("authMsg"), "تم إلغاء البصمة من الجهاز.", "warn");
+        }
+      }
+
+      if (sb && acc.nameAr) {
+        try {
+          const { data } = await sb.from("profiles").select("*").ilike("full_name_ar", acc.nameAr.trim()).maybeSingle();
+          if (data && (data.verified || data.status === "accepted")) acc = { ...acc, verified: true, year: data.study_year || acc.year || "1ere", category: data.student_category || acc.category || "عادي" };
+        } catch (_) {}
+      }
+
+      if (!acc.verified) { state.pending = { ...acc }; state.user = null; persistSession(); return render(); }
+      state.account = acc;
+      try { localStorage.setItem("agodent_account", JSON.stringify(acc)); } catch (_) {}
+      state.user = { ...acc, role: "student" }; state.pending = null; state.year = acc.year || "1ere"; state.category = acc.category || "عادي";
+      persistSession(); SoundFX.success(); render(); triggerEntryAlertForCurrentUser();
     }
 
     async function syncRequestToSupabase(recordObj) {
       if (!sb) return { ok: false, error: "Supabase غير مهيأ" };
       const row = {
-        full_name: recordObj.full_name,
-        full_name_ar: (recordObj.full_name_ar || "").trim(),
-        full_name_fr: (recordObj.full_name_fr || "").trim(),
-        study_year: recordObj.study_year || "1ere",
-        student_category: recordObj.student_category || "عادي",
-        access_code: recordObj.code || "",
-        role: "student",
-        status: recordObj.status || "pending",
-        verified: Boolean(recordObj.verified),
-        updated_at: new Date().toISOString()
+        full_name: recordObj.full_name, full_name_ar: (recordObj.full_name_ar || "").trim(), full_name_fr: (recordObj.full_name_fr || "").trim(),
+        study_year: recordObj.study_year || "1ere", student_category: recordObj.student_category || "عادي", access_code: recordObj.code || "",
+        role: "student", status: recordObj.status || "pending", verified: Boolean(recordObj.verified), updated_at: new Date().toISOString()
       };
-
-      const { data: existing } = await sb
-        .from("profiles")
-        .select("id")
-        .ilike("full_name_ar", row.full_name_ar)
-        .maybeSingle();
-
-      let res;
-      if (existing?.id) {
-        res = await sb.from("profiles").update(row).eq("id", existing.id).select().single();
-      } else {
-        res = await sb.from("profiles").insert(row).select().single();
-      }
-
-      if (res.error) {
-        console.error("Supabase sync error:", res.error);
-        return { ok: false, error: res.error.message };
-      }
+      const { data: existing } = await sb.from("profiles").select("id").ilike("full_name_ar", row.full_name_ar).maybeSingle();
+      const res = existing?.id
+        ? await sb.from("profiles").update(row).eq("id", existing.id).select().single()
+        : await sb.from("profiles").insert(row).select().single();
+      if (res.error) return { ok: false, error: res.error.message };
       return { ok: true, data: res.data };
     }
 
@@ -1374,9 +1400,6 @@
       let reqId = existingIdx >= 0 ? localList[existingIdx].id : `local-${norm(payload.nameAr) || Date.now()}`;
       const recordObj = { id: reqId, full_name: `${payload.nameAr} (${payload.nameFr})`, full_name_ar: payload.nameAr, full_name_fr: payload.nameFr, study_year: payload.year, student_category: payload.category || "عادي", code: payload.code, role: "student", verified: false, status: "pending", created_at: new Date().toISOString() };
       const sync = await syncRequestToSupabase(recordObj);
-      if (!sync.ok) {
-        alert("تعذر إرسال الطلب للسيرفر: " + (sync.error || "خطأ غير معروف"));
-      }
       if (sync.ok && sync.data?.id) { reqId = String(sync.data.id); recordObj.id = reqId; }
       if (existingIdx >= 0) localList[existingIdx] = recordObj; else localList.unshift(recordObj);
       saveLocalRequests(localList); updatePendingVerifyBadge(localList);
@@ -1398,17 +1421,10 @@
       let rows = loadLocalRequests().filter((p) => p.status !== "rejected");
       if (sb) {
         try {
-          const { data, error } = await sb
-            .from("profiles")
-            .select("*")
-            .order("created_at", { ascending: false });
-
-          if (error) {
-            console.error("Supabase load error:", error);
-            if (!silent) setMsg($("adminMsg"), "خطأ في جلب الطلبات: " + error.message, "err");
-          } else if (Array.isArray(data)) {
-            const seenIds = loadSeenProfileIds();
-            const isFirstBaseline = seenIds.length === 0 && data.length > 0;
+          const { data, error } = await sb.from("profiles").select("*").order("created_at", { ascending: false });
+          if (error) { if (!silent) setMsg($("adminMsg"), "خطأ في جلب الطلبات: " + error.message, "err"); }
+          else if (Array.isArray(data)) {
+            const seenIds = loadSeenProfileIds(), isFirstBaseline = seenIds.length === 0 && data.length > 0;
             let newlyArrivedCount = 0;
             const mapped = data.map((remote) => {
               const rid = String(remote.id || "");
@@ -1419,88 +1435,44 @@
                   pushNotification("admin", "طلب تسجيل جديد بانتظار القبول", `${displayStudentName(remote)} • ${yearLabel(remote.study_year)}`, rid, { silentLog: true });
                 }
               }
-              return {
-                ...remote,
-                code: remote.access_code || remote.code || "",
-                student_category: remote.student_category || "عادي",
-                status: remote.status || (remote.verified ? "accepted" : "pending")
-              };
+              return { ...remote, code: remote.access_code || remote.code || "", student_category: remote.student_category || "عادي", status: remote.status || (remote.verified ? "accepted" : "pending") };
             });
-            saveSeenProfileIds(seenIds);
-            saveLocalRequests(mapped);
-            rows = mapped.filter((p) => p.status !== "rejected");
-            if (newlyArrivedCount > 0 && isAdminSession()) {
-              SoundFX.success();
-              showLiveToast(formatNewNotifLabel(newlyArrivedCount), "وصل طلب تسجيل جديد بانتظار القبول", () => {
-                state.adminSection = "verification";
-                persistSession();
-                render();
-                loadAdminRequests(false);
-              });
-            }
+            saveSeenProfileIds(seenIds); saveLocalRequests(mapped); rows = mapped.filter((p) => p.status !== "rejected");
+            if (newlyArrivedCount > 0 && isAdminSession()) { SoundFX.success(); showLiveToast(formatNewNotifLabel(newlyArrivedCount), "وصل طلب تسجيل جديد بانتظار القبول", () => { state.adminSection = "verification"; persistSession(); render(); loadAdminRequests(false); }); }
           }
-        } catch (err) {
-          console.error(err);
-        }
+        } catch (_) {}
       }
-      renderNotifications();
-      renderAdminList(rows);
-      renderAdminAccountsByYear();
-      renderStatsCards();
+      syncStudentsDatalist(); renderNotifications(); renderAdminList(rows); renderAdminAccountsByYear(); renderStatsCards();
     }
 
     window.setStudentApproval = async function (encodedId, decision) {
       if (!canAccessAdminSection("verification")) return;
-      const id = decodeURIComponent(encodedId);
-      const target = state.adminProfiles.find((p, i) => String(p.id ?? i) === id);
+      const id = decodeURIComponent(encodedId), target = state.adminProfiles.find((p, i) => String(p.id ?? i) === id);
       if (!target) return;
-
-      const isAccepted = decision === "accepted";
-      const studentName = displayStudentName(target);
-
+      const isAccepted = decision === "accepted", studentName = displayStudentName(target);
       if (sb && target.id && !String(target.id).startsWith("local-")) {
-        const { error } = await sb
-          .from("profiles")
-          .update({
-            verified: isAccepted,
-            status: isAccepted ? "accepted" : "rejected",
-            updated_at: new Date().toISOString()
-          })
-          .eq("id", target.id);
-
-        if (error) {
-          console.error("Approval error:", error);
-          return setMsg($("adminMsg"), "تعذر التحديث في السيرفر: " + error.message, "err");
-        }
+        const { error } = await sb.from("profiles").update({ verified: isAccepted, status: isAccepted ? "accepted" : "rejected", updated_at: new Date().toISOString() }).eq("id", target.id);
+        if (error) return setMsg($("adminMsg"), "تعذر التحديث في السيرفر: " + error.message, "err");
       }
-
       const allLocal = loadLocalRequests();
       if (!isAccepted) {
         saveLocalRequests(allLocal.filter((x) => String(x.id) !== String(target.id)));
         state.adminProfiles = state.adminProfiles.filter((p, i) => String(p.id ?? i) !== id);
         pushNotification("student", t().statusRejected, studentName, String(target.id || ""));
-        appendAuditLog("logRejected", studentName);
-        setMsg($("adminMsg"), t().statusRejected, "warn");
+        appendAuditLog("logRejected", studentName); setMsg($("adminMsg"), t().statusRejected, "warn");
       } else {
-        state.decidedIds[id] = true;
-        state.acceptedIds[id] = true;
+        state.decidedIds[id] = true; state.acceptedIds[id] = true;
         const idx = allLocal.findIndex((x) => String(x.id) === String(target.id));
-        if (idx >= 0) {
-          allLocal[idx].verified = true;
-          allLocal[idx].status = "accepted";
-          saveLocalRequests(allLocal);
+        if (idx >= 0) { allLocal[idx].verified = true; allLocal[idx].status = "accepted"; saveLocalRequests(allLocal); }
+        target.verified = true; target.status = "accepted";
+        if (state.account && norm(state.account.nameAr) === norm(target.full_name_ar)) {
+          state.account = { ...state.account, verified: true, year: target.study_year || state.account.year || "1ere" };
+          try { localStorage.setItem("agodent_account", JSON.stringify(state.account)); } catch (_) {}
         }
-        target.verified = true;
-        target.status = "accepted";
-        SoundFX.success();
-        pushNotification("student", t().statusAccepted, studentName, String(target.id || ""));
-        appendAuditLog("logAccepted", studentName);
-        setMsg($("adminMsg"), t().statusAccepted, "ok");
+        SoundFX.success(); pushNotification("student", t().statusAccepted, studentName, String(target.id || ""));
+        appendAuditLog("logAccepted", studentName); setMsg($("adminMsg"), t().statusAccepted, "ok");
       }
-
-      renderAdminList(state.adminProfiles);
-      renderAdminAccountsByYear();
-      renderStatsCards();
+      renderAdminList(state.adminProfiles); renderAdminAccountsByYear(); renderStatsCards();
     };
 
     window.openStudentProfileModal = function (encodedId) { if (!canAccessAdminSection("accounts")) return; const id = decodeURIComponent(encodedId), pool = state.adminProfiles.length ? state.adminProfiles : loadLocalRequests().filter((p) => p.status !== "rejected"), target = pool.find((p, i) => String(p.id ?? i) === id); if (!target) return; const status = target.verified || state.acceptedIds[id] ? "accepted" : "pending", category = target.student_category || "عادي", pack = t(); $("editProfileId").value = String(target.id ?? id); $("editNameAr").value = target.full_name_ar || target.full_name || ""; $("editNameFr").value = target.full_name_fr || ""; populateSelects(); $("editYear").value = target.study_year || "1ere"; $("editCategory").value = category; $("editStatus").value = status; $("profileSummaryBox").innerHTML = `<div><strong>${pack.lblNameAr}:</strong> ${target.full_name_ar || "—"}</div><div><strong>${pack.lblNameFr}:</strong> ${target.full_name_fr || "—"}</div><div><strong>${pack.selectedYear}:</strong> ${yearLabel(target.study_year)}</div><div><strong>${pack.lblCategory}:</strong> ${categoryLabel(category)}</div><div><strong>${pack.lblStatus}:</strong> ${status === "accepted" ? pack.statusAccepted : pack.statusPending}</div>`; $("editProfileMsg").className = "status"; renderAdminStudentGrades(target.full_name_ar || target.full_name || ""); openModal($("studentProfileModal")); };
@@ -1518,6 +1490,25 @@
       });
     }
 
+    function openSettingsTab() {
+      closeDrawer();
+      if (!isLoggedIn()) {
+        state.role = "student";
+        persistSession();
+        render();
+        setMsg($("authMsg"), "سجل الدخول أولاً باش تفتح إعدادات الحساب، أو غيّر اللغة والمظهر من القائمة.", "warn");
+        return;
+      }
+      if (isAdminSession()) {
+        state.adminSection = "settings";
+      } else {
+        state.view = "settings";
+      }
+      persistSession();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
     function render() {
       const hasPending = Boolean(state.pending) && !state.user, authed = Boolean(state.user);
       $("authCard").classList.toggle("hidden", authed || hasPending); $("pendingCard").classList.toggle("hidden", !hasPending);
@@ -1526,10 +1517,7 @@
 
       if (authed && state.user.role === "admin") {
         const rk = state.user.staffRank || state.staffRank || "director";
-        if (!canAccessAdminSection(state.adminSection)) {
-          state.adminSection = getDefaultAdminSection(rk);
-          persistSession();
-        }
+        if (!canAccessAdminSection(state.adminSection)) { state.adminSection = getDefaultAdminSection(rk); persistSession(); }
       }
 
       syncRoleVisibility(); syncBottomNavForRole(); renderNotifications(); renderAuditLog(); syncAvatarPreviews(); renderStatsCards();
@@ -1541,8 +1529,7 @@
         const rk = state.user.staffRank || state.staffRank || "director", rkLbl = staffRankLabel(rk);
         $("pillName").textContent = `${state.user.name || "Admin"} • ${rkLbl}`;
         $("adminHomeName").textContent = state.user.name || "Admin";
-        $("adminRankBadgeText").textContent = rkLbl;
-        $("adminRankChip").textContent = rkLbl;
+        $("adminRankBadgeText").textContent = rkLbl; $("adminRankChip").textContent = rkLbl;
         const sec = state.adminSection;
         ["home", "courses", "quiz", "grades", "accounts", "settings"].forEach((k) => $("admin-" + k).classList.toggle("hidden", sec !== k || !canAccessAdminSection(k)));
         $("adminVerificationSection").classList.toggle("hidden", sec !== "verification" || !canAccessAdminSection("verification"));
@@ -1551,7 +1538,7 @@
         if (canAccessAdminSection("quiz")) renderQuizViews();
         if (canAccessAdminSection("grades")) renderAdminAllGrades();
         if (canAccessAdminSection("accounts")) renderAdminAccountsByYear();
-        startAdminPolling();
+        syncStudentsDatalist(); startAdminPolling();
         if (canAccessAdminSection("verification")) loadAdminRequests(true);
         return;
       }
@@ -1575,13 +1562,7 @@
       const stage = $("swipeStage"), hud = $("swipeHud");
       let startX = 0, startY = 0, dx = 0, tracking = false, horizontalLocked = false, rafId = 0;
       const isRtl = () => document.documentElement.dir === "rtl";
-      function getSwipeTabs() {
-        if (isAdminSession()) {
-          const order = ["home", "courses", "quiz", "grades", "accounts"];
-          return order.filter((k) => canAccessAdminSection(k));
-        }
-        return SWIPE_TABS;
-      }
+      function getSwipeTabs() { if (isAdminSession()) return ["home", "courses", "quiz", "grades", "accounts"].filter((k) => canAccessAdminSection(k)); return SWIPE_TABS; }
       function getTargetView(step) { const tabs = getSwipeTabs(), current = isAdminSession() ? state.adminSection : state.view, idx = tabs.indexOf(current); if (idx === -1) return null; const nextIdx = idx + step; return (nextIdx < 0 || nextIdx >= tabs.length) ? null : tabs[nextIdx]; }
       function applyDragVisual() { rafId = 0; if (!tracking || !horizontalLocked) return; const clamped = Math.max(-150, Math.min(150, dx)) * 0.58; stage.style.transform = `translate3d(${clamped}px, 0, 0)`; const step = isRtl() ? (dx > 0 ? 1 : -1) : (dx < 0 ? 1 : -1), targetView = getTargetView(step); if (targetView && Math.abs(dx) > 14) { hud.textContent = `${dx > 0 ? "→" : "←"} ${t()[targetView] || targetView}`; hud.className = `swipe-hud show ${dx > 0 ? "right" : "left"}`; } else hud.className = "swipe-hud"; }
       function onStart(clientX, clientY, target) { if (!state.prefs.swipeEnabled || !isLoggedIn()) return; if (target && target.closest("input, textarea, select, iframe, video, .lang-modal-card, .drawer")) return; startX = clientX; startY = clientY; dx = 0; tracking = true; horizontalLocked = false; }
@@ -1596,20 +1577,10 @@
     function toggleSoundSetting(msgEl) { state.prefs.soundEnabled = !state.prefs.soundEnabled; savePrefs(); syncAvatarPreviews(); if (state.prefs.soundEnabled) SoundFX.success(); setMsg(msgEl, state.prefs.soundEnabled ? "تم تفعيل الأصوات ✓" : "تم تعطيل الأصوات ✓", "ok"); }
     function toggleSwipeSetting(msgEl) { state.prefs.swipeEnabled = !state.prefs.swipeEnabled; savePrefs(); syncAvatarPreviews(); setMsg(msgEl, "تم حفظ إعداد السوايب ✓", "ok"); }
     function clearLocalCacheSetting(msgEl) { saveMistakes([]); try { localStorage.removeItem(COMPLETED_COURSES_KEY); } catch (_) {} state.completedCourses = {}; renderStatsCards(); setMsg(msgEl, "تم تفريغ الكاش المحلي ✓", "ok"); }
-    function handleVolumeChange(val) {
-      const num = Math.max(0, Math.min(150, Number(val)));
-      state.prefs.soundVolume = num;
-      state.prefs.soundEnabled = num > 0;
-      savePrefs();
-      syncAvatarPreviews();
-    }
+    function handleVolumeChange(val) { const num = Math.max(0, Math.min(150, Number(val))); state.prefs.soundVolume = num; state.prefs.soundEnabled = num > 0; savePrefs(); syncAvatarPreviews(); }
 
-    ["inpSoundVolume", "inpAdminSoundVolume"].forEach((id) => {
-      if ($(id)) $(id).addEventListener("input", (e) => handleVolumeChange(e.target.value));
-    });
-    ["btnTestSound", "btnAdminTestSound"].forEach((id) => {
-      if ($(id)) $(id).addEventListener("click", () => SoundFX.success());
-    });
+    ["inpSoundVolume", "inpAdminSoundVolume"].forEach((id) => { if ($(id)) $(id).addEventListener("input", (e) => handleVolumeChange(e.target.value)); });
+    ["btnTestSound", "btnAdminTestSound"].forEach((id) => { if ($(id)) $(id).addEventListener("click", () => SoundFX.success()); });
 
     $("btnToggleSound").addEventListener("click", () => toggleSoundSetting($("settingsMsg")));
     $("btnAdminToggleSound").addEventListener("click", () => toggleSoundSetting($("adminSettingsMsg")));
@@ -1621,14 +1592,7 @@
     $("btnAdminClearLocalCache").addEventListener("click", () => clearLocalCacheSetting($("adminSettingsMsg")));
     $("btnAdminEnrollBio").addEventListener("click", () => enrollPasskey(state.user?.name || "Admin", "admin").then((mode) => { SoundFX.success(); setMsg($("adminSettingsMsg"), mode === "passkey" ? "تم تفعيل بصمة الإدارة ✓" : "تم حفظ البصمة المحلية للإدارة ✓", "ok"); }).catch(() => setMsg($("adminSettingsMsg"), "تم إلغاء البصمة", "warn")));
 
-    $("btnRestoreDefaultCourses").addEventListener("click", async () => {
-      if (!canAccessAdminSection("courses")) return;
-      state.deletedCourseIds = {};
-      saveDeletedCourseIds();
-      SoundFX.success();
-      await renderCoursesViews();
-    });
-
+    $("btnRestoreDefaultCourses").addEventListener("click", async () => { if (!canAccessAdminSection("courses")) return; state.deletedCourseIds = {}; saveDeletedCourseIds(); SoundFX.success(); await renderCoursesViews(); });
     $("btnCloseRefPortal").addEventListener("click", () => closeModal($("refPortalModal")));
     $("btnCloseProfileModal").addEventListener("click", () => closeModal($("studentProfileModal")));
     $("btnCloseSummaryModal").addEventListener("click", () => closeModal($("summaryModal")));
@@ -1636,6 +1600,22 @@
     $("btnCloseAccountsModal").addEventListener("click", () => closeModal($("accountsModal")));
     $("btnOpenAddCourseModal").addEventListener("click", openAddCourseModalForCreate);
     $("btnCloseAddCourseModal").addEventListener("click", () => closeModal($("addCourseModal")));
+    $("btnOpenQuickGradeModal").addEventListener("click", () => { if (!canAccessAdminSection("grades")) return; syncStudentsDatalist(); $("quickGradeMsg").className = "status"; openModal($("quickGradeModal")); });
+    $("btnCloseQuickGradeModal").addEventListener("click", () => closeModal($("quickGradeModal")));
+
+    $("quickGradeForm").addEventListener("submit", (e) => {
+      e.preventDefault(); if (!canAccessAdminSection("grades")) return;
+      const studentName = $("inpQuickGradeStudent").value.trim(), subject = $("inpQuickGradeSubject").value.trim(), score = $("inpQuickGradeScore").value;
+      if (!studentName || !subject) return;
+      const map = loadGradesMap(), k = studentGradeKey(studentName);
+      if (!Array.isArray(map[k])) map[k] = [];
+      map[k].unshift({ subject, score, dateStr: new Date().toLocaleDateString() });
+      saveGradesMap(map); $("inpQuickGradeStudent").value = ""; $("inpQuickGradeSubject").value = ""; $("inpQuickGradeScore").value = "";
+      SoundFX.success(); appendAuditLog("logGradeAdded", `${studentName} (${subject}: ${score})`);
+      setMsg($("quickGradeMsg"), `${t().addGradeBtn} ✓`, "ok");
+      renderAdminAllGrades(); renderStudentGrades(); renderStatsCards();
+      setTimeout(() => closeModal($("quickGradeModal")), 350);
+    });
 
     $("inpQuizType").addEventListener("change", syncQuizBuilderFields);
     $("btnOpenAddQuizModal").addEventListener("click", () => { if (!canAccessAdminSection("quiz")) return; populateSelects(); syncQuizBuilderFields(); $("addQuizMsg").className = "status"; openModal($("addQuizModal")); });
@@ -1645,17 +1625,14 @@
       e.preventDefault(); if (!canAccessAdminSection("courses")) return;
       const editId = $("inpCourseEditId").value.trim(), title = $("inpCourseTitle").value.trim(), year = $("inpCourseYear").value || "1ere", type = $("inpCourseType").value || "video", duration = $("inpCourseDuration").value.trim() || (type === "pdf" ? "PDF" : "10:00"), url = $("inpCourseUrl").value.trim(), desc = $("inpCourseDesc").value.trim(), file = $("inpCourseFile").files?.[0] || null;
       if (!title) return;
-      let existing = null;
-      if (editId) { const all = await getAllCoursesDB(); existing = all.find((x) => String(x.id) === editId) || null; }
+      let existing = null; if (editId) { const all = await getAllCoursesDB(); existing = all.find((x) => String(x.id) === editId) || null; }
       const rec = { id: editId || `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, title, year, type, duration, url, desc, fileName: file ? file.name : (existing?.fileName || ""), fileMime: file ? file.type : (existing?.fileMime || ""), fileBlob: file ? file : (existing?.fileBlob || null), createdAt: existing?.createdAt || Date.now(), updatedAt: Date.now() };
-      await putCourseDB(rec);
-      state.activeCourseId = rec.id; state.editingCourseId = "";
+      await putCourseDB(rec); state.activeCourseId = rec.id; state.editingCourseId = "";
       $("inpCourseEditId").value = ""; $("inpCourseTitle").value = ""; $("inpCourseDuration").value = ""; $("inpCourseUrl").value = ""; $("inpCourseDesc").value = ""; $("inpCourseFile").value = "";
       $("courseExistingFileNote").classList.add("hidden");
       SoundFX.success(); appendAuditLog(editId ? "logCourseEdited" : "logCourseAdded", title);
       setMsg($("addCourseMsg"), `${editId ? t().saveCourseEditBtn : t().saveCourseBtn} ✓`, "ok");
-      await renderCoursesViews();
-      setTimeout(() => closeModal($("addCourseModal")), 350);
+      await renderCoursesViews(); setTimeout(() => closeModal($("addCourseModal")), 350);
     });
 
     $("adminAddQuizForm").addEventListener("submit", (e) => {
@@ -1687,18 +1664,10 @@
 
     $("btnNotifications").addEventListener("click", (e) => { if (!isLoggedIn()) return; e.stopPropagation(); renderNotifications(); $("notifPopover").classList.toggle("hidden"); });
     $("notifTableBody").addEventListener("click", (e) => {
-      const row = e.target.closest("tr[data-notif-id]");
-      if (!row) return;
-      const nid = row.dataset.notifId, ch = activeNotifChannel(), items = loadNotifications(ch);
-      const target = items.find((n) => String(n.id) === String(nid));
+      const row = e.target.closest("tr[data-notif-id]"); if (!row) return;
+      const nid = row.dataset.notifId, ch = activeNotifChannel(), items = loadNotifications(ch), target = items.find((n) => String(n.id) === String(nid));
       if (target) { target.read = true; saveNotifications(items, ch); renderNotifications(); }
-      if (isAdminSession() && canAccessAdminSection("verification")) {
-        $("notifPopover").classList.add("hidden");
-        state.adminSection = "verification";
-        persistSession();
-        render();
-        loadAdminRequests(false);
-      }
+      if (isAdminSession() && canAccessAdminSection("verification")) { $("notifPopover").classList.add("hidden"); state.adminSection = "verification"; persistSession(); render(); loadAdminRequests(false); }
     });
     document.addEventListener("click", (e) => { const pop = $("notifPopover"); if (pop && !pop.classList.contains("hidden") && !pop.contains(e.target) && !$("btnNotifications").contains(e.target)) pop.classList.add("hidden"); });
     $("btnMarkAllNotifsRead").addEventListener("click", () => { const ch = activeNotifChannel(); saveNotifications(loadNotifications(ch).map((n) => ({ ...n, read: true })), ch); renderNotifications(); });
@@ -1731,15 +1700,49 @@
         state.user = adminAcc; state.pending = null; state.adminSection = getDefaultAdminSection(rk); persistSession(); SoundFX.success(); appendAuditLog("logAdminLogin", adminAcc.name); render();
         await loadAdminRequests(true); triggerEntryAlertForCurrentUser(); return;
       }
+
       if (state.mode === "login") {
-        const localMatch = loadLocalRequests().find((x) => norm(x.full_name_ar) === norm(nameAr) && x.code === code);
-        let remoteMatch = null; if (sb) { try { const { data } = await sb.from("profiles").select("*").eq("full_name_ar", nameAr).maybeSingle(); remoteMatch = data || null; } catch (_) {} }
-        const acc = state.account || (remoteMatch ? { nameAr: remoteMatch.full_name_ar, nameFr: remoteMatch.full_name_fr || "", code, year: remoteMatch.study_year || "1ere", category: localMatch?.student_category || "عادي", verified: Boolean(remoteMatch.verified) } : (localMatch ? { nameAr: localMatch.full_name_ar, nameFr: localMatch.full_name_fr || "", code: localMatch.code, year: localMatch.study_year || "1ere", category: localMatch?.student_category || "عادي", verified: Boolean(localMatch.verified) } : null));
-        if (!acc || norm(nameAr) !== norm(acc.nameAr) || code !== acc.code) return setMsg($("authMsg"), "Invalid credentials", "err");
-        if (!acc.verified) { state.pending = { ...acc }; persistSession(); return render(); }
-        state.account = acc; state.user = { ...acc, role: "student" }; state.year = acc.year || "1ere"; state.category = acc.category || "عادي"; persistSession(); SoundFX.success(); render(); triggerEntryAlertForCurrentUser(); return;
+        const localMatch = loadLocalRequests().find((x) => norm(x.full_name_ar) === norm(nameAr));
+        let remoteMatch = null;
+        if (sb) { try { const { data } = await sb.from("profiles").select("*").ilike("full_name_ar", nameAr).maybeSingle(); remoteMatch = data || null; } catch (_) {} }
+
+        const isAcceptedRemote = Boolean(remoteMatch && (remoteMatch.verified || remoteMatch.status === "accepted"));
+        const isAcceptedLocal = Boolean(localMatch && (localMatch.verified || localMatch.status === "accepted"));
+        const isAcceptedSaved = Boolean(state.account && norm(state.account.nameAr) === norm(nameAr) && state.account.verified);
+
+        if (isAcceptedRemote || isAcceptedLocal || isAcceptedSaved) {
+          const acc = {
+            nameAr: remoteMatch?.full_name_ar || localMatch?.full_name_ar || state.account?.nameAr || nameAr,
+            nameFr: remoteMatch?.full_name_fr || localMatch?.full_name_fr || state.account?.nameFr || "",
+            code: code || state.account?.code || localMatch?.code || "",
+            year: remoteMatch?.study_year || localMatch?.study_year || state.account?.year || "1ere",
+            category: remoteMatch?.student_category || localMatch?.student_category || state.account?.category || "عادي",
+            verified: true,
+            bioEnabled: Boolean(state.passkeyId || state.account?.bioEnabled)
+          };
+          state.account = acc;
+          try { localStorage.setItem("agodent_account", JSON.stringify(acc)); } catch (_) {}
+          state.user = { ...acc, role: "student" }; state.pending = null; state.year = acc.year; state.category = acc.category;
+          persistSession(); SoundFX.success(); render(); triggerEntryAlertForCurrentUser(); return;
+        }
+
+        if (remoteMatch?.status === "rejected") return setMsg($("authMsg"), t().statusRejected, "err");
+        if (remoteMatch || localMatch || state.account) {
+          const pendingAcc = {
+            nameAr: remoteMatch?.full_name_ar || localMatch?.full_name_ar || state.account?.nameAr || nameAr,
+            nameFr: remoteMatch?.full_name_fr || localMatch?.full_name_fr || state.account?.nameFr || "",
+            code: code || state.account?.code || "",
+            year: remoteMatch?.study_year || localMatch?.study_year || state.account?.year || "1ere",
+            category: "عادي",
+            verified: false
+          };
+          state.pending = pendingAcc; persistSession(); return render();
+        }
+        return setMsg($("authMsg"), "الحساب غير موجود، سجل حساب جديد أولاً.", "err");
       }
-      const payload = { nameAr, nameFr, code, year, category: "عادي", verified: false }; state.account = payload; try { localStorage.setItem("agodent_account", JSON.stringify(payload)); } catch (_) {}
+
+      const payload = { nameAr, nameFr, code, year, category: "عادي", verified: false };
+      state.account = payload; try { localStorage.setItem("agodent_account", JSON.stringify(payload)); } catch (_) {}
       await notifyAdminRequest(payload); state.pending = payload; persistSession(); render();
     });
 
@@ -1747,30 +1750,14 @@
       if (!state.pending) return;
       if (sb) {
         try {
-          const { data, error } = await sb
-            .from("profiles")
-            .select("*")
-            .ilike("full_name_ar", state.pending.nameAr.trim())
-            .maybeSingle();
-
+          const { data, error } = await sb.from("profiles").select("*").ilike("full_name_ar", state.pending.nameAr.trim()).maybeSingle();
           if (!error && data) {
-            if (data.status === "rejected") {
-              return setMsg($("pendingMsg"), t().statusRejected, "err");
-            }
+            if (data.status === "rejected") return setMsg($("pendingMsg"), t().statusRejected, "err");
             if (data.verified || data.status === "accepted") {
-              state.account = {
-                ...state.pending,
-                verified: true,
-                year: data.study_year || state.pending.year || "1ere",
-                category: data.student_category || "عادي"
-              };
-              state.user = { ...state.account, role: "student" };
-              state.pending = null;
-              persistSession();
-              SoundFX.success();
-              render();
-              triggerEntryAlertForCurrentUser();
-              return;
+              state.account = { ...state.pending, verified: true, year: data.study_year || state.pending.year || "1ere", category: data.student_category || "عادي" };
+              try { localStorage.setItem("agodent_account", JSON.stringify(state.account)); } catch (_) {}
+              state.user = { ...state.account, role: "student" }; state.pending = null;
+              persistSession(); SoundFX.success(); render(); triggerEntryAlertForCurrentUser(); return;
             }
           }
         } catch (_) {}
@@ -1780,14 +1767,28 @@
 
     $("btnReturningBio").addEventListener("click", () => loginWithPasskey("student").catch(() => setMsg($("authMsg"), "تعذر فتح البصمة على هذا الجهاز", "err")));
     $("btnReturningAdminBio").addEventListener("click", () => loginWithPasskey("admin").catch(() => setMsg($("authMsg"), "تعذر فتح بصمة الإدارة", "err")));
-    $("btnEnrollBio").addEventListener("click", () => enrollPasskey(state.user?.nameFr || "Student", "student").then((mode) => { SoundFX.success(); setMsg($("settingsMsg"), mode === "passkey" ? "تم تفعيل البصمة ✓" : "تم حفظ البصمة المحلية ✓", "ok"); }).catch(() => setMsg($("settingsMsg"), "تم إلغاء البصمة", "warn")));
+    $("btnEnrollBio").addEventListener("click", () => enrollPasskey(state.user?.nameFr || state.user?.nameAr || "Student", "student").then((mode) => { SoundFX.success(); setMsg($("settingsMsg"), mode === "passkey" ? "تم تفعيل البصمة ✓" : "تم حفظ البصمة المحلية ✓", "ok"); }).catch(() => setMsg($("settingsMsg"), "تم إلغاء البصمة", "warn")));
     $("btnSwitchNewAccount").addEventListener("click", () => { state.account = null; try { localStorage.removeItem("agodent_account"); } catch (_) {} state.mode = "signup"; syncAuthUI(); });
     $("btnLogout").addEventListener("click", () => { const wasAdmin = isAdminSession(); if (wasAdmin) appendAuditLog("logAdminLogout", state.user?.name || "Admin"); state.user = null; state.pending = null; state.view = "home"; state.adminSection = "home"; state.role = wasAdmin ? "admin" : "student"; persistSession(); render(); });
     $("btnPendingLogout").addEventListener("click", () => { state.user = null; state.pending = null; persistSession(); render(); });
     $("btnRefreshProfiles").addEventListener("click", () => loadAdminRequests(false));
     $("btnTheme").addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
     $("btnMenu").addEventListener("click", openDrawer); $("btnCloseDrawer").addEventListener("click", closeDrawer); $("drawerBackdrop").addEventListener("click", closeDrawer);
-    document.querySelectorAll("[data-drawer-action]").forEach((b) => b.addEventListener("click", () => { const act = b.dataset.drawerAction; closeDrawer(); if (act === "contact") { renderHubModals(); openModal($("contactModal")); return; } if (act === "accounts") { renderHubModals(); openModal($("accountsModal")); return; } if (act === "lang") { openModal($("langModal")); return; } if (!isLoggedIn()) return; if (act === "settings") { if (isAdminSession()) state.adminSection = "settings"; else state.view = "settings"; persistSession(); render(); return; } if (act === "verification" && isAdminSession() && canAccessAdminSection("verification")) { state.adminSection = "verification"; persistSession(); render(); loadAdminRequests(false); } if (act === "auditlog" && isAdminSession() && canAccessAdminSection("auditlog")) { state.adminSection = "auditlog"; persistSession(); render(); } if (act === "favorites" && isStudentSession()) { state.view = "favorites"; persistSession(); render(); } if (act === "cmd" && isStudentSession()) { openModal($("cmdModal")); $("cmdInput").focus(); } }));
+
+    document.querySelectorAll("[data-drawer-action]").forEach((b) => b.addEventListener("click", () => {
+      const act = b.dataset.drawerAction;
+      if (act === "settings") return openSettingsTab();
+      closeDrawer();
+      if (act === "contact") { renderHubModals(); openModal($("contactModal")); return; }
+      if (act === "accounts") { renderHubModals(); openModal($("accountsModal")); return; }
+      if (act === "lang") { openModal($("langModal")); return; }
+      if (!isLoggedIn()) return;
+      if (act === "verification" && isAdminSession() && canAccessAdminSection("verification")) { state.adminSection = "verification"; persistSession(); render(); loadAdminRequests(false); }
+      if (act === "auditlog" && isAdminSession() && canAccessAdminSection("auditlog")) { state.adminSection = "auditlog"; persistSession(); render(); }
+      if (act === "favorites" && isStudentSession()) { state.view = "favorites"; persistSession(); render(); }
+      if (act === "cmd" && isStudentSession()) { openModal($("cmdModal")); $("cmdInput").focus(); }
+    }));
+
     document.querySelectorAll("[data-year-filter]").forEach((b) => b.addEventListener("click", () => { state.adminAccountsYear = b.dataset.yearFilter; renderAdminAccountsByYear(); }));
     $("btnCloseLangModal").addEventListener("click", () => closeModal($("langModal")));
     document.querySelectorAll("[data-select-lang]").forEach((b) => b.addEventListener("click", () => { applyLang(b.dataset.selectLang); closeModal($("langModal")); render(); }));
@@ -1804,7 +1805,7 @@
       try { applyPoster(); } catch (_) {}
       try {
         applyTheme(localStorage.getItem("agodent_theme") === "dark" ? "dark" : "light");
-        state.account = JSON.parse(localStorage.getItem("agodent_account") || "null"); state.passkeyId = localStorage.getItem("agodent_passkey_id") || "";
+        state.account = JSON.parse(localStorage.getItem("agodent_account") || "null"); state.passkeyId = localStorage.getItem(STUDENT_PASSKEY_KEY) || "";
         state.adminAccount = JSON.parse(localStorage.getItem(ADMIN_ACCOUNT_KEY) || "null"); state.adminPasskeyId = localStorage.getItem(ADMIN_PASSKEY_KEY) || "";
         state.deletedCourseIds = JSON.parse(localStorage.getItem(DELETED_COURSES_KEY) || "{}");
         state.avatar = localStorage.getItem("agodent_avatar") || ""; state.favorites = JSON.parse(localStorage.getItem("agodent_favorites") || "[]");
