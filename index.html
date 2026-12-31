@@ -149,6 +149,9 @@
     .cmd-box { width: 100%; max-width: 520px; background: var(--glass-strong); border: 1px solid var(--glass-border); border-radius: 20px; padding: 14px; animation: modalPop 0.22s ease both; }
     .avatar-preview { width: 78px; height: 78px; border-radius: 22px; object-fit: cover; border: 2px solid var(--glass-border); background: var(--empty-bg); display: grid; place-items: center; font-weight: 900; font-size: 22px; color: var(--navy); }
     .profile-summary-box { padding: 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--empty-bg); margin-top: 12px; font-size: 13px; line-height: 1.7; }
+    .hub-list { display: grid; gap: 10px; margin-top: 14px; }
+    .hub-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 14px; border-radius: 16px; background: var(--soft); border: 1px solid var(--glass-border); text-decoration: none; color: var(--text); }
+    .hub-card.disabled { opacity: 0.65; pointer-events: none; }
 
     .bottom-nav { position: fixed; bottom: 10px; left: 12px; right: 12px; max-width: 980px; margin: 0 auto; background: var(--glass-strong); backdrop-filter: blur(18px); border: 1px solid var(--glass-border); border-radius: 20px; box-shadow: var(--shadow); display: flex; justify-content: space-around; padding: 6px; z-index: 30; }
     .nav-btn { flex: 1; background: transparent; color: var(--muted); border-radius: 14px; padding: 8px 4px; font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 3px; border: 1px solid transparent; }
@@ -224,10 +227,40 @@
     <button id="drawerVerificationItem" class="drawer-item hidden" data-drawer-action="verification" type="button"><span data-i18n="drawerVerify"></span><span id="pendingVerifyBadge" class="badge warn">0</span></button>
     <button id="drawerAuditLogItem" class="drawer-item hidden" data-drawer-action="auditlog" type="button"><span data-i18n="drawerAuditLog"></span><span id="auditLogBadge" class="badge">0</span></button>
     <button id="drawerSettingsItem" class="drawer-item hidden" data-drawer-action="settings" type="button"><span data-i18n="settings"></span><span>›</span></button>
+    <button class="drawer-item" data-drawer-action="contact" type="button"><span data-i18n="drawerContact"></span><span>›</span></button>
+    <button class="drawer-item" data-drawer-action="accounts" type="button"><span data-i18n="drawerAccounts"></span><span>›</span></button>
     <button id="drawerFavoritesItem" class="drawer-item hidden" data-drawer-action="favorites" type="button"><span data-i18n="favorites"></span><span id="favCountBadge" class="badge">0</span></button>
     <button class="drawer-item" data-drawer-action="lang" type="button"><span data-i18n="language"></span><span id="langBadge" class="badge">🇲🇦 العربية</span></button>
     <button id="drawerCmdItem" class="drawer-item hidden" data-drawer-action="cmd" type="button"><span data-i18n="quickSearch"></span><span class="badge">Ctrl+K</span></button>
   </aside>
+
+  <!-- بوابة تواصل معنا -->
+  <div id="contactModal" class="modal-backdrop hidden">
+    <div class="lang-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <h2 style="margin:0;font-size:18px;" data-i18n="contactModalTitle"></h2>
+          <p style="margin:3px 0 0;color:var(--muted);font-size:12px;" data-i18n="contactModalDesc"></p>
+        </div>
+        <button id="btnCloseContactModal" class="ghost" style="width:auto;padding:7px 12px;" type="button">✕</button>
+      </div>
+      <div id="contactHubList" class="hub-list"></div>
+    </div>
+  </div>
+
+  <!-- بوابة حساباتنا -->
+  <div id="accountsModal" class="modal-backdrop hidden">
+    <div class="lang-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <h2 style="margin:0;font-size:18px;" data-i18n="accountsModalTitle"></h2>
+          <p style="margin:3px 0 0;color:var(--muted);font-size:12px;" data-i18n="accountsModalDesc"></p>
+        </div>
+        <button id="btnCloseAccountsModal" class="ghost" style="width:auto;padding:7px 12px;" type="button">✕</button>
+      </div>
+      <div id="accountsHubList" class="hub-list"></div>
+    </div>
+  </div>
 
   <div id="langModal" class="modal-backdrop hidden">
     <div class="lang-modal-card">
@@ -477,11 +510,31 @@
     const ADMIN_PASSKEY_KEY = "agodent_admin_passkey_id_v1";
     const ADMIN_ACCESS_CODES = ["AGODENT-ADMIN-2026"];
 
+    // عمّر هاد القيم من بعد بلا ما تبدل باقي الكود
+    const CONTACT_CONFIG = {
+      gmail: "",     // مثال: "contact@groupe-agodent.ma"
+      whatsapp: "",  // مثال: "212600000000"
+      phone: ""      // مثال: "+212600000000"
+    };
+
+    const SOCIAL_ACCOUNTS = [
+      { id: "gmail", icon: "✉️", url: "" },
+      { id: "facebook", icon: "📘", url: "" },
+      { id: "instagram", icon: "📸", url: "" },
+      { id: "youtube", icon: "▶️", url: "" }
+    ];
+
     const I18N = {
       ar: {
         dir: "rtl", badge: "🇲🇦 العربية", brandSub: "صناعة وترميم الأسنان", logout: "خروج", menuTitle: "القائمة",
         settings: "⚙️ الإعدادات", favorites: "⭐ الدروس المفضلة", language: "🌐 تغيير اللغة", quickSearch: "⚡ انتقال سريع",
         drawerVerify: "✅ التحقق من الحساب", drawerAuditLog: "📜 السجل",
+        drawerContact: "📞 تواصل معنا", drawerAccounts: "🔗 حساباتنا",
+        contactModalTitle: "تواصل معنا", contactModalDesc: "اختر وسيلة التواصل المناسبة مع المدرسة.",
+        accountsModalTitle: "حساباتنا", accountsModalDesc: "منصاتنا الرسمية.",
+        contactGmail: "جيمايل المدرسة", contactWhatsapp: "واتساب", contactPhone: "اتصال هاتفي",
+        accGmail: "حساب الجيمايل", accFacebook: "حساب فيسبوك", accInstagram: "حساب إنستغرام", accYoutube: "حساب يوتيوب",
+        notConfigured: "قريباً", openAction: "فتح ›",
         langModalTitle: "اختيار لغة المنصة", langModalDesc: "يتحول المحتوى والأسماء فوراً في جميع الفضاءات.",
         roleStudent: "تسجيل دخول كطالب", roleAdmin: "تسجيل دخول كإداري", signup: "حساب جديد", login: "دخول بالرمز",
         studyYear: "السنة الدراسية", lblNameAr: "الاسم الكامل بالعربية", lblNameFr: "الاسم الكامل بالفرنسية",
@@ -512,6 +565,12 @@
         dir: "ltr", badge: "🇫🇷 Français", brandSub: "Prothèse Dentaire", logout: "Déconnexion", menuTitle: "Menu",
         settings: "⚙️ Paramètres", favorites: "⭐ Favoris", language: "🌐 Langue", quickSearch: "⚡ Recherche",
         drawerVerify: "✅ Vérification", drawerAuditLog: "📜 Journal",
+        drawerContact: "📞 Contactez-nous", drawerAccounts: "🔗 Nos comptes",
+        contactModalTitle: "Contactez-nous", contactModalDesc: "Moyens de contact de l'école.",
+        accountsModalTitle: "Nos comptes", accountsModalDesc: "Réseaux officiels.",
+        contactGmail: "Gmail école", contactWhatsapp: "WhatsApp", contactPhone: "Appel téléphonique",
+        accGmail: "Compte Gmail", accFacebook: "Compte Facebook", accInstagram: "Compte Instagram", accYoutube: "Compte YouTube",
+        notConfigured: "Bientôt", openAction: "Ouvrir ›",
         langModalTitle: "Langue de la plateforme", langModalDesc: "Changement instantané sur tous les espaces.",
         roleStudent: "Étudiant", roleAdmin: "Admin", signup: "Nouveau compte", login: "Connexion code",
         studyYear: "Année d'étude", lblNameAr: "Nom complet (Arabe)", lblNameFr: "Nom complet (Français)",
@@ -542,6 +601,12 @@
         dir: "ltr", badge: "🇩🇪 Deutsch", brandSub: "Zahntechnik", logout: "Abmelden", menuTitle: "Menü",
         settings: "⚙️ Einstellungen", favorites: "⭐ Favoriten", language: "🌐 Sprache", quickSearch: "⚡ Suche",
         drawerVerify: "✅ Verifizierung", drawerAuditLog: "📜 Protokoll",
+        drawerContact: "📞 Kontakt", drawerAccounts: "🔗 Unsere Konten",
+        contactModalTitle: "Kontakt", contactModalDesc: "Kontaktwege der Schule.",
+        accountsModalTitle: "Unsere Konten", accountsModalDesc: "Offizielle Kanäle.",
+        contactGmail: "Schul-Gmail", contactWhatsapp: "WhatsApp", contactPhone: "Telefonanruf",
+        accGmail: "Gmail-Konto", accFacebook: "Facebook-Konto", accInstagram: "Instagram-Konto", accYoutube: "YouTube-Konto",
+        notConfigured: "Bald", openAction: "Öffnen ›",
         langModalTitle: "Sprache wählen", langModalDesc: "Sofort in allen Bereichen aktiv.",
         roleStudent: "Student", roleAdmin: "Admin", signup: "Neu", login: "Code-Login",
         studyYear: "Studienjahr", lblNameAr: "Name (Arabisch)", lblNameFr: "Name (Französisch)",
@@ -572,6 +637,12 @@
         dir: "ltr", badge: "🇬🇧 English", brandSub: "Dental Prosthetics", logout: "Logout", menuTitle: "Menu",
         settings: "⚙️ Settings", favorites: "⭐ Favorites", language: "🌐 Language", quickSearch: "⚡ Jump",
         drawerVerify: "✅ Verification", drawerAuditLog: "📜 Audit Log",
+        drawerContact: "📞 Contact Us", drawerAccounts: "🔗 Our Accounts",
+        contactModalTitle: "Contact Us", contactModalDesc: "Reach the school through these channels.",
+        accountsModalTitle: "Our Accounts", accountsModalDesc: "Official accounts.",
+        contactGmail: "School Gmail", contactWhatsapp: "WhatsApp", contactPhone: "Phone Call",
+        accGmail: "Gmail Account", accFacebook: "Facebook Account", accInstagram: "Instagram Account", accYoutube: "YouTube Account",
+        notConfigured: "Soon", openAction: "Open ›",
         langModalTitle: "Platform Language", langModalDesc: "Applies across all panels immediately.",
         roleStudent: "Student", roleAdmin: "Admin", signup: "Sign Up", login: "Code Login",
         studyYear: "Study Year", lblNameAr: "Full Name (Arabic)", lblNameFr: "Full Name (French)",
@@ -621,6 +692,33 @@
     const categoryLabel = (c) => t().categories?.[c] || c || "عادي";
     const displayStudentName = (p) => state.lang === "ar" ? (p.full_name_ar || p.full_name_fr || p.full_name || "—") : (p.full_name_fr || p.full_name_ar || p.full_name || "—");
 
+    function renderHubModals() {
+      const pack = t();
+      const gmailHref = CONTACT_CONFIG.gmail ? `mailto:${CONTACT_CONFIG.gmail}` : "";
+      const waDigits = (CONTACT_CONFIG.whatsapp || "").replace(/[^\d]/g, "");
+      const waHref = waDigits ? `https://wa.me/${waDigits}` : "";
+      const phoneHref = CONTACT_CONFIG.phone ? `tel:${CONTACT_CONFIG.phone}` : "";
+
+      const contactItems = [
+        { icon: "✉️", label: pack.contactGmail, href: gmailHref, meta: CONTACT_CONFIG.gmail || pack.notConfigured },
+        { icon: "💬", label: pack.contactWhatsapp, href: waHref, meta: CONTACT_CONFIG.whatsapp || pack.notConfigured },
+        { icon: "📞", label: pack.contactPhone, href: phoneHref, meta: CONTACT_CONFIG.phone || pack.notConfigured }
+      ];
+
+      $("contactHubList").innerHTML = contactItems.map((it) => it.href
+        ? `<a class="hub-card" href="${it.href}" target="_blank" rel="noopener"><div><strong>${it.icon} ${it.label}</strong><div class="student-meta">${it.meta}</div></div><span class="badge">${pack.openAction}</span></a>`
+        : `<div class="hub-card disabled"><div><strong>${it.icon} ${it.label}</strong><div class="student-meta">${it.meta}</div></div><span class="badge">${pack.notConfigured}</span></div>`
+      ).join("");
+
+      const accLabelMap = { gmail: pack.accGmail, facebook: pack.accFacebook, instagram: pack.accInstagram, youtube: pack.accYoutube };
+      $("accountsHubList").innerHTML = SOCIAL_ACCOUNTS.map((acc) => {
+        const lbl = accLabelMap[acc.id] || acc.id;
+        return acc.url
+          ? `<a class="hub-card" href="${acc.url}" target="_blank" rel="noopener"><div><strong>${acc.icon} ${lbl}</strong><div class="student-meta">${acc.url}</div></div><span class="badge">${pack.openAction}</span></a>`
+          : `<div class="hub-card disabled"><div><strong>${acc.icon} ${lbl}</strong><div class="student-meta">${pack.notConfigured}</div></div><span class="badge">${pack.notConfigured}</span></div>`;
+      }).join("");
+    }
+
     function persistSession() {
       try {
         localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({
@@ -635,7 +733,6 @@
       const admin = isAdminSession();
       const student = isStudentSession();
 
-      // خارج الحساب: الجرس مخفي، وفي القائمة كيبان غير تغيير اللغة
       $("btnNotifications").classList.toggle("hidden", !loggedIn);
       if (!loggedIn) $("notifPopover").classList.add("hidden");
 
@@ -870,6 +967,7 @@
       syncAuthUI();
       renderNotifications();
       renderAuditLog();
+      renderHubModals();
       $("coursesContent").innerHTML = pack.sampleCourses.map((c) => `<div class="course-card"><div><span class="badge">${c.tag}</span><h3 style="margin:6px 0 4px;">${c.title}</h3><p style="margin:0;color:var(--muted);">${c.desc}</p></div></div>`).join("");
       $("quizContent").innerHTML = `<div class="empty-box">${pack.homeReady}</div>`;
       if (isAdminSession() && state.adminProfiles.length) renderAdminList(state.adminProfiles);
@@ -1089,6 +1187,8 @@
     };
 
     $("btnCloseProfileModal").addEventListener("click", () => $("studentProfileModal").classList.add("hidden"));
+    $("btnCloseContactModal").addEventListener("click", () => $("contactModal").classList.add("hidden"));
+    $("btnCloseAccountsModal").addEventListener("click", () => $("accountsModal").classList.add("hidden"));
 
     $("editStudentProfileForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1248,6 +1348,8 @@
     document.querySelectorAll("[data-drawer-action]").forEach((b) => b.addEventListener("click", () => {
       const act = b.dataset.drawerAction;
       $("sideDrawer").classList.remove("open"); $("drawerBackdrop").classList.add("hidden");
+      if (act === "contact") { renderHubModals(); $("contactModal").classList.remove("hidden"); return; }
+      if (act === "accounts") { renderHubModals(); $("accountsModal").classList.remove("hidden"); return; }
       if (act === "lang") { $("langModal").classList.remove("hidden"); return; }
       if (!isLoggedIn()) return;
       if (act === "verification") { if (isAdminSession()) { state.adminSection = "verification"; persistSession(); render(); loadAdminRequests(false); } return; }
@@ -1314,6 +1416,7 @@
       subscribeRealtimeNotifications();
       renderNotifications();
       renderAuditLog();
+      renderHubModals();
       render();
     })();
   </script>
