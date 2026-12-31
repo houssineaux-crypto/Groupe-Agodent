@@ -12,13 +12,13 @@
       --red: #d91e36;
       --bg: #eef3fa;
       --glass: rgba(255, 255, 255, 0.72);
-      --glass-strong: rgba(255, 255, 255, 0.88);
+      --glass-strong: rgba(255, 255, 255, 0.92);
       --glass-border: rgba(255, 255, 255, 0.72);
       --text: #0f172a;
       --muted: #475569;
       --border: rgba(15, 23, 42, 0.14);
-      --soft: rgba(255, 255, 255, 0.58);
-      --empty-bg: rgba(248, 250, 252, 0.68);
+      --soft: rgba(255, 255, 255, 0.62);
+      --empty-bg: rgba(248, 250, 252, 0.72);
       --empty-border: rgba(12, 45, 107, 0.28);
       --badge-bg: rgba(12, 45, 107, 0.12);
       --badge-text: #0c2d6b;
@@ -42,8 +42,8 @@
       --navy-2: #050c1d;
       --red: #f43f5e;
       --bg: #050a14;
-      --glass: rgba(15, 23, 42, 0.72);
-      --glass-strong: rgba(11, 18, 34, 0.9);
+      --glass: rgba(15, 23, 42, 0.74);
+      --glass-strong: rgba(11, 18, 34, 0.92);
       --glass-border: rgba(148, 163, 184, 0.25);
       --text: #f1f5f9;
       --muted: #94a3b8;
@@ -89,17 +89,8 @@
     #btnMenu.is-open svg { transform: rotate(90deg) scale(1.14); }
     #btnNotifications:hover svg { animation: bellWiggle 0.62s var(--ease-fast); }
 
-    @keyframes iconSwap {
-      0% { opacity: 0.2; transform: scale(0.58) rotate(-55deg); }
-      65% { opacity: 1; transform: scale(1.18) rotate(12deg); }
-      100% { opacity: 1; transform: scale(1) rotate(0deg); }
-    }
-    @keyframes bellWiggle {
-      0%, 100% { transform: rotate(0deg); }
-      20% { transform: rotate(-20deg); }
-      55% { transform: rotate(18deg); }
-      80% { transform: rotate(-8deg); }
-    }
+    @keyframes iconSwap { 0% { opacity: 0.2; transform: scale(0.58) rotate(-55deg); } 65% { opacity: 1; transform: scale(1.18) rotate(12deg); } 100% { opacity: 1; transform: scale(1) rotate(0deg); } }
+    @keyframes bellWiggle { 0%, 100% { transform: rotate(0deg); } 20% { transform: rotate(-20deg); } 55% { transform: rotate(18deg); } 80% { transform: rotate(-8deg); } }
 
     .notif-badge { position: absolute; top: -5px; inset-inline-end: -5px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--red); color: #fff; font-size: 10px; font-weight: 900; line-height: 18px; text-align: center; border: 2px solid var(--navy-2); }
     .notif-popover { position: fixed; top: 66px; inset-inline-end: 14px; width: min(370px, calc(100vw - 28px)); max-height: 72vh; overflow-y: auto; background: var(--glass-strong); backdrop-filter: blur(22px); border: 1px solid var(--glass-border); border-radius: 18px; box-shadow: var(--shadow); padding: 12px; z-index: 56; animation: popoverIn 0.32s var(--ease-fast) both; }
@@ -120,23 +111,7 @@
 
     main { max-width: 980px; margin: -8px auto 0; padding: 0 14px; will-change: transform, opacity; position: relative; }
     main.dragging { transition: none !important; }
-    .swipe-hud {
-      position: fixed;
-      top: 50%;
-      transform: translateY(-50%) scale(0.92);
-      z-index: 42;
-      padding: 10px 14px;
-      border-radius: 999px;
-      background: var(--glass-strong);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--shadow);
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--text);
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.18s ease, transform 0.2s var(--ease-fast);
-    }
+    .swipe-hud { position: fixed; top: 50%; transform: translateY(-50%) scale(0.92); z-index: 42; padding: 10px 14px; border-radius: 999px; background: var(--glass-strong); border: 1px solid var(--glass-border); box-shadow: var(--shadow); font-size: 12px; font-weight: 800; color: var(--text); pointer-events: none; opacity: 0; transition: opacity 0.18s ease, transform 0.2s var(--ease-fast); }
     .swipe-hud.show.left { left: 14px; opacity: 1; transform: translateY(-50%) scale(1); }
     .swipe-hud.show.right { right: 14px; opacity: 1; transform: translateY(-50%) scale(1); }
 
@@ -177,7 +152,33 @@
     .status.err { background: var(--err-bg); color: var(--err); }
     .status.warn { background: var(--warn-bg); color: var(--warn); }
     .hidden { display: none !important; }
-    .media-preview { margin-top: 8px; width: 100%; border-radius: 12px; border: 1px solid var(--border); max-height: 260px; background: var(--empty-bg); }
+    .media-preview { margin-top: 8px; width: 100%; border-radius: 14px; border: 1px solid var(--border); max-height: 320px; background: #071b42; }
+
+    /* واجهة الدروس المرجعية (Anatomie - التشريح) */
+    .ref-hero { background: linear-gradient(135deg, #071b42, #0c2d6b); color: #fff; border-radius: 20px; padding: 16px; border-bottom: 3px solid var(--red); margin-bottom: 14px; }
+    .ref-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .ref-hero-brand { display: flex; align-items: center; gap: 12px; }
+    .ref-tooth-box { width: 50px; height: 50px; border-radius: 15px; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3); display: grid; place-items: center; font-size: 24px; }
+    .ref-progress-card { margin-top: 12px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); border-radius: 16px; padding: 12px; display: flex; align-items: center; gap: 12px; }
+    .ref-ring { width: 52px; height: 52px; border-radius: 999px; display: grid; place-items: center; font-size: 12px; font-weight: 900; flex-shrink: 0; }
+    .ref-bar { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.22); overflow: hidden; margin-top: 6px; }
+    .ref-bar > span { display: block; height: 100%; background: linear-gradient(90deg, #38bdf8, #4ade80); border-radius: 999px; }
+
+    .ref-player-card { background: var(--glass-strong); border: 1px solid var(--glass-border); border-radius: 20px; padding: 14px; margin-bottom: 14px; box-shadow: var(--shadow); }
+    .ref-stage { position: relative; border-radius: 16px; overflow: hidden; background: #071b42; min-height: 210px; display: grid; place-items: center; }
+    .ref-stage iframe, .ref-stage video, .ref-stage img { width: 100%; height: 250px; object-fit: cover; border: 0; display: block; }
+    .ref-tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
+    .ref-tool-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 8px; border-radius: 16px; background: var(--soft); color: var(--text); border: 1px solid var(--glass-border); font-size: 12px; }
+    .ref-tool-btn:hover { transform: translateY(-2px); border-color: var(--navy); }
+    .ref-tool-ico { font-size: 20px; }
+    .ref-actions-stack { display: grid; gap: 8px; }
+    .ref-done-btn { background: linear-gradient(135deg, #0c2d6b, #1e40af); }
+    .ref-done-btn.is-done { background: linear-gradient(135deg, #15803d, #16a34a); }
+
+    .ref-list-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 16px; background: var(--glass-strong); border: 1.5px solid var(--glass-border); margin-bottom: 10px; cursor: pointer; }
+    .ref-list-item.active { border-color: var(--red); box-shadow: 0 0 0 3px rgba(217, 30, 54, 0.14); }
+    .ref-num-badge { width: 30px; height: 30px; border-radius: 999px; background: var(--navy); color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 900; flex-shrink: 0; }
+    .ref-play-circle { width: 42px; height: 42px; border-radius: 999px; background: linear-gradient(135deg, var(--red), #be123c); color: #fff; display: grid; place-items: center; font-size: 14px; flex-shrink: 0; }
 
     .drawer-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,0.52); backdrop-filter: blur(4px); z-index: 45; animation: fadeBackdrop 0.3s var(--ease-fast) both; }
     .drawer-backdrop.closing { animation: fadeBackdropOut 0.24s var(--ease-fast) both; }
@@ -261,10 +262,7 @@
       </div>
       <div class="top-actions">
         <button id="btnNotifications" class="glass-icon-btn hidden" type="button" aria-label="Notifications">
-          <svg viewBox="0 0 24 24">
-            <path d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14.2V11a6 6 0 1 0-12 0v3.2a2 2 0 0 1-.6 1.4L4 17h5" />
-            <path d="M9.5 17a2.5 2.5 0 0 0 5 0" />
-          </svg>
+          <svg viewBox="0 0 24 24"><path d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14.2V11a6 6 0 1 0-12 0v3.2a2 2 0 0 1-.6 1.4L4 17h5" /><path d="M9.5 17a2.5 2.5 0 0 0 5 0" /></svg>
           <span id="notifBadge" class="notif-badge hidden">0</span>
         </button>
         <button id="btnMenu" class="glass-icon-btn" type="button" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -291,13 +289,7 @@
     </div>
     <div class="notif-table-wrap">
       <table class="notif-table">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th data-i18n="notifColMsg"></th>
-            <th data-i18n="notifColTime"></th>
-          </tr>
-        </thead>
+        <thead><tr><th>#</th><th data-i18n="notifColMsg"></th><th data-i18n="notifColTime"></th></tr></thead>
         <tbody id="notifTableBody"></tbody>
       </table>
     </div>
@@ -319,6 +311,18 @@
     <button id="drawerAuditLogItem" class="drawer-item hidden" data-drawer-action="auditlog" type="button"><span data-i18n="drawerAuditLog"></span><span id="auditLogBadge" class="badge">0</span></button>
   </aside>
 
+  <!-- نافذة ملخص الدرس -->
+  <div id="summaryModal" class="modal-backdrop hidden">
+    <div class="lang-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <h2 id="summaryModalTitle" style="margin:0;font-size:18px;"></h2>
+        <button id="btnCloseSummaryModal" class="ghost" style="width:auto;padding:7px 12px;" type="button">✕</button>
+      </div>
+      <div id="summaryModalBody" class="profile-summary-box"></div>
+    </div>
+  </div>
+
+  <!-- نافذة إضافة درس (فيديو / يوتيوب / PDF / صورة) -->
   <div id="addCourseModal" class="modal-backdrop hidden">
     <div class="lang-modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
@@ -331,6 +335,17 @@
       <form id="adminAddCourseForm" class="grid-2" style="margin-top:12px;">
         <div><label data-i18n="lblCourseTitle"></label><input id="inpCourseTitle" type="text" required /></div>
         <div><label data-i18n="studyYear"></label><select id="inpCourseYear"></select></div>
+        <div>
+          <label data-i18n="lblCourseType"></label>
+          <select id="inpCourseType">
+            <option value="video" data-i18n="typeVideo"></option>
+            <option value="youtube" data-i18n="typeYoutube"></option>
+            <option value="pdf" data-i18n="typePdf"></option>
+            <option value="image" data-i18n="typeImage"></option>
+          </select>
+        </div>
+        <div><label data-i18n="lblCourseDuration"></label><input id="inpCourseDuration" type="text" placeholder="12:30" /></div>
+        <div style="grid-column:1/-1;"><label data-i18n="lblCourseUrl"></label><input id="inpCourseUrl" type="url" placeholder="https://youtube.com/watch?v=... أو رابط PDF" /></div>
         <div style="grid-column:1/-1;"><label data-i18n="lblCourseFile"></label><input id="inpCourseFile" type="file" accept="application/pdf,image/*,video/*" /></div>
         <div style="grid-column:1/-1;"><label data-i18n="lblCourseDesc"></label><textarea id="inpCourseDesc"></textarea></div>
         <div style="grid-column:1/-1;"><button class="navy" type="submit" data-i18n="saveCourseBtn"></button></div>
@@ -342,10 +357,7 @@
   <div id="addQuizModal" class="modal-backdrop hidden">
     <div class="lang-modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div>
-          <h2 style="margin:0;font-size:18px;" data-i18n="addQuizModalTitle"></h2>
-          <p style="margin:3px 0 0;color:var(--muted);font-size:12px;" data-i18n="addQuizModalDesc"></p>
-        </div>
+        <div><h2 style="margin:0;font-size:18px;" data-i18n="addQuizModalTitle"></h2><p style="margin:3px 0 0;color:var(--muted);font-size:12px;" data-i18n="addQuizModalDesc"></p></div>
         <button id="btnCloseAddQuizModal" class="ghost" style="width:auto;padding:7px 12px;" type="button">✕</button>
       </div>
       <form id="adminAddQuizForm" class="grid-2" style="margin-top:12px;">
@@ -359,32 +371,12 @@
     </div>
   </div>
 
-  <div id="contactModal" class="modal-backdrop hidden">
-    <div class="lang-modal-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div><h2 style="margin:0;font-size:18px;" data-i18n="contactModalTitle"></h2><p style="margin:3px 0 0;color:var(--muted);font-size:12px;" data-i18n="contactModalDesc"></p></div>
-        <button id="btnCloseContactModal" class="ghost" style="width:auto;padding:7px 12px;" type="button">✕</button>
-      </div>
-      <div id="contactHubList" class="hub-list"></div>
-    </div>
-  </div>
-
-  <div id="accountsModal" class="modal-backdrop hidden">
-    <div class="lang-modal-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div><h2 style="margin:0;font-size:18px;" data-i18n="accountsModalTitle"></h2><p style="margin:3px 0 0;color:var(--muted);font-size:12px;" data-i18n="accountsModalDesc"></p></div>
-        <button id="btnCloseAccountsModal" class="ghost" style="width:auto;padding:7px 12px;" type="button">✕</button>
-      </div>
-      <div id="accountsHubList" class="hub-list"></div>
-    </div>
-  </div>
+  <div id="contactModal" class="modal-backdrop hidden"><div class="lang-modal-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div><h2 style="margin:0;font-size:18px;" data-i18n="contactModalTitle"></h2><p style="margin:3px 0 0;color:var(--muted);font-size:12px;" data-i18n="contactModalDesc"></p></div><button id="btnCloseContactModal" class="ghost" style="width:auto;padding:7px 12px;" type="button">✕</button></div><div id="contactHubList" class="hub-list"></div></div></div>
+  <div id="accountsModal" class="modal-backdrop hidden"><div class="lang-modal-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div><h2 style="margin:0;font-size:18px;" data-i18n="accountsModalTitle"></h2><p style="margin:3px 0 0;color:var(--muted);font-size:12px;" data-i18n="accountsModalDesc"></p></div><button id="btnCloseAccountsModal" class="ghost" style="width:auto;padding:7px 12px;" type="button">✕</button></div><div id="accountsHubList" class="hub-list"></div></div></div>
 
   <div id="langModal" class="modal-backdrop hidden">
     <div class="lang-modal-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div><h2 style="margin:0;font-size:18px;" data-i18n="langModalTitle"></h2><p style="margin:3px 0 0;color:var(--muted);font-size:12px;" data-i18n="langModalDesc"></p></div>
-        <button id="btnCloseLangModal" class="ghost" style="width:auto;padding:7px 12px;" type="button">✕</button>
-      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div><h2 style="margin:0;font-size:18px;" data-i18n="langModalTitle"></h2><p style="margin:3px 0 0;color:var(--muted);font-size:12px;" data-i18n="langModalDesc"></p></div><button id="btnCloseLangModal" class="ghost" style="width:auto;padding:7px 12px;" type="button">✕</button></div>
       <div class="lang-table">
         <button class="lang-tile" data-select-lang="ar" type="button"><div style="display:flex;align-items:center;gap:10px;"><span class="flag-badge">🇲🇦</span><div><div class="lang-name">العربية</div><div class="lang-sub">RTL</div></div></div><span class="badge">✓</span></button>
         <button class="lang-tile" data-select-lang="fr" type="button"><div style="display:flex;align-items:center;gap:10px;"><span class="flag-badge">🇫🇷</span><div><div class="lang-name">Français</div><div class="lang-sub">LTR</div></div></div><span class="badge">✓</span></button>
@@ -394,22 +386,11 @@
     </div>
   </div>
 
-  <div id="cmdModal" class="cmd-modal hidden">
-    <div class="cmd-box">
-      <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;">
-        <input id="cmdInput" type="search" />
-        <button id="btnCloseCmd" class="ghost" style="width:auto;" type="button">✕</button>
-      </div>
-      <div id="cmdResults"></div>
-    </div>
-  </div>
+  <div id="cmdModal" class="cmd-modal hidden"><div class="cmd-box"><div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;"><input id="cmdInput" type="search" /><button id="btnCloseCmd" class="ghost" style="width:auto;" type="button">✕</button></div><div id="cmdResults"></div></div></div>
 
   <div id="studentProfileModal" class="modal-backdrop hidden">
     <div class="lang-modal-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div><h2 style="margin:0;font-size:18px;" data-i18n="profileModalTitle"></h2><p style="margin:3px 0 0;color:var(--muted);font-size:12px;" data-i18n="profileModalDesc"></p></div>
-        <button id="btnCloseProfileModal" class="ghost" style="width:auto;padding:7px 12px;" type="button">✕</button>
-      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div><h2 style="margin:0;font-size:18px;" data-i18n="profileModalTitle"></h2><p style="margin:3px 0 0;color:var(--muted);font-size:12px;" data-i18n="profileModalDesc"></p></div><button id="btnCloseProfileModal" class="ghost" style="width:auto;padding:7px 12px;" type="button">✕</button></div>
       <div id="profileSummaryBox" class="profile-summary-box"></div>
       <form id="editStudentProfileForm" class="grid-2" style="margin-top:12px;">
         <input id="editProfileId" type="hidden" />
@@ -435,28 +416,10 @@
 
   <main id="swipeStage">
     <section id="authCard" class="card portal-anim">
-      <div class="role-switch">
-        <button id="roleStudent" class="role-btn active" type="button" data-i18n="roleStudent"></button>
-        <button id="roleAdmin" class="role-btn" type="button" data-i18n="roleAdmin"></button>
-      </div>
-      <div id="returningBox" class="course-card hidden" style="margin-bottom:12px;">
-        <div><strong id="returningName">—</strong><div id="returningSub" class="student-meta"></div></div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button id="btnReturningBio" class="navy" style="width:auto;padding:8px 12px;font-size:12px;" type="button" data-i18n="bioLoginBtn"></button>
-          <button id="btnSwitchNewAccount" class="ghost" style="width:auto;padding:8px 12px;font-size:12px;" type="button" data-i18n="otherAccountBtn"></button>
-        </div>
-      </div>
-      <div id="returningAdminBox" class="course-card hidden" style="margin-bottom:12px;">
-        <div><strong id="returningAdminName"></strong><div class="student-meta" data-i18n="adminSavedSub"></div></div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;"><button id="btnReturningAdminBio" class="navy" style="width:auto;padding:8px 12px;font-size:12px;" type="button" data-i18n="adminBioBtn"></button></div>
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-        <div><h2 id="authHeading" style="margin:0;font-size:18px;"></h2><p id="authDesc" style="margin:4px 0 0;color:var(--muted);font-size:13px;"></p></div>
-        <div id="studentModeChips" style="display:flex;gap:6px;">
-          <button id="tabSignup" class="chip active" type="button" data-i18n="signup"></button>
-          <button id="tabLogin" class="chip" type="button" data-i18n="login"></button>
-        </div>
-      </div>
+      <div class="role-switch"><button id="roleStudent" class="role-btn active" type="button" data-i18n="roleStudent"></button><button id="roleAdmin" class="role-btn" type="button" data-i18n="roleAdmin"></button></div>
+      <div id="returningBox" class="course-card hidden" style="margin-bottom:12px;"><div><strong id="returningName">—</strong><div id="returningSub" class="student-meta"></div></div><div style="display:flex;gap:6px;flex-wrap:wrap;"><button id="btnReturningBio" class="navy" style="width:auto;padding:8px 12px;font-size:12px;" type="button" data-i18n="bioLoginBtn"></button><button id="btnSwitchNewAccount" class="ghost" style="width:auto;padding:8px 12px;font-size:12px;" type="button" data-i18n="otherAccountBtn"></button></div></div>
+      <div id="returningAdminBox" class="course-card hidden" style="margin-bottom:12px;"><div><strong id="returningAdminName"></strong><div class="student-meta" data-i18n="adminSavedSub"></div></div><div style="display:flex;gap:6px;flex-wrap:wrap;"><button id="btnReturningAdminBio" class="navy" style="width:auto;padding:8px 12px;font-size:12px;" type="button" data-i18n="adminBioBtn"></button></div></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><div><h2 id="authHeading" style="margin:0;font-size:18px;"></h2><p id="authDesc" style="margin:4px 0 0;color:var(--muted);font-size:13px;"></p></div><div id="studentModeChips" style="display:flex;gap:6px;"><button id="tabSignup" class="chip active" type="button" data-i18n="signup"></button><button id="tabLogin" class="chip" type="button" data-i18n="login"></button></div></div>
       <form id="authForm" class="grid-2" style="margin-top:12px;">
         <div id="fieldNameAr"><label id="lblNameAr"></label><input id="inpNameAr" type="text" required /></div>
         <div id="fieldNameFr"><label id="lblNameFr"></label><input id="inpNameFr" type="text" required /></div>
@@ -470,104 +433,55 @@
     <section id="pendingCard" class="card portal-anim hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><h2 style="margin:0;" data-i18n="pendingTitle"></h2><span class="badge warn" data-i18n="statusPending"></span></div>
       <p id="pendingText" style="color:var(--muted);font-size:14px;line-height:1.7;margin:10px 0 14px;"></p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button id="btnRecheck" class="navy" style="width:auto;" type="button" data-i18n="recheckBtn"></button>
-        <button id="btnPendingLogout" class="ghost" style="width:auto;" type="button" data-i18n="logout"></button>
-      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;"><button id="btnRecheck" class="navy" style="width:auto;" type="button" data-i18n="recheckBtn"></button><button id="btnPendingLogout" class="ghost" style="width:auto;" type="button" data-i18n="logout"></button></div>
       <div id="pendingMsg" class="status"></div>
     </section>
 
     <section id="studentApp" class="hidden">
       <div id="view-home" class="card portal-anim">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-          <div>
-            <h2 style="margin:0;"><span data-i18n="welcome"></span>، <span id="homeName"></span></h2>
-            <p style="margin:4px 0 0;color:var(--muted);font-size:13px;"><span data-i18n="selectedYear"></span>: <strong id="homeYearLabel"></strong> • <span data-i18n="lblCategory"></span>: <strong id="homeCategoryLabel"></strong></p>
-          </div>
+          <div><h2 style="margin:0;"><span data-i18n="welcome"></span>، <span id="homeName"></span></h2><p style="margin:4px 0 0;color:var(--muted);font-size:13px;"><span data-i18n="selectedYear"></span>: <strong id="homeYearLabel"></strong> • <span data-i18n="lblCategory"></span>: <strong id="homeCategoryLabel"></strong></p></div>
           <span class="badge ok" data-i18n="statusAccepted"></span>
         </div>
         <div class="empty-box" style="margin-top:12px;" data-i18n="homeReady"></div>
       </div>
+
+      <!-- جهة الدروس المرجعية -->
       <div id="view-courses" class="card portal-anim hidden">
-        <div style="display:flex;justify-content:space-between;align-items:center;"><h2 style="margin:0;" data-i18n="courses"></h2><span id="coursesYearBadge" class="badge"></span></div>
-        <div id="coursesContent" style="margin-top:12px;"></div>
+        <div id="coursesContent"></div>
       </div>
+
       <div id="view-quiz" class="card portal-anim hidden"><h2 style="margin:0 0 10px;" data-i18n="quiz"></h2><div id="quizContent"></div></div>
       <div id="view-grades" class="card portal-anim hidden"><h2 style="margin:0 0 10px;" data-i18n="grades"></h2><div id="studentGradesContent"></div></div>
-      <div id="view-profile" class="card portal-anim hidden">
-        <h2 style="margin:0 0 10px;" data-i18n="profile"></h2>
-        <div class="empty-box"><div id="profileNameAr" style="font-weight:700;color:var(--text);">—</div><div id="profileNameFr" style="margin-top:4px;">—</div></div>
-      </div>
+      <div id="view-profile" class="card portal-anim hidden"><h2 style="margin:0 0 10px;" data-i18n="profile"></h2><div class="empty-box"><div id="profileNameAr" style="font-weight:700;color:var(--text);">—</div><div id="profileNameFr" style="margin-top:4px;">—</div></div></div>
       <div id="view-settings" class="card portal-anim hidden">
         <h2 style="margin:0 0 12px;" data-i18n="settings"></h2>
         <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
           <div id="settingsAvatarPreview" class="avatar-preview">GA</div>
           <div style="flex:1;min-width:200px;">
             <label data-i18n="changeAvatar"></label><input id="inpAvatarFile" type="file" accept="image/*" />
-            <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
-              <button id="btnEnrollBio" class="navy" style="width:auto;" type="button" data-i18n="enableBioBtn"></button>
-              <button id="btnRemoveAvatar" class="ghost" style="width:auto;" type="button" data-i18n="removeAvatar"></button>
-            </div>
+            <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;"><button id="btnEnrollBio" class="navy" style="width:auto;" type="button" data-i18n="enableBioBtn"></button><button id="btnRemoveAvatar" class="ghost" style="width:auto;" type="button" data-i18n="removeAvatar"></button></div>
           </div>
         </div>
         <div id="settingsMsg" class="status"></div>
       </div>
-      <div id="view-favorites" class="card portal-anim hidden">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <h2 style="margin:0;" data-i18n="favorites"></h2>
-          <button id="btnAddSampleFav" class="navy" style="width:auto;padding:8px 14px;font-size:12px;" type="button" data-i18n="addFavBtn"></button>
-        </div>
-        <div id="favoritesList" style="margin-top:12px;"></div>
-      </div>
+      <div id="view-favorites" class="card portal-anim hidden"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><h2 style="margin:0;" data-i18n="favorites"></h2><button id="btnAddSampleFav" class="navy" style="width:auto;padding:8px 14px;font-size:12px;" type="button" data-i18n="addFavBtn"></button></div><div id="favoritesList" style="margin-top:12px;"></div></div>
     </section>
 
     <section id="adminApp" class="hidden">
-      <div id="admin-home" class="card portal-anim">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-          <div><h2 style="margin:0;"><span data-i18n="welcome"></span>، <span id="adminHomeName"></span></h2><p style="margin:4px 0 0;color:var(--muted);font-size:13px;" data-i18n="adminSubtitle"></p></div>
-          <span class="badge ok" data-i18n="roleAdmin"></span>
-        </div>
-        <div class="empty-box" style="margin-top:12px;" data-i18n="homeReady"></div>
-      </div>
+      <div id="admin-home" class="card portal-anim"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><div><h2 style="margin:0;"><span data-i18n="welcome"></span>، <span id="adminHomeName"></span></h2><p style="margin:4px 0 0;color:var(--muted);font-size:13px;" data-i18n="adminSubtitle"></p></div><span class="badge ok" data-i18n="roleAdmin"></span></div><div class="empty-box" style="margin-top:12px;" data-i18n="homeReady"></div></div>
       <div id="admin-courses" class="card portal-anim hidden">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
           <h2 style="margin:0;" data-i18n="courses"></h2>
           <button id="btnOpenAddCourseModal" class="navy" style="width:auto;padding:9px 14px;font-size:13px;" type="button" data-i18n="addCourseBtn"></button>
         </div>
-        <div id="adminCoursesList" style="margin-top:12px;"></div>
+        <div id="adminCoursesList"></div>
       </div>
-      <div id="admin-quiz" class="card portal-anim hidden">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <h2 style="margin:0;" data-i18n="quiz"></h2>
-          <button id="btnOpenAddQuizModal" class="navy" style="width:auto;padding:9px 14px;font-size:13px;" type="button" data-i18n="addQuizBtn"></button>
-        </div>
-        <div id="adminQuizList" style="margin-top:12px;"></div>
-      </div>
+      <div id="admin-quiz" class="card portal-anim hidden"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><h2 style="margin:0;" data-i18n="quiz"></h2><button id="btnOpenAddQuizModal" class="navy" style="width:auto;padding:9px 14px;font-size:13px;" type="button" data-i18n="addQuizBtn"></button></div><div id="adminQuizList" style="margin-top:12px;"></div></div>
       <div id="admin-grades" class="card portal-anim hidden"><h2 style="margin:0 0 10px;" data-i18n="grades"></h2><div id="adminAllGradesList"></div></div>
-      <div id="admin-accounts" class="card portal-anim hidden">
-        <h2 style="margin:0 0 8px;" data-i18n="accountsTabTitle"></h2>
-        <div class="chips">
-          <button class="chip active" data-year-filter="1ere" type="button" data-i18n="year1Students"></button>
-          <button class="chip" data-year-filter="2eme" type="button" data-i18n="year2Students"></button>
-          <button class="chip" data-year-filter="3eme" type="button" data-i18n="year3Students"></button>
-        </div>
-        <div id="adminYearStudentsList" style="margin-top:10px;"></div>
-      </div>
-      <div id="adminVerificationSection" class="card portal-anim hidden">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <div><h2 style="margin:0;" data-i18n="adminTitle"></h2><p style="margin:4px 0 0;color:var(--muted);font-size:13px;" data-i18n="adminSubtitle"></p></div>
-          <button id="btnRefreshProfiles" class="ghost" style="width:auto;" type="button" data-i18n="refreshBtn"></button>
-        </div>
-        <div id="adminMsg" class="status"></div>
-        <div id="adminList" style="margin-top:12px;"></div>
-      </div>
-      <div id="adminAuditLogSection" class="card portal-anim hidden">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <div><h2 style="margin:0;" data-i18n="auditLogTitle"></h2><p style="margin:4px 0 0;color:var(--muted);font-size:13px;" data-i18n="auditLogSubtitle"></p></div>
-          <button id="btnClearAuditLog" class="ghost" style="width:auto;" type="button" data-i18n="clearAll"></button>
-        </div>
-        <div id="auditLogList" style="margin-top:12px;"></div>
-      </div>
+      <div id="admin-accounts" class="card portal-anim hidden"><h2 style="margin:0 0 8px;" data-i18n="accountsTabTitle"></h2><div class="chips"><button class="chip active" data-year-filter="1ere" type="button" data-i18n="year1Students"></button><button class="chip" data-year-filter="2eme" type="button" data-i18n="year2Students"></button><button class="chip" data-year-filter="3eme" type="button" data-i18n="year3Students"></button></div><div id="adminYearStudentsList" style="margin-top:10px;"></div></div>
+      <div id="adminVerificationSection" class="card portal-anim hidden"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><div><h2 style="margin:0;" data-i18n="adminTitle"></h2><p style="margin:4px 0 0;color:var(--muted);font-size:13px;" data-i18n="adminSubtitle"></p></div><button id="btnRefreshProfiles" class="ghost" style="width:auto;" type="button" data-i18n="refreshBtn"></button></div><div id="adminMsg" class="status"></div><div id="adminList" style="margin-top:12px;"></div></div>
+      <div id="adminAuditLogSection" class="card portal-anim hidden"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><div><h2 style="margin:0;" data-i18n="auditLogTitle"></h2><p style="margin:4px 0 0;color:var(--muted);font-size:13px;" data-i18n="auditLogSubtitle"></p></div><button id="btnClearAuditLog" class="ghost" style="width:auto;" type="button" data-i18n="clearAll"></button></div><div id="auditLogList" style="margin-top:12px;"></div></div>
     </section>
   </main>
 
@@ -590,10 +504,18 @@
     const QUIZ_STORAGE_KEY = "agodent_quiz_v1";
     const GRADES_STORAGE_KEY = "agodent_grades_v1";
     const SESSION_STORAGE_KEY = "agodent_session_v1";
+    const COMPLETED_COURSES_KEY = "agodent_completed_courses_v1";
     const ADMIN_ACCOUNT_KEY = "agodent_admin_account_v1";
     const ADMIN_PASSKEY_KEY = "agodent_admin_passkey_id_v1";
     const ADMIN_ACCESS_CODES = ["AGODENT-ADMIN-2026"];
     const SWIPE_TABS = ["home", "courses", "quiz", "grades", "profile"];
+
+    const DEFAULT_COURSES = [
+      { id: "ref-1", title: "الدرس 1: مدخل إلى التشريح", year: "1ere", type: "video", duration: "12:30", url: "", desc: "مقدمة شاملة حول تشريح الأسنان والفكين والأنظمة الداعمة.", createdAt: 1001 },
+      { id: "ref-2", title: "الدرس 2: تشريح الأسنان", year: "1ere", type: "youtube", duration: "08:45", url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ", desc: "شرح مفصل لأشكال الأسنان، التيجان، الجذور، والعلاقات الإطباقية.", createdAt: 1002 },
+      { id: "ref-3", title: "الدرس 3: عظام الفك", year: "1ere", type: "pdf", duration: "PDF", url: "", desc: "ملف PDF مرجعي حول الفك العلوي والسفلي والنقاط التشريحية.", createdAt: 1003 },
+      { id: "ref-4", title: "الدرس 4: عضلات الوجه", year: "1ere", type: "image", duration: "09:15", url: "", desc: "مخطط بصري لعضلات المضغ والتعبير الوجهي.", createdAt: 1004 }
+    ];
 
     const CONTACT_CONFIG = { gmail: "", whatsapp: "", phone: "" };
     const SOCIAL_ACCOUNTS = [
@@ -619,8 +541,10 @@
         selectedYear: "السنة الدراسية", homeReady: "الفضاء جاهز.", coursesEmpty: "الفضاء جاهز — لا توجد دروس مضافة حالياً.", quizEmpty: "لا توجد تدريبات أو امتحانات مضافة حالياً.",
         home: "الرئيسية", courses: "الدروس", quiz: "التدريب", grades: "النقط", profile: "حسابي", accounts: "الحسابات",
         accountsTabTitle: "👥 حسابات الطلبة حسب السنة", year1Students: "تلاميذ السنة الأولى", year2Students: "تلاميذ السنة الثانية", year3Students: "تلاميذ السنة الثالثة",
-        addCourseBtn: "+ إضافة درس", addCourseModalTitle: "إضافة درس جديد", addCourseModalDesc: "يقبل PDF، صورة، أو فيديو.",
-        lblCourseTitle: "عنوان الدرس", lblCourseFile: "ملف الدرس (PDF / صورة / فيديو)", lblCourseDesc: "وصف الدرس", saveCourseBtn: "حفظ وإضافة الدرس",
+        addCourseBtn: "+ إضافة درس", addCourseModalTitle: "إضافة درس جديد", addCourseModalDesc: "فيديو، مقطع يوتيوب، PDF، أو صورة.",
+        lblCourseTitle: "عنوان الدرس", lblCourseType: "نوع الدرس", lblCourseDuration: "المدة", lblCourseUrl: "رابط (YouTube / PDF / فيديو)",
+        typeVideo: "فيديو", typeYoutube: "مقاطع يوتيوب", typePdf: "ملف PDF", typeImage: "صورة درس",
+        lblCourseFile: "ملف الدرس (PDF / صورة / فيديو)", lblCourseDesc: "وصف / ملخص الدرس", saveCourseBtn: "حفظ وإضافة الدرس",
         addQuizBtn: "+ إضافة تدريب / امتحان", addQuizModalTitle: "إضافة تدريب أو امتحان أو تمرين", addQuizModalDesc: "سيظهر مباشرة للطلبة في نفس السنة.",
         lblQuizType: "النوع", quizTypeQuiz: "تدريب", quizTypeExam: "امتحان", quizTypeExercise: "تمرين",
         lblQuizTitle: "العنوان", lblQuizBody: "المحتوى / الأسئلة", saveQuizBtn: "نشر", noGrades: "لا توجد نقط مسجلة حالياً.",
@@ -636,6 +560,10 @@
         logAccepted: "تم قبول {name}", logRejected: "تم رفض وإزالة {name}", logNotifSent: "تم رفع إشعار: {name}",
         logProfileEdited: "تم تعديل ملف {name}", logCourseAdded: "تم إضافة درس: {name}", logCourseDeleted: "تم حذف درس: {name}",
         logQuizAdded: "تم إضافة تدريب/امتحان: {name}", logGradeAdded: "تم إضافة نقطة لـ {name}", logAdminLogin: "دخول الإداري {name}", logAdminLogout: "خروج الإداري {name}",
+        refSubject: "Anatomie", refSubjectAr: "التشريح", refProgressLabel: "تقدمك في المادة", refLessonsList: "قائمة الدروس",
+        refHereBadge: "أنت هنا", refQuickQuiz: "كويز سريع", refQuickQuizSub: "5 أسئلة", refSummary: "ملخص الدرس", refSummarySub: "قراءة سريعة",
+        refPdf: "تحميل PDF", refPdfSub: "ملف الدرس", refDoneBtn: "ساليت هاد الدرس", refDoneDone: "تم إكمال الدرس ✓",
+        refNextBtn: "الدرس اللي بعدو ←", refShareCopied: "تم نسخ رابط الدرس ✓",
         years: { "1ere": "السنة الأولى", "2eme": "السنة الثانية", "3eme": "السنة الثالثة" },
         categories: { "عادي": "عادي", "متفوق": "متفوق", "منحة": "منحة", "متأخر": "متأخر" }
       },
@@ -654,8 +582,10 @@
         selectedYear: "Année", homeReady: "Espace prêt.", coursesEmpty: "Aucun cours ajouté.", quizEmpty: "Aucun quiz ajouté.",
         home: "Accueil", courses: "Cours", quiz: "Quiz", grades: "Notes", profile: "Profil", accounts: "Comptes",
         accountsTabTitle: "👥 Comptes étudiants par année", year1Students: "1ère année", year2Students: "2ème année", year3Students: "3ème année",
-        addCourseBtn: "+ Ajouter un cours", addCourseModalTitle: "Ajouter un cours", addCourseModalDesc: "PDF, image ou vidéo.",
-        lblCourseTitle: "Titre", lblCourseFile: "Fichier (PDF / image / vidéo)", lblCourseDesc: "Description", saveCourseBtn: "Enregistrer",
+        addCourseBtn: "+ Ajouter un cours", addCourseModalTitle: "Ajouter un cours", addCourseModalDesc: "Vidéo, YouTube, PDF ou image.",
+        lblCourseTitle: "Titre", lblCourseType: "Type", lblCourseDuration: "Durée", lblCourseUrl: "Lien (YouTube / PDF)",
+        typeVideo: "Vidéo", typeYoutube: "YouTube", typePdf: "PDF", typeImage: "Image",
+        lblCourseFile: "Fichier", lblCourseDesc: "Résumé", saveCourseBtn: "Enregistrer",
         addQuizBtn: "+ Ajouter quiz / examen", addQuizModalTitle: "Ajouter quiz / examen", addQuizModalDesc: "Visible pour l'année choisie.",
         lblQuizType: "Type", quizTypeQuiz: "Quiz", quizTypeExam: "Examen", quizTypeExercise: "Exercice",
         lblQuizTitle: "Titre", lblQuizBody: "Contenu", saveQuizBtn: "Publier", noGrades: "Aucune note.",
@@ -671,6 +601,10 @@
         logAccepted: "Acceptation de {name}", logRejected: "Refus de {name}", logNotifSent: "Notification : {name}",
         logProfileEdited: "Profil modifié : {name}", logCourseAdded: "Cours ajouté : {name}", logCourseDeleted: "Cours supprimé : {name}",
         logQuizAdded: "Quiz ajouté : {name}", logGradeAdded: "Note ajoutée : {name}", logAdminLogin: "Connexion : {name}", logAdminLogout: "Déconnexion : {name}",
+        refSubject: "Anatomie", refSubjectAr: "التشريح", refProgressLabel: "Progression", refLessonsList: "Liste des cours",
+        refHereBadge: "Ici", refQuickQuiz: "Quiz rapide", refQuickQuizSub: "5 questions", refSummary: "Résumé", refSummarySub: "Lecture rapide",
+        refPdf: "PDF", refPdfSub: "Document", refDoneBtn: "Terminer le cours", refDoneDone: "Terminé ✓",
+        refNextBtn: "Cours suivant →", refShareCopied: "Lien copié ✓",
         years: { "1ere": "1ère année", "2eme": "2ème année", "3eme": "3ème année" },
         categories: { "عادي": "Normal", "متفوق": "Excellent", "منحة": "Boursier", "متأخر": "Retard" }
       },
@@ -689,8 +623,10 @@
         selectedYear: "Jahr", homeReady: "Bereit.", coursesEmpty: "Keine Kurse.", quizEmpty: "Keine Tests.",
         home: "Start", courses: "Kurse", quiz: "Quiz", grades: "Noten", profile: "Profil", accounts: "Konten",
         accountsTabTitle: "👥 Studenten nach Jahr", year1Students: "1. Jahr", year2Students: "2. Jahr", year3Students: "3. Jahr",
-        addCourseBtn: "+ Kurs", addCourseModalTitle: "Kurs hinzufügen", addCourseModalDesc: "PDF, Bild oder Video.",
-        lblCourseTitle: "Titel", lblCourseFile: "Datei", lblCourseDesc: "Beschreibung", saveCourseBtn: "Speichern",
+        addCourseBtn: "+ Kurs", addCourseModalTitle: "Kurs hinzufügen", addCourseModalDesc: "Video, YouTube, PDF oder Bild.",
+        lblCourseTitle: "Titel", lblCourseType: "Typ", lblCourseDuration: "Dauer", lblCourseUrl: "Link",
+        typeVideo: "Video", typeYoutube: "YouTube", typePdf: "PDF", typeImage: "Bild",
+        lblCourseFile: "Datei", lblCourseDesc: "Zusammenfassung", saveCourseBtn: "Speichern",
         addQuizBtn: "+ Quiz", addQuizModalTitle: "Quiz hinzufügen", addQuizModalDesc: "Für das Jahr.",
         lblQuizType: "Typ", quizTypeQuiz: "Quiz", quizTypeExam: "Prüfung", quizTypeExercise: "Übung",
         lblQuizTitle: "Titel", lblQuizBody: "Inhalt", saveQuizBtn: "Veröffentlichen", noGrades: "Keine Noten.",
@@ -706,6 +642,10 @@
         logAccepted: "Angenommen: {name}", logRejected: "Abgelehnt: {name}", logNotifSent: "Meldung: {name}",
         logProfileEdited: "Geändert: {name}", logCourseAdded: "Kurs: {name}", logCourseDeleted: "Gelöscht: {name}",
         logQuizAdded: "Quiz: {name}", logGradeAdded: "Note: {name}", logAdminLogin: "Login: {name}", logAdminLogout: "Logout: {name}",
+        refSubject: "Anatomie", refSubjectAr: "التشريح", refProgressLabel: "Fortschritt", refLessonsList: "Kursliste",
+        refHereBadge: "Hier", refQuickQuiz: "Quiz", refQuickQuizSub: "5 Fragen", refSummary: "Kurzfassung", refSummarySub: "Schnell",
+        refPdf: "PDF", refPdfSub: "Datei", refDoneBtn: "Kurs beendet", refDoneDone: "Erledigt ✓",
+        refNextBtn: "Nächster Kurs →", refShareCopied: "Link kopiert ✓",
         years: { "1ere": "1. Jahr", "2eme": "2. Jahr", "3eme": "3. Jahr" },
         categories: { "عادي": "Standard", "متفوق": "Ausgezeichnet", "منحة": "Stipendium", "متأخر": "Rückstand" }
       },
@@ -724,8 +664,10 @@
         selectedYear: "Year", homeReady: "Space ready.", coursesEmpty: "No courses added.", quizEmpty: "No quizzes added.",
         home: "Home", courses: "Courses", quiz: "Quiz", grades: "Grades", profile: "Profile", accounts: "Accounts",
         accountsTabTitle: "👥 Student Accounts by Year", year1Students: "1st Year", year2Students: "2nd Year", year3Students: "3rd Year",
-        addCourseBtn: "+ Add Course", addCourseModalTitle: "Add Course", addCourseModalDesc: "PDF, image, or video.",
-        lblCourseTitle: "Course Title", lblCourseFile: "File", lblCourseDesc: "Description", saveCourseBtn: "Save Course",
+        addCourseBtn: "+ Add Course", addCourseModalTitle: "Add Course", addCourseModalDesc: "Video, YouTube, PDF, or image.",
+        lblCourseTitle: "Course Title", lblCourseType: "Lesson Type", lblCourseDuration: "Duration", lblCourseUrl: "URL (YouTube / PDF)",
+        typeVideo: "Video", typeYoutube: "YouTube", typePdf: "PDF", typeImage: "Image",
+        lblCourseFile: "File", lblCourseDesc: "Summary", saveCourseBtn: "Save Course",
         addQuizBtn: "+ Add Quiz / Exam", addQuizModalTitle: "Add Quiz / Exam", addQuizModalDesc: "Visible for selected year.",
         lblQuizType: "Type", quizTypeQuiz: "Quiz", quizTypeExam: "Exam", quizTypeExercise: "Exercise",
         lblQuizTitle: "Title", lblQuizBody: "Content", saveQuizBtn: "Publish", noGrades: "No grades.",
@@ -741,6 +683,10 @@
         logAccepted: "Accepted {name}", logRejected: "Rejected {name}", logNotifSent: "Notification: {name}",
         logProfileEdited: "Edited: {name}", logCourseAdded: "Added: {name}", logCourseDeleted: "Deleted: {name}",
         logQuizAdded: "Added quiz: {name}", logGradeAdded: "Added grade: {name}", logAdminLogin: "Login: {name}", logAdminLogout: "Logout: {name}",
+        refSubject: "Anatomie", refSubjectAr: "التشريح", refProgressLabel: "Course Progress", refLessonsList: "Lessons List",
+        refHereBadge: "Here", refQuickQuiz: "Quick Quiz", refQuickQuizSub: "5 Questions", refSummary: "Summary", refSummarySub: "Quick Read",
+        refPdf: "PDF", refPdfSub: "Lesson File", refDoneBtn: "Mark Completed", refDoneDone: "Completed ✓",
+        refNextBtn: "Next Lesson →", refShareCopied: "Link copied ✓",
         years: { "1ere": "1st Year", "2eme": "2nd Year", "3eme": "3rd Year" },
         categories: { "عادي": "Regular", "متفوق": "Top", "منحة": "Scholarship", "متأخر": "Delayed" }
       }
@@ -753,7 +699,8 @@
       role: "student", mode: "signup", user: null, pending: null, year: "1ere", category: "عادي", view: "home",
       adminSection: "home", adminAccountsYear: "1ere", theme: "light", lang: "ar", avatar: "", favorites: [],
       account: null, passkeyId: "", adminAccount: null, adminPasskeyId: "", adminProfiles: [],
-      acceptedIds: {}, decidedIds: {}, focusedRequestId: "", pollTimer: null, lastSwipeDir: ""
+      acceptedIds: {}, decidedIds: {}, focusedRequestId: "", pollTimer: null, lastSwipeDir: "",
+      activeCourseId: "", completedCourses: {}
     };
 
     const $ = (id) => document.getElementById(id);
@@ -767,6 +714,12 @@
     const categoryLabel = (c) => t().categories?.[c] || c || "عادي";
     const displayStudentName = (p) => state.lang === "ar" ? (p.full_name_ar || p.full_name_fr || p.full_name || "—") : (p.full_name_fr || p.full_name_ar || p.full_name || "—");
 
+    function getYoutubeEmbed(url) {
+      if (!url) return "";
+      const m = String(url).match(/(?:youtu\.be\/|v=|embed\/)([A-Za-z0-9_-]{11})/);
+      return m ? `https://www.youtube.com/embed/${m[1]}` : "";
+    }
+
     function openCoursesDB() {
       return new Promise((resolve, reject) => {
         const req = indexedDB.open("agodent_courses_db_v1", 1);
@@ -777,33 +730,175 @@
     async function getAllCoursesDB() {
       try {
         const db = await openCoursesDB();
-        return await new Promise((resolve, reject) => {
+        const rows = await new Promise((resolve, reject) => {
           const tx = db.transaction("courses", "readonly"), req = tx.objectStore("courses").getAll();
-          req.onsuccess = () => resolve((req.result || []).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))); req.onerror = () => reject(req.error);
+          req.onsuccess = () => resolve(req.result || []); req.onerror = () => reject(req.error);
         });
-      } catch (_) { return []; }
+        const merged = [...rows];
+        DEFAULT_COURSES.forEach((dc) => { if (!merged.some((x) => x.id === dc.id)) merged.push(dc); });
+        return merged.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+      } catch (_) { return [...DEFAULT_COURSES]; }
     }
     async function putCourseDB(rec) { const db = await openCoursesDB(); return new Promise((resolve, reject) => { const tx = db.transaction("courses", "readwrite"); tx.objectStore("courses").put(rec); tx.oncomplete = () => resolve(true); tx.onerror = () => reject(tx.error); }); }
     async function deleteCourseDB(id) { const db = await openCoursesDB(); return new Promise((resolve, reject) => { const tx = db.transaction("courses", "readwrite"); tx.objectStore("courses").delete(id); tx.oncomplete = () => resolve(true); tx.onerror = () => reject(tx.error); }); }
 
-    function courseMediaHtml(course) {
-      if (!course.fileBlob || !course.fileMime) return "";
-      const url = URL.createObjectURL(course.fileBlob);
-      if (course.fileMime.startsWith("image/")) return `<img class="media-preview" src="${url}" alt="${course.title}" />`;
-      if (course.fileMime.startsWith("video/")) return `<video class="media-preview" controls src="${url}"></video>`;
-      if (course.fileMime === "application/pdf") return `<div style="margin-top:8px;"><a class="badge" href="${url}" target="_blank" rel="noopener">📄 ${course.fileName || "PDF"}</a></div>`;
-      return "";
+    function courseMediaUrl(course) {
+      if (course.fileBlob && course.fileMime) return URL.createObjectURL(course.fileBlob);
+      return course.url || "";
     }
 
+    function renderCourseStage(course) {
+      const mediaUrl = courseMediaUrl(course);
+      const ytEmbed = getYoutubeEmbed(course.url);
+      if (course.type === "youtube" && ytEmbed) {
+        return `<iframe src="${ytEmbed}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      }
+      if ((course.type === "video" || course.fileMime?.startsWith("video/")) && mediaUrl) {
+        return `<video controls src="${mediaUrl}"></video>`;
+      }
+      if ((course.type === "image" || course.fileMime?.startsWith("image/")) && mediaUrl) {
+        return `<img src="${mediaUrl}" alt="${course.title}" />`;
+      }
+      if ((course.type === "pdf" || course.fileMime === "application/pdf") && mediaUrl) {
+        return `<div style="padding:22px;text-align:center;color:#fff;"><div>📄 ${course.fileName || course.title}</div><a class="badge" style="display:inline-block;margin-top:10px;" href="${mediaUrl}" target="_blank" rel="noopener">PDF</a></div>`;
+      }
+      return `<div style="padding:26px;text-align:center;color:#fff;"><div style="font-size:38px;">▶</div><div style="margin-top:8px;font-size:13px;opacity:0.85;">${course.title} • ${course.duration || "10:00"}</div></div>`;
+    }
+
+    window.selectCourseLesson = function (id) { state.activeCourseId = String(id); renderCoursesViews(); };
+    window.toggleCourseComplete = function (id) {
+      const k = String(id);
+      state.completedCourses[k] = !state.completedCourses[k];
+      try { localStorage.setItem(COMPLETED_COURSES_KEY, JSON.stringify(state.completedCourses)); } catch (_) {}
+      renderCoursesViews();
+    };
+    window.nextCourseLesson = function (nextId) { if (nextId) { state.activeCourseId = String(nextId); renderCoursesViews(); } };
+    window.openCourseSummary = function (title, desc) {
+      $("summaryModalTitle").textContent = decodeURIComponent(title);
+      $("summaryModalBody").textContent = decodeURIComponent(desc || "");
+      openModal($("summaryModal"));
+    };
+    window.openCoursePdf = function (id) {
+      getAllCoursesDB().then((all) => {
+        const c = all.find((x) => String(x.id) === String(id));
+        if (!c) return;
+        const url = courseMediaUrl(c);
+        if (url) window.open(url, "_blank", "noopener");
+        else window.openCourseSummary(encodeURIComponent(c.title), encodeURIComponent(c.desc || c.title));
+      });
+    };
+    window.shareLesson = function (title) {
+      try { navigator.clipboard?.writeText(location.href); } catch (_) {}
+      setMsg($("addCourseMsg"), "", "ok");
+      alert(`${t().refShareCopied}\n${decodeURIComponent(title)}`);
+    };
+
     async function renderCoursesViews() {
-      const pack = t(), all = await getAllCoursesDB(), studentFiltered = all.filter((c) => !c.year || c.year === state.year);
-      $("coursesContent").innerHTML = studentFiltered.length
-        ? studentFiltered.map((c) => `<div class="course-card" style="flex-direction:column;align-items:stretch;"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;"><div><h3 style="margin:0 0 4px;">${c.title}</h3><p style="margin:0;color:var(--muted);">${c.desc || ""}</p></div><span class="badge">${yearLabel(c.year)}</span></div>${courseMediaHtml(c)}</div>`).join("")
-        : `<div class="empty-box">${pack.coursesEmpty}</div>`;
+      const pack = t(), all = await getAllCoursesDB();
+      const filtered = all.filter((c) => !c.year || c.year === state.year);
+      const list = filtered.length ? filtered : all;
+      if (!state.activeCourseId && list.length) state.activeCourseId = String(list[0].id);
+      const activeIdx = Math.max(0, list.findIndex((c) => String(c.id) === state.activeCourseId));
+      const active = list[activeIdx] || list[0];
+      const nextCourse = list[activeIdx + 1] || list[0];
+      const doneCount = list.filter((c) => state.completedCourses[String(c.id)]).length;
+      const pct = list.length ? Math.round((doneCount / list.length) * 100) : 0;
+
+      if (!active) {
+        $("coursesContent").innerHTML = `<div class="empty-box">${pack.coursesEmpty}</div>`;
+      } else {
+        const isDone = Boolean(state.completedCourses[String(active.id)]);
+        const typeLabelMap = { video: pack.typeVideo, youtube: pack.typeYoutube, pdf: pack.typePdf, image: pack.typeImage };
+        $("coursesContent").innerHTML = `
+          <div class="ref-hero">
+            <div class="ref-hero-top">
+              <div class="ref-hero-brand">
+                <div class="ref-tooth-box">🦷</div>
+                <div>
+                  <div style="font-size:20px;font-weight:900;line-height:1.1;">${pack.refSubject}</div>
+                  <div style="font-size:13px;opacity:0.9;">${pack.refSubjectAr} • ${yearLabel(state.year)}</div>
+                </div>
+              </div>
+              <button class="glass-icon-btn" type="button" onclick="shareLesson('${encodeURIComponent(active.title)}')" aria-label="Share">⤴</button>
+            </div>
+            <div class="ref-progress-card">
+              <div class="ref-ring" style="background:conic-gradient(#4ade80 ${pct * 3.6}deg, rgba(255,255,255,0.22) 0deg);">
+                <span style="width:42px;height:42px;border-radius:999px;background:#071b42;display:grid;place-items:center;">${pct}%</span>
+              </div>
+              <div style="flex:1;">
+                <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+                  <span>${pack.refProgressLabel}</span>
+                  <span>${doneCount}/${list.length}</span>
+                </div>
+                <div class="ref-bar"><span style="width:${pct}%;"></span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ref-player-card">
+            <div class="ref-stage">${renderCourseStage(active)}</div>
+            <div style="margin-top:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <h3 style="margin:0;font-size:18px;">${active.title}</h3>
+                <span class="badge">${typeLabelMap[active.type] || pack.typeVideo}</span>
+              </div>
+              <div class="student-meta" style="margin-top:4px;">${pack.refSubjectAr} • ${pack.refSubject} • ${active.duration || "10:00"}</div>
+            </div>
+
+            <div class="ref-tools-grid">
+              <button class="ref-tool-btn" type="button" onclick="state.view='quiz';persistSession();render();">
+                <span class="ref-tool-ico">❓</span>
+                <strong>${pack.refQuickQuiz}</strong>
+                <span style="font-size:10px;color:var(--muted);">${pack.refQuickQuizSub}</span>
+              </button>
+              <button class="ref-tool-btn" type="button" onclick="openCourseSummary('${encodeURIComponent(active.title)}','${encodeURIComponent(active.desc || "")}')">
+                <span class="ref-tool-ico">📄</span>
+                <strong>${pack.refSummary}</strong>
+                <span style="font-size:10px;color:var(--muted);">${pack.refSummarySub}</span>
+              </button>
+              <button class="ref-tool-btn" type="button" onclick="openCoursePdf('${active.id}')">
+                <span class="ref-tool-ico">📥</span>
+                <strong>${pack.refPdf}</strong>
+                <span style="font-size:10px;color:var(--muted);">${pack.refPdfSub}</span>
+              </button>
+            </div>
+
+            <div class="ref-actions-stack">
+              <button class="ref-done-btn ${isDone ? "is-done" : ""}" type="button" onclick="toggleCourseComplete('${active.id}')">${isDone ? pack.refDoneDone : pack.refDoneBtn}</button>
+              <button class="ghost" type="button" onclick="nextCourseLesson('${nextCourse?.id || ""}')">${pack.refNextBtn}</button>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin:12px 0 8px;">
+            <h3 style="margin:0;font-size:16px;">${pack.refLessonsList}</h3>
+            <span class="badge">${list.length}</span>
+          </div>
+          ${list.map((c, idx) => {
+            const isCur = String(c.id) === String(active.id);
+            const isDoneItem = Boolean(state.completedCourses[String(c.id)]);
+            const tLbl = typeLabelMap[c.type] || pack.typeVideo;
+            return `<div class="ref-list-item ${isCur ? "active" : ""}" onclick="selectCourseLesson('${c.id}')">
+              <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                <span class="ref-num-badge">${idx + 1}</span>
+                <div style="min-width:0;">
+                  <div style="font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${c.title}</div>
+                  <div class="student-meta">${c.duration || "10:00"} • ${tLbl} ${isDoneItem ? "• ✓" : ""}</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+                ${isCur ? `<span class="badge" style="background:var(--red);color:#fff;">${pack.refHereBadge}</span>` : ""}
+                <span class="ref-play-circle">▶</span>
+              </div>
+            </div>`;
+          }).join("")}
+        `;
+      }
+
       $("adminCoursesList").innerHTML = all.length
-        ? all.map((c) => `<div class="course-card" style="flex-direction:column;align-items:stretch;"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;"><div><span class="badge">${yearLabel(c.year)}</span><h3 style="margin:6px 0 4px;">${c.title}</h3><p style="margin:0;color:var(--muted);">${c.desc || ""}</p></div><button style="width:auto;padding:7px 12px;font-size:12px;" type="button" onclick="removeCourse('${c.id}')">${pack.deleteBtn}</button></div>${courseMediaHtml(c)}</div>`).join("")
+        ? all.map((c) => `<div class="course-card"><div><span class="badge">${yearLabel(c.year)}</span> <span class="badge">${c.type || "video"}</span><h3 style="margin:6px 0 4px;">${c.title}</h3><p style="margin:0;color:var(--muted);">${c.desc || ""}</p></div><button style="width:auto;padding:7px 12px;font-size:12px;" type="button" onclick="removeCourse('${c.id}')">${pack.deleteBtn}</button></div>`).join("")
         : `<div class="empty-box">${pack.coursesEmpty}</div>`;
     }
+
     window.removeCourse = async function (id) {
       if (!isAdminSession()) return;
       const all = await getAllCoursesDB(), target = all.find((c) => String(c.id) === String(id));
@@ -956,6 +1051,7 @@
       fill($("editYear"), pack.years, $("editYear").value || "1ere"); fill($("editCategory"), pack.categories, $("editCategory").value || "عادي");
       if ($("editStatus")) { const cur = $("editStatus").value || "pending"; $("editStatus").innerHTML = `<option value="accepted">${pack.statusAcceptedOpt}</option><option value="pending">${pack.statusPendingOpt}</option><option value="rejected">${pack.statusRejectedOpt}</option>`; $("editStatus").value = cur; }
       if ($("inpQuizType")) { const curQ = $("inpQuizType").value || "quiz"; $("inpQuizType").innerHTML = `<option value="quiz">${pack.quizTypeQuiz}</option><option value="exam">${pack.quizTypeExam}</option><option value="exercise">${pack.quizTypeExercise}</option>`; $("inpQuizType").value = curQ; }
+      if ($("inpCourseType")) { const curC = $("inpCourseType").value || "video"; $("inpCourseType").innerHTML = `<option value="video">${pack.typeVideo}</option><option value="youtube">${pack.typeYoutube}</option><option value="pdf">${pack.typePdf}</option><option value="image">${pack.typeImage}</option>`; $("inpCourseType").value = curC; }
     }
     function syncAuthUI() {
       const pack = t(), isAdmin = state.role === "admin";
@@ -1082,6 +1178,7 @@
     };
 
     $("btnCloseProfileModal").addEventListener("click", () => closeModal($("studentProfileModal")));
+    $("btnCloseSummaryModal").addEventListener("click", () => closeModal($("summaryModal")));
     $("btnCloseContactModal").addEventListener("click", () => closeModal($("contactModal")));
     $("btnCloseAccountsModal").addEventListener("click", () => closeModal($("accountsModal")));
     $("btnOpenAddCourseModal").addEventListener("click", () => { populateSelects(); $("addCourseMsg").className = "status"; openModal($("addCourseModal")); });
@@ -1091,10 +1188,13 @@
 
     $("adminAddCourseForm").addEventListener("submit", async (e) => {
       e.preventDefault(); if (!isAdminSession()) return;
-      const title = $("inpCourseTitle").value.trim(), year = $("inpCourseYear").value || "1ere", desc = $("inpCourseDesc").value.trim(), file = $("inpCourseFile").files?.[0] || null;
+      const title = $("inpCourseTitle").value.trim(), year = $("inpCourseYear").value || "1ere", type = $("inpCourseType").value || "video";
+      const duration = $("inpCourseDuration").value.trim() || (type === "pdf" ? "PDF" : "10:00"), url = $("inpCourseUrl").value.trim();
+      const desc = $("inpCourseDesc").value.trim(), file = $("inpCourseFile").files?.[0] || null;
       if (!title) return;
-      await putCourseDB({ id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, title, year, desc, fileName: file?.name || "", fileMime: file?.type || "", fileBlob: file || null, createdAt: Date.now() });
-      $("inpCourseTitle").value = ""; $("inpCourseDesc").value = ""; $("inpCourseFile").value = "";
+      const rec = { id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, title, year, type, duration, url, desc, fileName: file?.name || "", fileMime: file?.type || "", fileBlob: file || null, createdAt: Date.now() };
+      await putCourseDB(rec); state.activeCourseId = rec.id;
+      $("inpCourseTitle").value = ""; $("inpCourseDuration").value = ""; $("inpCourseUrl").value = ""; $("inpCourseDesc").value = ""; $("inpCourseFile").value = "";
       appendAuditLog("logCourseAdded", title); setMsg($("addCourseMsg"), `${t().saveCourseBtn} ✓`, "ok"); renderCoursesViews(); setTimeout(() => closeModal($("addCourseModal")), 350);
     });
     $("adminAddQuizForm").addEventListener("submit", (e) => {
@@ -1163,88 +1263,40 @@
 
       $("pillName").textContent = displayStudentName({ full_name_ar: state.user.nameAr, full_name_fr: state.user.nameFr });
       $("homeName").textContent = displayStudentName({ full_name_ar: state.user.nameAr, full_name_fr: state.user.nameFr });
-      $("homeYearLabel").textContent = yearLabel(state.year); $("homeCategoryLabel").textContent = categoryLabel(state.category); $("coursesYearBadge").textContent = yearLabel(state.year);
+      $("homeYearLabel").textContent = yearLabel(state.year); $("homeCategoryLabel").textContent = categoryLabel(state.category);
       $("profileNameAr").textContent = state.user.nameAr; $("profileNameFr").textContent = state.user.nameFr;
       renderCoursesViews(); renderQuizViews(); renderStudentGrades();
       ["home", "courses", "quiz", "grades", "profile", "settings", "favorites"].forEach((v) => $("view-" + v).classList.toggle("hidden", state.view !== v));
       applySwipeAnimToActiveSection();
     }
 
-    // سحب حي (Live Swipe) لليمين ولليسار بين الفضاءات
     (function enableSwipeNav() {
-      const stage = $("swipeStage");
-      const hud = $("swipeHud");
+      const stage = $("swipeStage"), hud = $("swipeHud");
       let startX = 0, startY = 0, dx = 0, tracking = false, horizontalLocked = false;
-
-      function getTargetView(dir) {
-        const current = isAdminSession() ? state.adminSection : state.view;
-        const idx = SWIPE_TABS.indexOf(current);
-        if (idx === -1) return null;
-        const nextIdx = idx + dir;
-        if (nextIdx < 0 || nextIdx >= SWIPE_TABS.length) return null;
-        return SWIPE_TABS[nextIdx];
-      }
-
-      function labelForView(v) {
-        const pack = t();
-        if (v === "profile" && isAdminSession()) return pack.accounts;
-        return pack[v] || v;
-      }
-
-      function onStart(clientX, clientY, target) {
-        if (!isLoggedIn()) return;
-        if (target.closest("input, textarea, select, .notif-table-wrap, .lang-modal-card, .drawer")) return;
-        startX = clientX; startY = clientY; dx = 0; tracking = true; horizontalLocked = false;
-      }
-
+      function getTargetView(dir) { const current = isAdminSession() ? state.adminSection : state.view, idx = SWIPE_TABS.indexOf(current); if (idx === -1) return null; const nextIdx = idx + dir; return (nextIdx < 0 || nextIdx >= SWIPE_TABS.length) ? null : SWIPE_TABS[nextIdx]; }
+      function labelForView(v) { const pack = t(); return (v === "profile" && isAdminSession()) ? pack.accounts : (pack[v] || v); }
+      function onStart(clientX, clientY, target) { if (!isLoggedIn() || target.closest("input, textarea, select, iframe, video, .notif-table-wrap, .lang-modal-card, .drawer")) return; startX = clientX; startY = clientY; dx = 0; tracking = true; horizontalLocked = false; }
       function onMove(clientX, clientY) {
         if (!tracking) return;
         const moveX = clientX - startX, moveY = clientY - startY;
-        if (!horizontalLocked) {
-          if (Math.abs(moveX) < 12) return;
-          if (Math.abs(moveY) > Math.abs(moveX) * 1.15) { tracking = false; return; }
-          horizontalLocked = true;
-          stage.classList.add("dragging");
-        }
+        if (!horizontalLocked) { if (Math.abs(moveX) < 12) return; if (Math.abs(moveY) > Math.abs(moveX) * 1.15) { tracking = false; return; } horizontalLocked = true; stage.classList.add("dragging"); }
         dx = moveX;
         const clamped = Math.max(-110, Math.min(110, dx));
-        stage.style.transform = `translateX(${clamped * 0.45}px)`;
-        stage.style.opacity = String(Math.max(0.72, 1 - Math.abs(clamped) / 360));
-
-        // dx > 0 يعني جر لليمين، dx < 0 يعني جر لليسار
-        const dir = dx > 0 ? -1 : 1;
-        const targetView = getTargetView(dir);
-        if (targetView && Math.abs(dx) > 24) {
-          hud.textContent = `${dx > 0 ? "→" : "←"} ${labelForView(targetView)}`;
-          hud.className = `swipe-hud show ${dx > 0 ? "right" : "left"}`;
-        } else {
-          hud.className = "swipe-hud";
-        }
+        stage.style.transform = `translateX(${clamped * 0.45}px)`; stage.style.opacity = String(Math.max(0.72, 1 - Math.abs(clamped) / 360));
+        const dir = dx > 0 ? -1 : 1, targetView = getTargetView(dir);
+        if (targetView && Math.abs(dx) > 24) { hud.textContent = `${dx > 0 ? "→" : "←"} ${labelForView(targetView)}`; hud.className = `swipe-hud show ${dx > 0 ? "right" : "left"}`; } else { hud.className = "swipe-hud"; }
       }
-
       function onEnd() {
-        if (!tracking) return;
-        tracking = false;
-        stage.classList.remove("dragging");
-        stage.style.transform = "";
-        stage.style.opacity = "";
-        hud.className = "swipe-hud";
+        if (!tracking) return; tracking = false; stage.classList.remove("dragging"); stage.style.transform = ""; stage.style.opacity = ""; hud.className = "swipe-hud";
         if (!horizontalLocked || Math.abs(dx) < 68) return;
-
-        const dir = dx > 0 ? -1 : 1;
-        const nextView = getTargetView(dir);
-        if (!nextView) return;
-
+        const dir = dx > 0 ? -1 : 1, nextView = getTargetView(dir); if (!nextView) return;
         state.lastSwipeDir = dx > 0 ? "prev" : "next";
         if (isAdminSession()) state.adminSection = nextView; else state.view = nextView;
-        persistSession();
-        render();
+        persistSession(); render();
       }
-
       stage.addEventListener("touchstart", (e) => { if (e.touches.length === 1) onStart(e.touches[0].clientX, e.touches[0].clientY, e.target); }, { passive: true });
       stage.addEventListener("touchmove", (e) => { if (tracking && e.touches.length === 1) onMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
       stage.addEventListener("touchend", onEnd, { passive: true });
-
       stage.addEventListener("mousedown", (e) => { if (e.button === 0) onStart(e.clientX, e.clientY, e.target); });
       window.addEventListener("mousemove", (e) => { if (tracking) onMove(e.clientX, e.clientY); });
       window.addEventListener("mouseup", onEnd);
@@ -1320,9 +1372,7 @@
     $("roleStudent").addEventListener("click", () => { state.role = "student"; syncAuthUI(); }); $("roleAdmin").addEventListener("click", () => { state.role = "admin"; syncAuthUI(); });
     $("tabSignup").addEventListener("click", () => { state.mode = "signup"; syncAuthUI(); }); $("tabLogin").addEventListener("click", () => { state.mode = "login"; syncAuthUI(); });
     document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => {
-      const v = b.dataset.view;
-      const cur = isAdminSession() ? state.adminSection : state.view;
-      const iCur = SWIPE_TABS.indexOf(cur), iNext = SWIPE_TABS.indexOf(v);
+      const v = b.dataset.view, cur = isAdminSession() ? state.adminSection : state.view, iCur = SWIPE_TABS.indexOf(cur), iNext = SWIPE_TABS.indexOf(v);
       if (iCur !== -1 && iNext !== -1 && iCur !== iNext) state.lastSwipeDir = iNext > iCur ? "next" : "prev";
       if (isAdminSession()) state.adminSection = v; else state.view = v;
       persistSession(); triggerIconSwap(b); render();
@@ -1341,6 +1391,7 @@
         state.account = JSON.parse(localStorage.getItem("agodent_account") || "null"); state.passkeyId = localStorage.getItem("agodent_passkey_id") || "";
         state.adminAccount = JSON.parse(localStorage.getItem(ADMIN_ACCOUNT_KEY) || "null"); state.adminPasskeyId = localStorage.getItem(ADMIN_PASSKEY_KEY) || "";
         state.avatar = localStorage.getItem("agodent_avatar") || ""; state.favorites = JSON.parse(localStorage.getItem("agodent_favorites") || "[]");
+        state.completedCourses = JSON.parse(localStorage.getItem(COMPLETED_COURSES_KEY) || "{}");
         const sess = JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY) || "null");
         if (sess) { state.user = sess.user || null; state.pending = sess.pending || null; state.year = sess.year || "1ere"; state.category = sess.category || "عادي"; state.view = sess.view || "home"; state.adminSection = sess.adminSection || "home"; if (state.user?.role === "admin") state.role = "admin"; }
         applyLang(localStorage.getItem("agodent_lang") || "ar");
