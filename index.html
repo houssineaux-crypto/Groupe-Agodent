@@ -94,7 +94,7 @@
     .notif-table tr.unread { background: rgba(217, 30, 54, 0.09); font-weight: 700; }
 
     .user-pill { background: var(--pill-bg); border: 1px solid var(--pill-border); color: #fff; padding: 3px 6px 3px 8px; border-radius: 999px; font-size: 11px; display: flex; align-items: center; gap: 6px; max-width: 190px; }
-    .avatar-mini { width: 24px; height: 24px; border-radius: 999px; object-fit: cover; border: 1px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.2); display: grid; place-items: center; font-size: 10px; font-weight: 800; flex-shrink: 0; }
+    .avatar-mini { width: 24px; height: 24px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.2); display: grid; place-items: center; font-size: 10px; font-weight: 800; overflow: hidden; flex-shrink: 0; }
     .user-pill-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 92px; font-weight: 700; }
     .btn-logout-sm { width: auto; padding: 4px 8px; border-radius: 999px; font-size: 10px; background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
 
@@ -194,7 +194,11 @@
     .flag-badge { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 24px; background: var(--glass); border: 1px solid var(--glass-border); }
     .cmd-modal { position: fixed; inset: 0; background: rgba(2,6,23,0.6); backdrop-filter: blur(6px); z-index: 55; display: grid; place-items: start center; padding: 70px 14px 14px; }
     .cmd-box { width: 100%; max-width: 520px; background: var(--glass-strong); border: 1px solid var(--glass-border); border-radius: 20px; padding: 14px; }
-    .avatar-preview { width: 78px; height: 78px; border-radius: 22px; object-fit: cover; border: 2px solid var(--glass-border); background: var(--empty-bg); display: grid; place-items: center; font-weight: 900; font-size: 22px; color: var(--navy); }
+
+    /* تصحيح كادر التصويرة في الحساب والهيدر */
+    .avatar-preview { width: 88px; height: 88px; border-radius: 22px; border: 2px solid var(--glass-border); background: var(--empty-bg); display: grid; place-items: center; font-weight: 900; font-size: 22px; color: var(--navy); overflow: hidden; flex-shrink: 0; }
+    .avatar-preview img, .avatar-mini img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; display: block; }
+
     .profile-summary-box { padding: 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--empty-bg); margin-top: 12px; font-size: 13px; line-height: 1.7; }
     .grades-box { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border); }
     .hub-list { display: grid; gap: 10px; margin-top: 14px; }
@@ -276,10 +280,7 @@
 
   <div id="refPortalModal" class="modal-backdrop hidden">
     <div class="lang-modal-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div><h2 id="refPortalTitle" style="margin:0;font-size:18px;"></h2><p id="refPortalSub" style="margin:3px 0 0;color:var(--muted);font-size:12px;"></p></div>
-        <button id="btnCloseRefPortal" class="ghost" style="width:auto;padding:7px 12px;" type="button">✕</button>
-      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div><h2 id="refPortalTitle" style="margin:0;font-size:18px;"></h2><p id="refPortalSub" style="margin:3px 0 0;color:var(--muted);font-size:12px;"></p></div><button id="btnCloseRefPortal" class="ghost" style="width:auto;padding:7px 12px;" type="button">✕</button></div>
       <div id="refPortalBody" style="margin-top:14px;"></div>
     </div>
   </div>
@@ -714,7 +715,7 @@
 
     function savePrefs() { try { localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(state.prefs)); } catch (_) {} }
     function syncAvatarPreviews() {
-      const html = state.avatar ? `<img src="${state.avatar}" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;"/>` : "GA";
+      const html = state.avatar ? `<img src="${state.avatar}" alt="Avatar" />` : "GA";
       ["settingsAvatarPreview", "profileAvatarBox", "pillAvatar"].forEach((id) => { if ($(id)) $(id).innerHTML = html; });
       if ($("btnToggleSwipe")) {
         $("btnToggleSwipe").textContent = state.prefs.swipeEnabled ? "مفعل" : "متوقف";
