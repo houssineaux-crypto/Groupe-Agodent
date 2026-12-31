@@ -68,7 +68,7 @@
     }
 
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; transition: background-color 0.28s var(--ease-fast), color 0.28s var(--ease-fast), border-color 0.28s var(--ease-fast), transform 0.32s var(--ease-fast), opacity 0.28s var(--ease-fast); }
-    body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 98px; position: relative; overflow-x: hidden; touch-action: pan-y; }
+    body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 98px; position: relative; overflow-x: hidden; }
     .bg-poster { position: fixed; inset: 0; z-index: -2; background-image: var(--bg-poster-url, none); background-size: cover; background-position: center; opacity: var(--bg-img-opacity); filter: var(--bg-img-filter); transform: scale(1.03); pointer-events: none; }
     .bg-poster-overlay { position: fixed; inset: 0; z-index: -1; background: var(--bg-overlay); pointer-events: none; }
 
@@ -109,7 +109,7 @@
     .user-pill-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 92px; font-weight: 700; }
     .btn-logout-sm { width: auto; padding: 4px 8px; border-radius: 999px; font-size: 10px; background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
 
-    main { max-width: 980px; margin: -8px auto 0; padding: 0 14px; will-change: transform, opacity; position: relative; }
+    main { max-width: 980px; margin: -8px auto 0; padding: 0 14px; will-change: transform, opacity; position: relative; touch-action: pan-y pinch-zoom; }
     main.dragging { transition: none !important; }
     .swipe-hud { position: fixed; top: 50%; transform: translateY(-50%) scale(0.92); z-index: 42; padding: 10px 14px; border-radius: 999px; background: var(--glass-strong); border: 1px solid var(--glass-border); box-shadow: var(--shadow); font-size: 12px; font-weight: 800; color: var(--text); pointer-events: none; opacity: 0; transition: opacity 0.18s ease, transform 0.2s var(--ease-fast); }
     .swipe-hud.show.left { left: 14px; opacity: 1; transform: translateY(-50%) scale(1); }
@@ -152,9 +152,8 @@
     .status.err { background: var(--err-bg); color: var(--err); }
     .status.warn { background: var(--warn-bg); color: var(--warn); }
     .hidden { display: none !important; }
-    .media-preview { margin-top: 8px; width: 100%; border-radius: 14px; border: 1px solid var(--border); max-height: 320px; background: #071b42; }
 
-    /* واجهة الدروس المرجعية (Anatomie - التشريح) */
+    /* واجهة الدروس المرجعية */
     .ref-hero { background: linear-gradient(135deg, #071b42, #0c2d6b); color: #fff; border-radius: 20px; padding: 16px; border-bottom: 3px solid var(--red); margin-bottom: 14px; }
     .ref-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .ref-hero-brand { display: flex; align-items: center; gap: 12px; }
@@ -163,7 +162,6 @@
     .ref-ring { width: 52px; height: 52px; border-radius: 999px; display: grid; place-items: center; font-size: 12px; font-weight: 900; flex-shrink: 0; }
     .ref-bar { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.22); overflow: hidden; margin-top: 6px; }
     .ref-bar > span { display: block; height: 100%; background: linear-gradient(90deg, #38bdf8, #4ade80); border-radius: 999px; }
-
     .ref-player-card { background: var(--glass-strong); border: 1px solid var(--glass-border); border-radius: 20px; padding: 14px; margin-bottom: 14px; box-shadow: var(--shadow); }
     .ref-stage { position: relative; border-radius: 16px; overflow: hidden; background: #071b42; min-height: 210px; display: grid; place-items: center; }
     .ref-stage iframe, .ref-stage video, .ref-stage img { width: 100%; height: 250px; object-fit: cover; border: 0; display: block; }
@@ -174,7 +172,6 @@
     .ref-actions-stack { display: grid; gap: 8px; }
     .ref-done-btn { background: linear-gradient(135deg, #0c2d6b, #1e40af); }
     .ref-done-btn.is-done { background: linear-gradient(135deg, #15803d, #16a34a); }
-
     .ref-list-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 16px; background: var(--glass-strong); border: 1.5px solid var(--glass-border); margin-bottom: 10px; cursor: pointer; }
     .ref-list-item.active { border-color: var(--red); box-shadow: 0 0 0 3px rgba(217, 30, 54, 0.14); }
     .ref-num-badge { width: 30px; height: 30px; border-radius: 999px; background: var(--navy); color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 900; flex-shrink: 0; }
@@ -200,7 +197,6 @@
     .drawer-item:hover { transform: translateX(-4px) scale(1.02); }
     html[dir="ltr"] .drawer-item:hover { transform: translateX(4px) scale(1.02); }
     @keyframes drawerItemIn { from { opacity: 0; transform: translateY(16px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
-
     @keyframes fadeBackdrop { from { opacity: 0; } to { opacity: 1; } }
     @keyframes fadeBackdropOut { from { opacity: 1; } to { opacity: 0; } }
     @keyframes modalPop { from { opacity: 0; transform: translateY(24px) scale(0.9); } to { opacity: 1; transform: translateY(0) scale(1); } }
@@ -240,10 +236,6 @@
     .nav-btn.active .nav-ico { transform: translateY(-4px) scale(1.2); }
     .nav-ico svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2.1; }
     .nav-btn.icon-swap .nav-ico svg { animation: iconSwap 0.46s var(--ease-fast) both; }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-    }
   </style>
 </head>
 <body>
@@ -311,41 +303,17 @@
     <button id="drawerAuditLogItem" class="drawer-item hidden" data-drawer-action="auditlog" type="button"><span data-i18n="drawerAuditLog"></span><span id="auditLogBadge" class="badge">0</span></button>
   </aside>
 
-  <!-- نافذة ملخص الدرس -->
-  <div id="summaryModal" class="modal-backdrop hidden">
-    <div class="lang-modal-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <h2 id="summaryModalTitle" style="margin:0;font-size:18px;"></h2>
-        <button id="btnCloseSummaryModal" class="ghost" style="width:auto;padding:7px 12px;" type="button">✕</button>
-      </div>
-      <div id="summaryModalBody" class="profile-summary-box"></div>
-    </div>
-  </div>
+  <div id="summaryModal" class="modal-backdrop hidden"><div class="lang-modal-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><h2 id="summaryModalTitle" style="margin:0;font-size:18px;"></h2><button id="btnCloseSummaryModal" class="ghost" style="width:auto;padding:7px 12px;" type="button">✕</button></div><div id="summaryModalBody" class="profile-summary-box"></div></div></div>
 
-  <!-- نافذة إضافة درس (فيديو / يوتيوب / PDF / صورة) -->
   <div id="addCourseModal" class="modal-backdrop hidden">
     <div class="lang-modal-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div>
-          <h2 style="margin:0;font-size:18px;" data-i18n="addCourseModalTitle"></h2>
-          <p style="margin:3px 0 0;color:var(--muted);font-size:12px;" data-i18n="addCourseModalDesc"></p>
-        </div>
-        <button id="btnCloseAddCourseModal" class="ghost" style="width:auto;padding:7px 12px;" type="button">✕</button>
-      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div><h2 style="margin:0;font-size:18px;" data-i18n="addCourseModalTitle"></h2><p style="margin:3px 0 0;color:var(--muted);font-size:12px;" data-i18n="addCourseModalDesc"></p></div><button id="btnCloseAddCourseModal" class="ghost" style="width:auto;padding:7px 12px;" type="button">✕</button></div>
       <form id="adminAddCourseForm" class="grid-2" style="margin-top:12px;">
         <div><label data-i18n="lblCourseTitle"></label><input id="inpCourseTitle" type="text" required /></div>
         <div><label data-i18n="studyYear"></label><select id="inpCourseYear"></select></div>
-        <div>
-          <label data-i18n="lblCourseType"></label>
-          <select id="inpCourseType">
-            <option value="video" data-i18n="typeVideo"></option>
-            <option value="youtube" data-i18n="typeYoutube"></option>
-            <option value="pdf" data-i18n="typePdf"></option>
-            <option value="image" data-i18n="typeImage"></option>
-          </select>
-        </div>
+        <div><label data-i18n="lblCourseType"></label><select id="inpCourseType"><option value="video" data-i18n="typeVideo"></option><option value="youtube" data-i18n="typeYoutube"></option><option value="pdf" data-i18n="typePdf"></option><option value="image" data-i18n="typeImage"></option></select></div>
         <div><label data-i18n="lblCourseDuration"></label><input id="inpCourseDuration" type="text" placeholder="12:30" /></div>
-        <div style="grid-column:1/-1;"><label data-i18n="lblCourseUrl"></label><input id="inpCourseUrl" type="url" placeholder="https://youtube.com/watch?v=... أو رابط PDF" /></div>
+        <div style="grid-column:1/-1;"><label data-i18n="lblCourseUrl"></label><input id="inpCourseUrl" type="url" placeholder="https://youtube.com/watch?v=..." /></div>
         <div style="grid-column:1/-1;"><label data-i18n="lblCourseFile"></label><input id="inpCourseFile" type="file" accept="application/pdf,image/*,video/*" /></div>
         <div style="grid-column:1/-1;"><label data-i18n="lblCourseDesc"></label><textarea id="inpCourseDesc"></textarea></div>
         <div style="grid-column:1/-1;"><button class="navy" type="submit" data-i18n="saveCourseBtn"></button></div>
@@ -356,10 +324,7 @@
 
   <div id="addQuizModal" class="modal-backdrop hidden">
     <div class="lang-modal-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div><h2 style="margin:0;font-size:18px;" data-i18n="addQuizModalTitle"></h2><p style="margin:3px 0 0;color:var(--muted);font-size:12px;" data-i18n="addQuizModalDesc"></p></div>
-        <button id="btnCloseAddQuizModal" class="ghost" style="width:auto;padding:7px 12px;" type="button">✕</button>
-      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div><h2 style="margin:0;font-size:18px;" data-i18n="addQuizModalTitle"></h2><p style="margin:3px 0 0;color:var(--muted);font-size:12px;" data-i18n="addQuizModalDesc"></p></div><button id="btnCloseAddQuizModal" class="ghost" style="width:auto;padding:7px 12px;" type="button">✕</button></div>
       <form id="adminAddQuizForm" class="grid-2" style="margin-top:12px;">
         <div><label data-i18n="lblQuizType"></label><select id="inpQuizType"><option value="quiz" data-i18n="quizTypeQuiz"></option><option value="exam" data-i18n="quizTypeExam"></option><option value="exercise" data-i18n="quizTypeExercise"></option></select></div>
         <div><label data-i18n="studyYear"></label><select id="inpQuizYear"></select></div>
@@ -417,8 +382,30 @@
   <main id="swipeStage">
     <section id="authCard" class="card portal-anim">
       <div class="role-switch"><button id="roleStudent" class="role-btn active" type="button" data-i18n="roleStudent"></button><button id="roleAdmin" class="role-btn" type="button" data-i18n="roleAdmin"></button></div>
-      <div id="returningBox" class="course-card hidden" style="margin-bottom:12px;"><div><strong id="returningName">—</strong><div id="returningSub" class="student-meta"></div></div><div style="display:flex;gap:6px;flex-wrap:wrap;"><button id="btnReturningBio" class="navy" style="width:auto;padding:8px 12px;font-size:12px;" type="button" data-i18n="bioLoginBtn"></button><button id="btnSwitchNewAccount" class="ghost" style="width:auto;padding:8px 12px;font-size:12px;" type="button" data-i18n="otherAccountBtn"></button></div></div>
-      <div id="returningAdminBox" class="course-card hidden" style="margin-bottom:12px;"><div><strong id="returningAdminName"></strong><div class="student-meta" data-i18n="adminSavedSub"></div></div><div style="display:flex;gap:6px;flex-wrap:wrap;"><button id="btnReturningAdminBio" class="navy" style="width:auto;padding:8px 12px;font-size:12px;" type="button" data-i18n="adminBioBtn"></button></div></div>
+
+      <!-- صندوق البصمة للطالب (دائماً ظاهر بحال الإداري) -->
+      <div id="returningStudentBioBox" class="course-card" style="margin-bottom:12px;">
+        <div>
+          <strong id="returningStudentName" data-i18n="studentBioTitle"></strong>
+          <div id="returningStudentSub" class="student-meta" data-i18n="studentBioSub"></div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button id="btnReturningBio" class="navy" style="width:auto;padding:8px 12px;font-size:12px;" type="button" data-i18n="bioLoginBtn"></button>
+          <button id="btnSwitchNewAccount" class="ghost hidden" style="width:auto;padding:8px 12px;font-size:12px;" type="button" data-i18n="otherAccountBtn"></button>
+        </div>
+      </div>
+
+      <!-- صندوق البصمة للإداري -->
+      <div id="returningAdminBox" class="course-card hidden" style="margin-bottom:12px;">
+        <div>
+          <strong id="returningAdminName"></strong>
+          <div class="student-meta" data-i18n="adminSavedSub"></div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button id="btnReturningAdminBio" class="navy" style="width:auto;padding:8px 12px;font-size:12px;" type="button" data-i18n="adminBioBtn"></button>
+        </div>
+      </div>
+
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><div><h2 id="authHeading" style="margin:0;font-size:18px;"></h2><p id="authDesc" style="margin:4px 0 0;color:var(--muted);font-size:13px;"></p></div><div id="studentModeChips" style="display:flex;gap:6px;"><button id="tabSignup" class="chip active" type="button" data-i18n="signup"></button><button id="tabLogin" class="chip" type="button" data-i18n="login"></button></div></div>
       <form id="authForm" class="grid-2" style="margin-top:12px;">
         <div id="fieldNameAr"><label id="lblNameAr"></label><input id="inpNameAr" type="text" required /></div>
@@ -439,18 +426,10 @@
 
     <section id="studentApp" class="hidden">
       <div id="view-home" class="card portal-anim">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-          <div><h2 style="margin:0;"><span data-i18n="welcome"></span>، <span id="homeName"></span></h2><p style="margin:4px 0 0;color:var(--muted);font-size:13px;"><span data-i18n="selectedYear"></span>: <strong id="homeYearLabel"></strong> • <span data-i18n="lblCategory"></span>: <strong id="homeCategoryLabel"></strong></p></div>
-          <span class="badge ok" data-i18n="statusAccepted"></span>
-        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><div><h2 style="margin:0;"><span data-i18n="welcome"></span>، <span id="homeName"></span></h2><p style="margin:4px 0 0;color:var(--muted);font-size:13px;"><span data-i18n="selectedYear"></span>: <strong id="homeYearLabel"></strong> • <span data-i18n="lblCategory"></span>: <strong id="homeCategoryLabel"></strong></p></div><span class="badge ok" data-i18n="statusAccepted"></span></div>
         <div class="empty-box" style="margin-top:12px;" data-i18n="homeReady"></div>
       </div>
-
-      <!-- جهة الدروس المرجعية -->
-      <div id="view-courses" class="card portal-anim hidden">
-        <div id="coursesContent"></div>
-      </div>
-
+      <div id="view-courses" class="card portal-anim hidden"><div id="coursesContent"></div></div>
       <div id="view-quiz" class="card portal-anim hidden"><h2 style="margin:0 0 10px;" data-i18n="quiz"></h2><div id="quizContent"></div></div>
       <div id="view-grades" class="card portal-anim hidden"><h2 style="margin:0 0 10px;" data-i18n="grades"></h2><div id="studentGradesContent"></div></div>
       <div id="view-profile" class="card portal-anim hidden"><h2 style="margin:0 0 10px;" data-i18n="profile"></h2><div class="empty-box"><div id="profileNameAr" style="font-weight:700;color:var(--text);">—</div><div id="profileNameFr" style="margin-top:4px;">—</div></div></div>
@@ -470,13 +449,7 @@
 
     <section id="adminApp" class="hidden">
       <div id="admin-home" class="card portal-anim"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><div><h2 style="margin:0;"><span data-i18n="welcome"></span>، <span id="adminHomeName"></span></h2><p style="margin:4px 0 0;color:var(--muted);font-size:13px;" data-i18n="adminSubtitle"></p></div><span class="badge ok" data-i18n="roleAdmin"></span></div><div class="empty-box" style="margin-top:12px;" data-i18n="homeReady"></div></div>
-      <div id="admin-courses" class="card portal-anim hidden">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-          <h2 style="margin:0;" data-i18n="courses"></h2>
-          <button id="btnOpenAddCourseModal" class="navy" style="width:auto;padding:9px 14px;font-size:13px;" type="button" data-i18n="addCourseBtn"></button>
-        </div>
-        <div id="adminCoursesList"></div>
-      </div>
+      <div id="admin-courses" class="card portal-anim hidden"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;"><h2 style="margin:0;" data-i18n="courses"></h2><button id="btnOpenAddCourseModal" class="navy" style="width:auto;padding:9px 14px;font-size:13px;" type="button" data-i18n="addCourseBtn"></button></div><div id="adminCoursesList"></div></div>
       <div id="admin-quiz" class="card portal-anim hidden"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><h2 style="margin:0;" data-i18n="quiz"></h2><button id="btnOpenAddQuizModal" class="navy" style="width:auto;padding:9px 14px;font-size:13px;" type="button" data-i18n="addQuizBtn"></button></div><div id="adminQuizList" style="margin-top:12px;"></div></div>
       <div id="admin-grades" class="card portal-anim hidden"><h2 style="margin:0 0 10px;" data-i18n="grades"></h2><div id="adminAllGradesList"></div></div>
       <div id="admin-accounts" class="card portal-anim hidden"><h2 style="margin:0 0 8px;" data-i18n="accountsTabTitle"></h2><div class="chips"><button class="chip active" data-year-filter="1ere" type="button" data-i18n="year1Students"></button><button class="chip" data-year-filter="2eme" type="button" data-i18n="year2Students"></button><button class="chip" data-year-filter="3eme" type="button" data-i18n="year3Students"></button></div><div id="adminYearStudentsList" style="margin-top:10px;"></div></div>
@@ -536,6 +509,7 @@
         notConfigured: "قريباً", openAction: "فتح ›", langModalTitle: "اختيار لغة المنصة", langModalDesc: "يتحول المحتوى والأسماء فوراً في جميع الفضاءات.",
         roleStudent: "تسجيل دخول كطالب", roleAdmin: "تسجيل دخول كإداري", signup: "حساب جديد", login: "دخول بالرمز", studyYear: "السنة الدراسية",
         lblNameAr: "الاسم الكامل بالعربية", lblNameFr: "الاسم الكامل بالفرنسية", lblCode: "الرمز / الكود", lblCategory: "صنف الطالب", lblStatus: "الحالة",
+        studentBioTitle: "دخول الطالب بالبصمة", studentBioSub: "دخول سريع بالبصمة (أو فعّلها من الإعدادات)",
         bioLoginBtn: "👆 دخول بالبصمة", otherAccountBtn: "حساب آخر", adminSavedSub: "حساب الإدارة محفوظ — دخول مباشر بالبصمة", adminBioBtn: "👆 دخول الإدارة بالبصمة",
         enableBioBtn: "👆 تفعيل / تعديل البصمة", pendingTitle: "⏳ طلبك قيد القبول من الإدارة", recheckBtn: "فحص هل تم القبول", welcome: "مرحباً",
         selectedYear: "السنة الدراسية", homeReady: "الفضاء جاهز.", coursesEmpty: "الفضاء جاهز — لا توجد دروس مضافة حالياً.", quizEmpty: "لا توجد تدريبات أو امتحانات مضافة حالياً.",
@@ -577,6 +551,7 @@
         notConfigured: "Bientôt", openAction: "Ouvrir ›", langModalTitle: "Langue de la plateforme", langModalDesc: "Changement instantané.",
         roleStudent: "Étudiant", roleAdmin: "Admin", signup: "Nouveau compte", login: "Connexion code", studyYear: "Année d'étude",
         lblNameAr: "Nom complet (Arabe)", lblNameFr: "Nom complet (Français)", lblCode: "Code / PIN", lblCategory: "Catégorie", lblStatus: "Statut",
+        studentBioTitle: "Connexion étudiant Passkey", studentBioSub: "Connexion biométrique (ou activez-la dans Paramètres)",
         bioLoginBtn: "👆 Biométrie", otherAccountBtn: "Autre compte", adminSavedSub: "Compte admin enregistré — biométrie", adminBioBtn: "👆 Connexion Admin",
         enableBioBtn: "👆 Activer / Modifier Passkey", pendingTitle: "⏳ Demande en attente", recheckBtn: "Vérifier", welcome: "Bienvenue",
         selectedYear: "Année", homeReady: "Espace prêt.", coursesEmpty: "Aucun cours ajouté.", quizEmpty: "Aucun quiz ajouté.",
@@ -618,6 +593,7 @@
         notConfigured: "Bald", openAction: "Öffnen ›", langModalTitle: "Sprache", langModalDesc: "Sofort aktiv.",
         roleStudent: "Student", roleAdmin: "Admin", signup: "Neu", login: "Code-Login", studyYear: "Studienjahr",
         lblNameAr: "Name (Arabisch)", lblNameFr: "Name (Französisch)", lblCode: "Code", lblCategory: "Kategorie", lblStatus: "Status",
+        studentBioTitle: "Student Passkey", studentBioSub: "Biometrie (oder in Einstellungen aktivieren)",
         bioLoginBtn: "👆 Passkey", otherAccountBtn: "Anderes Konto", adminSavedSub: "Admin gespeichert", adminBioBtn: "👆 Admin Passkey",
         enableBioBtn: "👆 Passkey aktivieren", pendingTitle: "⏳ Ausstehend", recheckBtn: "Prüfen", welcome: "Willkommen",
         selectedYear: "Jahr", homeReady: "Bereit.", coursesEmpty: "Keine Kurse.", quizEmpty: "Keine Tests.",
@@ -659,6 +635,7 @@
         notConfigured: "Soon", openAction: "Open ›", langModalTitle: "Platform Language", langModalDesc: "Instant change.",
         roleStudent: "Student", roleAdmin: "Admin", signup: "Sign Up", login: "Code Login", studyYear: "Study Year",
         lblNameAr: "Full Name (Arabic)", lblNameFr: "Full Name (French)", lblCode: "Code / PIN", lblCategory: "Category", lblStatus: "Status",
+        studentBioTitle: "Student Passkey Login", studentBioSub: "Biometric login (or enable in Settings)",
         bioLoginBtn: "👆 Passkey", otherAccountBtn: "Other account", adminSavedSub: "Admin saved", adminBioBtn: "👆 Admin Passkey",
         enableBioBtn: "👆 Enable Passkey", pendingTitle: "⏳ Pending Approval", recheckBtn: "Check Approval", welcome: "Welcome",
         selectedYear: "Year", homeReady: "Space ready.", coursesEmpty: "No courses added.", quizEmpty: "No quizzes added.",
@@ -748,162 +725,58 @@
     }
 
     function renderCourseStage(course) {
-      const mediaUrl = courseMediaUrl(course);
-      const ytEmbed = getYoutubeEmbed(course.url);
-      if (course.type === "youtube" && ytEmbed) {
-        return `<iframe src="${ytEmbed}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-      }
-      if ((course.type === "video" || course.fileMime?.startsWith("video/")) && mediaUrl) {
-        return `<video controls src="${mediaUrl}"></video>`;
-      }
-      if ((course.type === "image" || course.fileMime?.startsWith("image/")) && mediaUrl) {
-        return `<img src="${mediaUrl}" alt="${course.title}" />`;
-      }
-      if ((course.type === "pdf" || course.fileMime === "application/pdf") && mediaUrl) {
-        return `<div style="padding:22px;text-align:center;color:#fff;"><div>📄 ${course.fileName || course.title}</div><a class="badge" style="display:inline-block;margin-top:10px;" href="${mediaUrl}" target="_blank" rel="noopener">PDF</a></div>`;
-      }
+      const mediaUrl = courseMediaUrl(course), ytEmbed = getYoutubeEmbed(course.url);
+      if (course.type === "youtube" && ytEmbed) return `<iframe src="${ytEmbed}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      if ((course.type === "video" || course.fileMime?.startsWith("video/")) && mediaUrl) return `<video controls src="${mediaUrl}"></video>`;
+      if ((course.type === "image" || course.fileMime?.startsWith("image/")) && mediaUrl) return `<img src="${mediaUrl}" alt="${course.title}" />`;
+      if ((course.type === "pdf" || course.fileMime === "application/pdf") && mediaUrl) return `<div style="padding:22px;text-align:center;color:#fff;"><div>📄 ${course.fileName || course.title}</div><a class="badge" style="display:inline-block;margin-top:10px;" href="${mediaUrl}" target="_blank" rel="noopener">PDF</a></div>`;
       return `<div style="padding:26px;text-align:center;color:#fff;"><div style="font-size:38px;">▶</div><div style="margin-top:8px;font-size:13px;opacity:0.85;">${course.title} • ${course.duration || "10:00"}</div></div>`;
     }
 
     window.selectCourseLesson = function (id) { state.activeCourseId = String(id); renderCoursesViews(); };
     window.toggleCourseComplete = function (id) {
-      const k = String(id);
-      state.completedCourses[k] = !state.completedCourses[k];
+      const k = String(id); state.completedCourses[k] = !state.completedCourses[k];
       try { localStorage.setItem(COMPLETED_COURSES_KEY, JSON.stringify(state.completedCourses)); } catch (_) {}
       renderCoursesViews();
     };
     window.nextCourseLesson = function (nextId) { if (nextId) { state.activeCourseId = String(nextId); renderCoursesViews(); } };
-    window.openCourseSummary = function (title, desc) {
-      $("summaryModalTitle").textContent = decodeURIComponent(title);
-      $("summaryModalBody").textContent = decodeURIComponent(desc || "");
-      openModal($("summaryModal"));
-    };
-    window.openCoursePdf = function (id) {
-      getAllCoursesDB().then((all) => {
-        const c = all.find((x) => String(x.id) === String(id));
-        if (!c) return;
-        const url = courseMediaUrl(c);
-        if (url) window.open(url, "_blank", "noopener");
-        else window.openCourseSummary(encodeURIComponent(c.title), encodeURIComponent(c.desc || c.title));
-      });
-    };
-    window.shareLesson = function (title) {
-      try { navigator.clipboard?.writeText(location.href); } catch (_) {}
-      setMsg($("addCourseMsg"), "", "ok");
-      alert(`${t().refShareCopied}\n${decodeURIComponent(title)}`);
-    };
+    window.openCourseSummary = function (title, desc) { $("summaryModalTitle").textContent = decodeURIComponent(title); $("summaryModalBody").textContent = decodeURIComponent(desc || ""); openModal($("summaryModal")); };
+    window.openCoursePdf = function (id) { getAllCoursesDB().then((all) => { const c = all.find((x) => String(x.id) === String(id)); if (!c) return; const url = courseMediaUrl(c); if (url) window.open(url, "_blank", "noopener"); else window.openCourseSummary(encodeURIComponent(c.title), encodeURIComponent(c.desc || c.title)); }); };
+    window.shareLesson = function (title) { try { navigator.clipboard?.writeText(location.href); } catch (_) {} alert(`${t().refShareCopied}\n${decodeURIComponent(title)}`); };
 
     async function renderCoursesViews() {
-      const pack = t(), all = await getAllCoursesDB();
-      const filtered = all.filter((c) => !c.year || c.year === state.year);
-      const list = filtered.length ? filtered : all;
+      const pack = t(), all = await getAllCoursesDB(), filtered = all.filter((c) => !c.year || c.year === state.year), list = filtered.length ? filtered : all;
       if (!state.activeCourseId && list.length) state.activeCourseId = String(list[0].id);
-      const activeIdx = Math.max(0, list.findIndex((c) => String(c.id) === state.activeCourseId));
-      const active = list[activeIdx] || list[0];
-      const nextCourse = list[activeIdx + 1] || list[0];
-      const doneCount = list.filter((c) => state.completedCourses[String(c.id)]).length;
-      const pct = list.length ? Math.round((doneCount / list.length) * 100) : 0;
-
-      if (!active) {
-        $("coursesContent").innerHTML = `<div class="empty-box">${pack.coursesEmpty}</div>`;
-      } else {
-        const isDone = Boolean(state.completedCourses[String(active.id)]);
-        const typeLabelMap = { video: pack.typeVideo, youtube: pack.typeYoutube, pdf: pack.typePdf, image: pack.typeImage };
+      const activeIdx = Math.max(0, list.findIndex((c) => String(c.id) === state.activeCourseId)), active = list[activeIdx] || list[0], nextCourse = list[activeIdx + 1] || list[0];
+      const doneCount = list.filter((c) => state.completedCourses[String(c.id)]).length, pct = list.length ? Math.round((doneCount / list.length) * 100) : 0;
+      if (!active) { $("coursesContent").innerHTML = `<div class="empty-box">${pack.coursesEmpty}</div>`; }
+      else {
+        const isDone = Boolean(state.completedCourses[String(active.id)]), typeLabelMap = { video: pack.typeVideo, youtube: pack.typeYoutube, pdf: pack.typePdf, image: pack.typeImage };
         $("coursesContent").innerHTML = `
           <div class="ref-hero">
-            <div class="ref-hero-top">
-              <div class="ref-hero-brand">
-                <div class="ref-tooth-box">🦷</div>
-                <div>
-                  <div style="font-size:20px;font-weight:900;line-height:1.1;">${pack.refSubject}</div>
-                  <div style="font-size:13px;opacity:0.9;">${pack.refSubjectAr} • ${yearLabel(state.year)}</div>
-                </div>
-              </div>
-              <button class="glass-icon-btn" type="button" onclick="shareLesson('${encodeURIComponent(active.title)}')" aria-label="Share">⤴</button>
-            </div>
-            <div class="ref-progress-card">
-              <div class="ref-ring" style="background:conic-gradient(#4ade80 ${pct * 3.6}deg, rgba(255,255,255,0.22) 0deg);">
-                <span style="width:42px;height:42px;border-radius:999px;background:#071b42;display:grid;place-items:center;">${pct}%</span>
-              </div>
-              <div style="flex:1;">
-                <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
-                  <span>${pack.refProgressLabel}</span>
-                  <span>${doneCount}/${list.length}</span>
-                </div>
-                <div class="ref-bar"><span style="width:${pct}%;"></span></div>
-              </div>
-            </div>
+            <div class="ref-hero-top"><div class="ref-hero-brand"><div class="ref-tooth-box">🦷</div><div><div style="font-size:20px;font-weight:900;line-height:1.1;">${pack.refSubject}</div><div style="font-size:13px;opacity:0.9;">${pack.refSubjectAr} • ${yearLabel(state.year)}</div></div></div><button class="glass-icon-btn" type="button" onclick="shareLesson('${encodeURIComponent(active.title)}')" aria-label="Share">⤴</button></div>
+            <div class="ref-progress-card"><div class="ref-ring" style="background:conic-gradient(#4ade80 ${pct * 3.6}deg, rgba(255,255,255,0.22) 0deg);"><span style="width:42px;height:42px;border-radius:999px;background:#071b42;display:grid;place-items:center;">${pct}%</span></div><div style="flex:1;"><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;"><span>${pack.refProgressLabel}</span><span>${doneCount}/${list.length}</span></div><div class="ref-bar"><span style="width:${pct}%;"></span></div></div></div>
           </div>
-
           <div class="ref-player-card">
             <div class="ref-stage">${renderCourseStage(active)}</div>
-            <div style="margin-top:12px;">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                <h3 style="margin:0;font-size:18px;">${active.title}</h3>
-                <span class="badge">${typeLabelMap[active.type] || pack.typeVideo}</span>
-              </div>
-              <div class="student-meta" style="margin-top:4px;">${pack.refSubjectAr} • ${pack.refSubject} • ${active.duration || "10:00"}</div>
-            </div>
-
+            <div style="margin-top:12px;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><h3 style="margin:0;font-size:18px;">${active.title}</h3><span class="badge">${typeLabelMap[active.type] || pack.typeVideo}</span></div><div class="student-meta" style="margin-top:4px;">${pack.refSubjectAr} • ${pack.refSubject} • ${active.duration || "10:00"}</div></div>
             <div class="ref-tools-grid">
-              <button class="ref-tool-btn" type="button" onclick="state.view='quiz';persistSession();render();">
-                <span class="ref-tool-ico">❓</span>
-                <strong>${pack.refQuickQuiz}</strong>
-                <span style="font-size:10px;color:var(--muted);">${pack.refQuickQuizSub}</span>
-              </button>
-              <button class="ref-tool-btn" type="button" onclick="openCourseSummary('${encodeURIComponent(active.title)}','${encodeURIComponent(active.desc || "")}')">
-                <span class="ref-tool-ico">📄</span>
-                <strong>${pack.refSummary}</strong>
-                <span style="font-size:10px;color:var(--muted);">${pack.refSummarySub}</span>
-              </button>
-              <button class="ref-tool-btn" type="button" onclick="openCoursePdf('${active.id}')">
-                <span class="ref-tool-ico">📥</span>
-                <strong>${pack.refPdf}</strong>
-                <span style="font-size:10px;color:var(--muted);">${pack.refPdfSub}</span>
-              </button>
+              <button class="ref-tool-btn" type="button" onclick="state.view='quiz';persistSession();render();"><span class="ref-tool-ico">❓</span><strong>${pack.refQuickQuiz}</strong><span style="font-size:10px;color:var(--muted);">${pack.refQuickQuizSub}</span></button>
+              <button class="ref-tool-btn" type="button" onclick="openCourseSummary('${encodeURIComponent(active.title)}','${encodeURIComponent(active.desc || "")}')"><span class="ref-tool-ico">📄</span><strong>${pack.refSummary}</strong><span style="font-size:10px;color:var(--muted);">${pack.refSummarySub}</span></button>
+              <button class="ref-tool-btn" type="button" onclick="openCoursePdf('${active.id}')"><span class="ref-tool-ico">📥</span><strong>${pack.refPdf}</strong><span style="font-size:10px;color:var(--muted);">${pack.refPdfSub}</span></button>
             </div>
-
             <div class="ref-actions-stack">
               <button class="ref-done-btn ${isDone ? "is-done" : ""}" type="button" onclick="toggleCourseComplete('${active.id}')">${isDone ? pack.refDoneDone : pack.refDoneBtn}</button>
               <button class="ghost" type="button" onclick="nextCourseLesson('${nextCourse?.id || ""}')">${pack.refNextBtn}</button>
             </div>
           </div>
-
-          <div style="display:flex;justify-content:space-between;align-items:center;margin:12px 0 8px;">
-            <h3 style="margin:0;font-size:16px;">${pack.refLessonsList}</h3>
-            <span class="badge">${list.length}</span>
-          </div>
-          ${list.map((c, idx) => {
-            const isCur = String(c.id) === String(active.id);
-            const isDoneItem = Boolean(state.completedCourses[String(c.id)]);
-            const tLbl = typeLabelMap[c.type] || pack.typeVideo;
-            return `<div class="ref-list-item ${isCur ? "active" : ""}" onclick="selectCourseLesson('${c.id}')">
-              <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-                <span class="ref-num-badge">${idx + 1}</span>
-                <div style="min-width:0;">
-                  <div style="font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${c.title}</div>
-                  <div class="student-meta">${c.duration || "10:00"} • ${tLbl} ${isDoneItem ? "• ✓" : ""}</div>
-                </div>
-              </div>
-              <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
-                ${isCur ? `<span class="badge" style="background:var(--red);color:#fff;">${pack.refHereBadge}</span>` : ""}
-                <span class="ref-play-circle">▶</span>
-              </div>
-            </div>`;
-          }).join("")}
+          <div style="display:flex;justify-content:space-between;align-items:center;margin:12px 0 8px;"><h3 style="margin:0;font-size:16px;">${pack.refLessonsList}</h3><span class="badge">${list.length}</span></div>
+          ${list.map((c, idx) => { const isCur = String(c.id) === String(active.id), isDoneItem = Boolean(state.completedCourses[String(c.id)]), tLbl = typeLabelMap[c.type] || pack.typeVideo; return `<div class="ref-list-item ${isCur ? "active" : ""}" onclick="selectCourseLesson('${c.id}')"><div style="display:flex;align-items:center;gap:10px;min-width:0;"><span class="ref-num-badge">${idx + 1}</span><div style="min-width:0;"><div style="font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${c.title}</div><div class="student-meta">${c.duration || "10:00"} • ${tLbl} ${isDoneItem ? "• ✓" : ""}</div></div></div><div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">${isCur ? `<span class="badge" style="background:var(--red);color:#fff;">${pack.refHereBadge}</span>` : ""}<span class="ref-play-circle">▶</span></div></div>`; }).join("")}
         `;
       }
-
-      $("adminCoursesList").innerHTML = all.length
-        ? all.map((c) => `<div class="course-card"><div><span class="badge">${yearLabel(c.year)}</span> <span class="badge">${c.type || "video"}</span><h3 style="margin:6px 0 4px;">${c.title}</h3><p style="margin:0;color:var(--muted);">${c.desc || ""}</p></div><button style="width:auto;padding:7px 12px;font-size:12px;" type="button" onclick="removeCourse('${c.id}')">${pack.deleteBtn}</button></div>`).join("")
-        : `<div class="empty-box">${pack.coursesEmpty}</div>`;
+      $("adminCoursesList").innerHTML = all.length ? all.map((c) => `<div class="course-card"><div><span class="badge">${yearLabel(c.year)}</span> <span class="badge">${c.type || "video"}</span><h3 style="margin:6px 0 4px;">${c.title}</h3><p style="margin:0;color:var(--muted);">${c.desc || ""}</p></div><button style="width:auto;padding:7px 12px;font-size:12px;" type="button" onclick="removeCourse('${c.id}')">${pack.deleteBtn}</button></div>`).join("") : `<div class="empty-box">${pack.coursesEmpty}</div>`;
     }
-
-    window.removeCourse = async function (id) {
-      if (!isAdminSession()) return;
-      const all = await getAllCoursesDB(), target = all.find((c) => String(c.id) === String(id));
-      await deleteCourseDB(id); if (target) appendAuditLog("logCourseDeleted", target.title); renderCoursesViews();
-    };
+    window.removeCourse = async function (id) { if (!isAdminSession()) return; const all = await getAllCoursesDB(), target = all.find((c) => String(c.id) === String(id)); await deleteCourseDB(id); if (target) appendAuditLog("logCourseDeleted", target.title); renderCoursesViews(); };
 
     function loadQuizzes() { try { const p = JSON.parse(localStorage.getItem(QUIZ_STORAGE_KEY) || "[]"); return Array.isArray(p) ? p : []; } catch (_) { return []; } }
     function saveQuizzes(list) { try { localStorage.setItem(QUIZ_STORAGE_KEY, JSON.stringify(list)); } catch (_) {} }
@@ -918,91 +791,34 @@
     function loadGradesMap() { try { const p = JSON.parse(localStorage.getItem(GRADES_STORAGE_KEY) || "{}"); return p && typeof p === "object" ? p : {}; } catch (_) { return {}; } }
     function saveGradesMap(map) { try { localStorage.setItem(GRADES_STORAGE_KEY, JSON.stringify(map)); } catch (_) {} }
     function studentGradeKey(nameAr) { return norm(nameAr || ""); }
-    function renderAdminStudentGrades(nameAr) {
-      const pack = t(), list = (loadGradesMap()[studentGradeKey(nameAr)]) || [];
-      $("adminStudentGradesList").innerHTML = list.length ? list.map((g, i) => `<div class="student-row"><div><strong>${g.subject}</strong><div class="student-meta">${g.dateStr || ""}</div></div><div style="display:flex;align-items:center;gap:6px;"><span class="badge ok">${g.score} / 20</span><button style="width:auto;padding:4px 9px;font-size:11px;" type="button" onclick="deleteStudentGrade('${encodeURIComponent(nameAr)}', ${i})">✕</button></div></div>`).join("") : `<div class="empty-box" style="padding:14px;">${pack.noGrades}</div>`;
-    }
-    window.deleteStudentGrade = function (encodedNameAr, idx) {
-      if (!isAdminSession()) return;
-      const nameAr = decodeURIComponent(encodedNameAr), map = loadGradesMap(), k = studentGradeKey(nameAr);
-      if (Array.isArray(map[k])) { map[k].splice(idx, 1); saveGradesMap(map); }
-      renderAdminStudentGrades(nameAr); renderStudentGrades(); renderAdminAllGrades();
-    };
-    function renderStudentGrades() {
-      const pack = t(), list = (loadGradesMap()[studentGradeKey(state.user?.nameAr || "")]) || [];
-      $("studentGradesContent").innerHTML = list.length ? list.map((g) => `<div class="student-row"><div><strong>${g.subject}</strong><div class="student-meta">${g.dateStr || ""}</div></div><span class="badge ok">${g.score} / 20</span></div>`).join("") : `<div class="empty-box">${pack.noGrades}</div>`;
-    }
-    function renderAdminAllGrades() {
-      const pack = t(), entries = Object.entries(loadGradesMap()).filter(([, list]) => Array.isArray(list) && list.length);
-      $("adminAllGradesList").innerHTML = entries.length ? entries.map(([key, list]) => `<div class="course-card" style="flex-direction:column;align-items:stretch;"><strong>${key}</strong>${list.map((g) => `<div class="student-row" style="margin:4px 0 0;"><span>${g.subject}</span><span class="badge ok">${g.score} / 20</span></div>`).join("")}</div>`).join("") : `<div class="empty-box">${pack.noGrades}</div>`;
-    }
-
-    function renderAdminAccountsByYear() {
-      const pack = t(), all = loadLocalRequests().filter((p) => p.status !== "rejected"), filtered = all.filter((p) => (p.study_year || "1ere") === state.adminAccountsYear);
-      document.querySelectorAll("[data-year-filter]").forEach((b) => b.classList.toggle("active", b.dataset.yearFilter === state.adminAccountsYear));
-      $("adminYearStudentsList").innerHTML = filtered.length ? filtered.map((p, i) => {
-        const pid = String(p.id ?? i), isAccepted = Boolean(p.verified) || Boolean(state.acceptedIds[pid]);
-        return `<div class="student-row"><div><strong>${displayStudentName(p)}</strong><div class="student-meta">${yearLabel(p.study_year)} • ${categoryLabel(p.student_category || "عادي")} • ${isAccepted ? pack.statusAccepted : pack.statusPending}</div></div><button class="ghost" style="width:auto;padding:7px 14px;font-size:12px;" type="button" onclick="openStudentProfileModal('${encodeURIComponent(pid)}')">${pack.profileBtn}</button></div>`;
-      }).join("") : `<div class="empty-box">${pack.noRequests}</div>`;
-    }
+    function renderAdminStudentGrades(nameAr) { const pack = t(), list = (loadGradesMap()[studentGradeKey(nameAr)]) || []; $("adminStudentGradesList").innerHTML = list.length ? list.map((g, i) => `<div class="student-row"><div><strong>${g.subject}</strong><div class="student-meta">${g.dateStr || ""}</div></div><div style="display:flex;align-items:center;gap:6px;"><span class="badge ok">${g.score} / 20</span><button style="width:auto;padding:4px 9px;font-size:11px;" type="button" onclick="deleteStudentGrade('${encodeURIComponent(nameAr)}', ${i})">✕</button></div></div>`).join("") : `<div class="empty-box" style="padding:14px;">${pack.noGrades}</div>`; }
+    window.deleteStudentGrade = function (encodedNameAr, idx) { if (!isAdminSession()) return; const nameAr = decodeURIComponent(encodedNameAr), map = loadGradesMap(), k = studentGradeKey(nameAr); if (Array.isArray(map[k])) { map[k].splice(idx, 1); saveGradesMap(map); } renderAdminStudentGrades(nameAr); renderStudentGrades(); renderAdminAllGrades(); };
+    function renderStudentGrades() { const pack = t(), list = (loadGradesMap()[studentGradeKey(state.user?.nameAr || "")]) || []; $("studentGradesContent").innerHTML = list.length ? list.map((g) => `<div class="student-row"><div><strong>${g.subject}</strong><div class="student-meta">${g.dateStr || ""}</div></div><span class="badge ok">${g.score} / 20</span></div>`).join("") : `<div class="empty-box">${pack.noGrades}</div>`; }
+    function renderAdminAllGrades() { const pack = t(), entries = Object.entries(loadGradesMap()).filter(([, list]) => Array.isArray(list) && list.length); $("adminAllGradesList").innerHTML = entries.length ? entries.map(([key, list]) => `<div class="course-card" style="flex-direction:column;align-items:stretch;"><strong>${key}</strong>${list.map((g) => `<div class="student-row" style="margin:4px 0 0;"><span>${g.subject}</span><span class="badge ok">${g.score} / 20</span></div>`).join("")}</div>`).join("") : `<div class="empty-box">${pack.noGrades}</div>`; }
+    function renderAdminAccountsByYear() { const pack = t(), all = loadLocalRequests().filter((p) => p.status !== "rejected"), filtered = all.filter((p) => (p.study_year || "1ere") === state.adminAccountsYear); document.querySelectorAll("[data-year-filter]").forEach((b) => b.classList.toggle("active", b.dataset.yearFilter === state.adminAccountsYear)); $("adminYearStudentsList").innerHTML = filtered.length ? filtered.map((p, i) => { const pid = String(p.id ?? i), isAccepted = Boolean(p.verified) || Boolean(state.acceptedIds[pid]); return `<div class="student-row"><div><strong>${displayStudentName(p)}</strong><div class="student-meta">${yearLabel(p.study_year)} • ${categoryLabel(p.student_category || "عادي")} • ${isAccepted ? pack.statusAccepted : pack.statusPending}</div></div><button class="ghost" style="width:auto;padding:7px 14px;font-size:12px;" type="button" onclick="openStudentProfileModal('${encodeURIComponent(pid)}')">${pack.profileBtn}</button></div>`; }).join("") : `<div class="empty-box">${pack.noRequests}</div>`; }
 
     function triggerIconSwap(el) { if (!el) return; el.classList.remove("icon-swap"); void el.offsetWidth; el.classList.add("icon-swap"); setTimeout(() => el.classList.remove("icon-swap"), 480); }
     const modalTimers = new WeakMap();
     function openModal(el) { if (!el) return; if (modalTimers.has(el)) { clearTimeout(modalTimers.get(el)); modalTimers.delete(el); } el.classList.remove("closing", "hidden"); }
-    function closeModal(el) {
-      if (!el || el.classList.contains("hidden") || el.classList.contains("closing")) return;
-      el.classList.add("closing");
-      const timer = setTimeout(() => { el.classList.add("hidden"); el.classList.remove("closing"); modalTimers.delete(el); }, 240);
-      modalTimers.set(el, timer);
-    }
+    function closeModal(el) { if (!el || el.classList.contains("hidden") || el.classList.contains("closing")) return; el.classList.add("closing"); const timer = setTimeout(() => { el.classList.add("hidden"); el.classList.remove("closing"); modalTimers.delete(el); }, 240); modalTimers.set(el, timer); }
     let drawerTimer = null;
-    function openDrawer() {
-      syncRoleVisibility(); renderAuditLog();
-      if (drawerTimer) { clearTimeout(drawerTimer); drawerTimer = null; }
-      $("drawerBackdrop").classList.remove("closing", "hidden"); $("sideDrawer").classList.add("open"); $("btnMenu").classList.add("is-open"); triggerIconSwap($("btnMenu"));
-    }
-    function closeDrawer() {
-      $("sideDrawer").classList.remove("open"); $("btnMenu").classList.remove("is-open");
-      if (!$("drawerBackdrop").classList.contains("hidden")) {
-        $("drawerBackdrop").classList.add("closing");
-        drawerTimer = setTimeout(() => { $("drawerBackdrop").classList.add("hidden"); $("drawerBackdrop").classList.remove("closing"); drawerTimer = null; }, 240);
-      }
-    }
+    function openDrawer() { syncRoleVisibility(); renderAuditLog(); if (drawerTimer) { clearTimeout(drawerTimer); drawerTimer = null; } $("drawerBackdrop").classList.remove("closing", "hidden"); $("sideDrawer").classList.add("open"); $("btnMenu").classList.add("is-open"); triggerIconSwap($("btnMenu")); }
+    function closeDrawer() { $("sideDrawer").classList.remove("open"); $("btnMenu").classList.remove("is-open"); if (!$("drawerBackdrop").classList.contains("hidden")) { $("drawerBackdrop").classList.add("closing"); drawerTimer = setTimeout(() => { $("drawerBackdrop").classList.add("hidden"); $("drawerBackdrop").classList.remove("closing"); drawerTimer = null; }, 240); } }
 
     function renderHubModals() {
       const pack = t(), gmailHref = CONTACT_CONFIG.gmail ? `mailto:${CONTACT_CONFIG.gmail}` : "", waDigits = (CONTACT_CONFIG.whatsapp || "").replace(/[^\d]/g, ""), waHref = waDigits ? `https://wa.me/${waDigits}` : "", phoneHref = CONTACT_CONFIG.phone ? `tel:${CONTACT_CONFIG.phone}` : "";
-      $("contactHubList").innerHTML = [
-        { icon: "✉️", label: pack.contactGmail, href: gmailHref, meta: CONTACT_CONFIG.gmail || pack.notConfigured },
-        { icon: "💬", label: pack.contactWhatsapp, href: waHref, meta: CONTACT_CONFIG.whatsapp || pack.notConfigured },
-        { icon: "📞", label: pack.contactPhone, href: phoneHref, meta: CONTACT_CONFIG.phone || pack.notConfigured }
-      ].map((it) => it.href ? `<a class="hub-card" href="${it.href}" target="_blank" rel="noopener"><div><strong>${it.icon} ${it.label}</strong><div class="student-meta">${it.meta}</div></div><span class="badge">${pack.openAction}</span></a>` : `<div class="hub-card disabled"><div><strong>${it.icon} ${it.label}</strong><div class="student-meta">${it.meta}</div></div><span class="badge">${pack.notConfigured}</span></div>`).join("");
+      $("contactHubList").innerHTML = [{ icon: "✉️", label: pack.contactGmail, href: gmailHref, meta: CONTACT_CONFIG.gmail || pack.notConfigured }, { icon: "💬", label: pack.contactWhatsapp, href: waHref, meta: CONTACT_CONFIG.whatsapp || pack.notConfigured }, { icon: "📞", label: pack.contactPhone, href: phoneHref, meta: CONTACT_CONFIG.phone || pack.notConfigured }].map((it) => it.href ? `<a class="hub-card" href="${it.href}" target="_blank" rel="noopener"><div><strong>${it.icon} ${it.label}</strong><div class="student-meta">${it.meta}</div></div><span class="badge">${pack.openAction}</span></a>` : `<div class="hub-card disabled"><div><strong>${it.icon} ${it.label}</strong><div class="student-meta">${it.meta}</div></div><span class="badge">${pack.notConfigured}</span></div>`).join("");
       const accLabelMap = { gmail: pack.accGmail, facebook: pack.accFacebook, instagram: pack.accInstagram, youtube: pack.accYoutube };
-      $("accountsHubList").innerHTML = SOCIAL_ACCOUNTS.map((acc) => {
-        const lbl = accLabelMap[acc.id] || acc.id;
-        return acc.url ? `<a class="hub-card" href="${acc.url}" target="_blank" rel="noopener"><div><strong>${acc.icon} ${lbl}</strong><div class="student-meta">${acc.url}</div></div><span class="badge">${pack.openAction}</span></a>` : `<div class="hub-card disabled"><div><strong>${acc.icon} ${lbl}</strong><div class="student-meta">${acc.notConfigured}</div></div><span class="badge">${pack.notConfigured}</span></div>`;
-      }).join("");
+      $("accountsHubList").innerHTML = SOCIAL_ACCOUNTS.map((acc) => { const lbl = accLabelMap[acc.id] || acc.id; return acc.url ? `<a class="hub-card" href="${acc.url}" target="_blank" rel="noopener"><div><strong>${acc.icon} ${lbl}</strong><div class="student-meta">${acc.url}</div></div><span class="badge">${pack.openAction}</span></a>` : `<div class="hub-card disabled"><div><strong>${acc.icon} ${lbl}</strong><div class="student-meta">${acc.notConfigured}</div></div><span class="badge">${pack.notConfigured}</span></div>`; }).join("");
     }
 
     function persistSession() { try { localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({ user: state.user, pending: state.pending, year: state.year, category: state.category, view: state.view, adminSection: state.adminSection })); } catch (_) {} }
-    function syncRoleVisibility() {
-      const loggedIn = isLoggedIn(), admin = isAdminSession(), student = isStudentSession();
-      $("btnNotifications").classList.toggle("hidden", !loggedIn); if (!loggedIn) $("notifPopover").classList.add("hidden");
-      $("drawerVerificationItem").classList.toggle("hidden", !admin); $("drawerAuditLogItem").classList.toggle("hidden", !admin);
-      $("drawerSettingsItem").classList.toggle("hidden", !student); $("drawerFavoritesItem").classList.toggle("hidden", !student); $("drawerCmdItem").classList.toggle("hidden", !student);
-    }
+    function syncRoleVisibility() { const loggedIn = isLoggedIn(), admin = isAdminSession(), student = isStudentSession(); $("btnNotifications").classList.toggle("hidden", !loggedIn); if (!loggedIn) $("notifPopover").classList.add("hidden"); $("drawerVerificationItem").classList.toggle("hidden", !admin); $("drawerAuditLogItem").classList.toggle("hidden", !admin); $("drawerSettingsItem").classList.toggle("hidden", !student); $("drawerFavoritesItem").classList.toggle("hidden", !student); $("drawerCmdItem").classList.toggle("hidden", !student); }
 
     function loadAuditLogs() { try { const p = JSON.parse(localStorage.getItem(AUDIT_LOG_STORAGE_KEY) || "[]"); return Array.isArray(p) ? p : []; } catch (_) { return []; } }
     function saveAuditLogs(list) { try { localStorage.setItem(AUDIT_LOG_STORAGE_KEY, JSON.stringify(list.slice(0, 200))); } catch (_) {} }
-    function appendAuditLog(templateKey, name = "") {
-      const actor = state.user?.name || "Admin", now = new Date(), logs = loadAuditLogs();
-      logs.unshift({ id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, key: templateKey, name, actor, dateStr: now.toLocaleDateString(), timeStr: now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }) });
-      saveAuditLogs(logs); renderAuditLog();
-    }
-    function renderAuditLog() {
-      const pack = t(), logs = loadAuditLogs();
-      $("auditLogBadge").textContent = String(logs.length);
-      $("auditLogList").innerHTML = logs.length ? logs.map((entry) => `<div class="student-row"><div><strong>${(pack[entry.key] || entry.key).replace("{name}", entry.name || "")}</strong><div class="student-meta">${entry.actor} • ${entry.dateStr} • ${entry.timeStr}</div></div><span class="badge">${entry.timeStr}</span></div>`).join("") : `<div class="empty-box">${pack.noAuditLogs}</div>`;
-    }
+    function appendAuditLog(templateKey, name = "") { const actor = state.user?.name || "Admin", now = new Date(), logs = loadAuditLogs(); logs.unshift({ id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, key: templateKey, name, actor, dateStr: now.toLocaleDateString(), timeStr: now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }) }); saveAuditLogs(logs); renderAuditLog(); }
+    function renderAuditLog() { const pack = t(), logs = loadAuditLogs(); $("auditLogBadge").textContent = String(logs.length); $("auditLogList").innerHTML = logs.length ? logs.map((entry) => `<div class="student-row"><div><strong>${(pack[entry.key] || entry.key).replace("{name}", entry.name || "")}</strong><div class="student-meta">${entry.actor} • ${entry.dateStr} • ${entry.timeStr}</div></div><span class="badge">${entry.timeStr}</span></div>`).join("") : `<div class="empty-box">${pack.noAuditLogs}</div>`; }
 
     function loadNotifications(channel = activeNotifChannel()) { const key = channel === "admin" ? ADMIN_NOTIF_STORAGE_KEY : STUDENT_NOTIF_STORAGE_KEY; try { const p = JSON.parse(localStorage.getItem(key) || "[]"); return Array.isArray(p) ? p : []; } catch (_) { return []; } }
     function saveNotifications(items, channel = activeNotifChannel()) { const key = channel === "admin" ? ADMIN_NOTIF_STORAGE_KEY : STUDENT_NOTIF_STORAGE_KEY; try { localStorage.setItem(key, JSON.stringify(items.slice(0, 100))); } catch (_) {} }
@@ -1012,39 +828,18 @@
       const badge = $("notifBadge"); badge.textContent = unreadCount > 99 ? "99+" : String(unreadCount); badge.classList.toggle("hidden", unreadCount === 0);
       $("notifTitleText").innerHTML = `${channel === "admin" ? pack.notifAdmin : pack.notifStudent} (<span id="notifCounterText">${unreadCount}</span>)`;
       $("notifTableBody").innerHTML = items.length ? items.map((n, idx) => `<tr class="${n.read ? "" : "unread"}" data-notif-id="${n.id}" data-request-id="${n.requestId || ""}" style="cursor:pointer;"><td>${idx + 1}</td><td><div>${n.title || ""}</div><div style="font-size:11px;color:var(--muted);">${n.body || ""}</div></td><td style="white-space:nowrap;font-size:11px;color:var(--muted);">${new Date(n.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</td></tr>`).join("") : `<tr><td colspan="3" style="text-align:center;color:var(--muted);padding:14px;">${pack.noNotifs}</td></tr>`;
-      $("notifTableBody").querySelectorAll("tr[data-notif-id]").forEach((tr) => {
-        tr.addEventListener("click", async () => {
-          const id = tr.getAttribute("data-notif-id"), requestId = tr.getAttribute("data-request-id") || "", ch = activeNotifChannel();
-          saveNotifications(loadNotifications(ch).map((n) => n.id === id ? { ...n, read: true } : n), ch); renderNotifications(); $("notifPopover").classList.add("hidden");
-          if (ch === "admin" && isAdminSession()) { state.adminSection = "verification"; state.focusedRequestId = requestId; persistSession(); render(); await loadAdminRequests(); }
-        });
-      });
+      $("notifTableBody").querySelectorAll("tr[data-notif-id]").forEach((tr) => { tr.addEventListener("click", async () => { const id = tr.getAttribute("data-notif-id"), requestId = tr.getAttribute("data-request-id") || "", ch = activeNotifChannel(); saveNotifications(loadNotifications(ch).map((n) => n.id === id ? { ...n, read: true } : n), ch); renderNotifications(); $("notifPopover").classList.add("hidden"); if (ch === "admin" && isAdminSession()) { state.adminSection = "verification"; state.focusedRequestId = requestId; persistSession(); render(); await loadAdminRequests(); } }); });
     }
-    function pushNotification(channel, title, body, requestId = "") {
-      const target = channel === "admin" ? "admin" : "student", items = loadNotifications(target);
-      items.unshift({ id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, title, body, requestId, read: false, createdAt: new Date().toISOString() });
-      saveNotifications(items, target); renderNotifications(); if (target === "admin") appendAuditLog("logNotifSent", body || title);
-    }
+    function pushNotification(channel, title, body, requestId = "") { const target = channel === "admin" ? "admin" : "student", items = loadNotifications(target); items.unshift({ id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, title, body, requestId, read: false, createdAt: new Date().toISOString() }); saveNotifications(items, target); renderNotifications(); if (target === "admin") appendAuditLog("logNotifSent", body || title); }
 
     function loadLocalRequests() { try { const p = JSON.parse(localStorage.getItem(LOCAL_REQUESTS_KEY) || "[]"); return Array.isArray(p) ? p : []; } catch (_) { return []; } }
     function saveLocalRequests(list) { try { localStorage.setItem(LOCAL_REQUESTS_KEY, JSON.stringify(list)); } catch (_) {} }
     function updatePendingVerifyBadge(list) { $("pendingVerifyBadge").textContent = String((list || []).filter((p) => !p.verified && p.status !== "rejected").length); }
-
-    function subscribeRealtimeNotifications() {
-      if (!sb || typeof sb.channel !== "function") return;
-      try {
-        sb.channel("profiles-notif-bell")
-          .on("postgres_changes", { event: "INSERT", schema: "public", table: "profiles" }, (payload) => { const rec = payload?.new || {}; pushNotification("admin", t().notifAdmin, `${rec.full_name_ar || rec.full_name_fr || "—"} (${rec.study_year || "1ere"})`, String(rec.id || "")); if (isAdminSession()) loadAdminRequests(true); })
-          .on("postgres_changes", { event: "UPDATE", schema: "public", table: "profiles" }, (payload) => { const rec = payload?.new || {}; if (isAdminSession()) loadAdminRequests(true); if (state.pending && norm(rec.full_name_ar) === norm(state.pending.nameAr) && rec.verified) pushNotification("student", t().statusAccepted, rec.full_name_ar || "", String(rec.id || "")); }).subscribe();
-      } catch (_) {}
-    }
+    function subscribeRealtimeNotifications() { if (!sb || typeof sb.channel !== "function") return; try { sb.channel("profiles-notif-bell").on("postgres_changes", { event: "INSERT", schema: "public", table: "profiles" }, (payload) => { const rec = payload?.new || {}; pushNotification("admin", t().notifAdmin, `${rec.full_name_ar || rec.full_name_fr || "—"} (${rec.study_year || "1ere"})`, String(rec.id || "")); if (isAdminSession()) loadAdminRequests(true); }).on("postgres_changes", { event: "UPDATE", schema: "public", table: "profiles" }, (payload) => { const rec = payload?.new || {}; if (isAdminSession()) loadAdminRequests(true); if (state.pending && norm(rec.full_name_ar) === norm(state.pending.nameAr) && rec.verified) pushNotification("student", t().statusAccepted, rec.full_name_ar || "", String(rec.id || "")); }).subscribe(); } catch (_) {} }
     function startAdminPolling() { if (state.pollTimer) clearInterval(state.pollTimer); state.pollTimer = setInterval(() => { if (isAdminSession() && document.visibilityState === "visible") loadAdminRequests(true); }, 8000); }
     function applyPoster() { $("bgPoster").style.setProperty("--bg-poster-url", `url("${encodeURI(BG_IMAGE_URL)}")`); }
     function setMsg(el, text, type = "ok") { el.textContent = text; el.className = `status show ${type}`; }
-    function applyTheme(theme) {
-      const next = theme === "dark" ? "dark" : "light"; state.theme = next; document.documentElement.setAttribute("data-theme", next);
-      $("iconMoon").classList.toggle("hidden", next === "dark"); $("iconSun").classList.toggle("hidden", next !== "dark"); triggerIconSwap($("btnTheme")); try { localStorage.setItem("agodent_theme", next); } catch (_) {}
-    }
+    function applyTheme(theme) { const next = theme === "dark" ? "dark" : "light"; state.theme = next; document.documentElement.setAttribute("data-theme", next); $("iconMoon").classList.toggle("hidden", next === "dark"); $("iconSun").classList.toggle("hidden", next !== "dark"); triggerIconSwap($("btnTheme")); try { localStorage.setItem("agodent_theme", next); } catch (_) {} }
     function populateSelects() {
       const pack = t(), fill = (sel, map, currentVal) => { if (!sel) return; sel.innerHTML = Object.entries(map).map(([k, v]) => `<option value="${k}">${v}</option>`).join(""); if (currentVal && map[currentVal]) sel.value = currentVal; };
       fill($("inpYear"), pack.years, state.year); fill($("inpCourseYear"), pack.years, $("inpCourseYear")?.value || "1ere"); fill($("inpQuizYear"), pack.years, $("inpQuizYear")?.value || "1ere");
@@ -1053,16 +848,26 @@
       if ($("inpQuizType")) { const curQ = $("inpQuizType").value || "quiz"; $("inpQuizType").innerHTML = `<option value="quiz">${pack.quizTypeQuiz}</option><option value="exam">${pack.quizTypeExam}</option><option value="exercise">${pack.quizTypeExercise}</option>`; $("inpQuizType").value = curQ; }
       if ($("inpCourseType")) { const curC = $("inpCourseType").value || "video"; $("inpCourseType").innerHTML = `<option value="video">${pack.typeVideo}</option><option value="youtube">${pack.typeYoutube}</option><option value="pdf">${pack.typePdf}</option><option value="image">${pack.typeImage}</option>`; $("inpCourseType").value = curC; }
     }
+
     function syncAuthUI() {
       const pack = t(), isAdmin = state.role === "admin";
       $("roleStudent").classList.toggle("active", !isAdmin); $("roleAdmin").classList.toggle("active", isAdmin); $("studentModeChips").classList.toggle("hidden", isAdmin);
-      const hasAccount = Boolean(state.account?.nameAr); $("returningBox").classList.toggle("hidden", isAdmin || !hasAccount);
-      if (hasAccount) { $("returningName").textContent = displayStudentName({ full_name_ar: state.account.nameAr, full_name_fr: state.account.nameFr }); $("returningSub").textContent = state.account.verified ? pack.statusAccepted : pack.statusPending; }
-      const hasAdminPasskey = Boolean(state.adminPasskeyId) && Boolean(state.adminAccount); $("returningAdminBox").classList.toggle("hidden", !isAdmin || !hasAdminPasskey);
+
+      // صندوق البصمة للطالب ظاهر دائماً في وضع الطالب بحال الإداري
+      const hasAccount = Boolean(state.account?.nameAr);
+      $("returningStudentBioBox").classList.toggle("hidden", isAdmin);
+      $("btnSwitchNewAccount").classList.toggle("hidden", !hasAccount);
+      $("returningStudentName").textContent = hasAccount ? displayStudentName({ full_name_ar: state.account.nameAr, full_name_fr: state.account.nameFr }) : pack.studentBioTitle;
+      $("returningStudentSub").textContent = hasAccount ? (state.account.verified ? pack.statusAccepted : pack.statusPending) : pack.studentBioSub;
+
+      const hasAdminPasskey = Boolean(state.adminPasskeyId) && Boolean(state.adminAccount);
+      $("returningAdminBox").classList.toggle("hidden", !isAdmin || !hasAdminPasskey);
       if (hasAdminPasskey) $("returningAdminName").textContent = state.adminAccount.name || pack.roleAdmin;
+
       if (isAdmin) { $("fieldNameFr").classList.add("hidden"); $("fieldYear").classList.add("hidden"); $("inpNameFr").required = false; $("lblNameAr").textContent = pack.roleAdmin; $("lblCode").textContent = pack.lblCode; $("authHeading").textContent = pack.roleAdmin; $("authDesc").textContent = pack.adminSavedSub; $("btnAuthSubmit").textContent = pack.roleAdmin; }
       else { const isSignup = state.mode === "signup"; $("tabSignup").classList.toggle("active", isSignup); $("tabLogin").classList.toggle("active", !isSignup); $("fieldNameFr").classList.toggle("hidden", !isSignup); $("fieldYear").classList.toggle("hidden", !isSignup); $("inpNameFr").required = isSignup; $("lblNameAr").textContent = pack.lblNameAr; $("lblNameFr").textContent = pack.lblNameFr; $("lblCode").textContent = pack.lblCode; $("authHeading").textContent = isSignup ? pack.signup : pack.login; $("authDesc").textContent = pack.roleStudent; $("btnAuthSubmit").textContent = isSignup ? pack.signup : pack.login; }
     }
+
     function applyLang(lang) {
       const next = ["ar", "fr", "de", "en"].includes(lang) ? lang : "ar"; state.lang = next; const pack = I18N[next];
       document.documentElement.lang = next; document.documentElement.dir = pack.dir; $("langBadge").textContent = pack.badge;
@@ -1079,6 +884,7 @@
       if (cred?.id) { if (targetRole === "admin") { state.adminPasskeyId = cred.id; try { localStorage.setItem(ADMIN_PASSKEY_KEY, cred.id); } catch (_) {} } else { state.passkeyId = cred.id; try { localStorage.setItem("agodent_passkey_id", cred.id); } catch (_) {} } return true; }
       return false;
     }
+
     async function loginWithPasskey(preferredRole = null) {
       const targetRole = preferredRole || state.role;
       if (!window.PublicKeyCredential || !navigator.credentials?.get) return setMsg($("authMsg"), "Passkey unavailable", "warn");
@@ -1088,94 +894,21 @@
         await navigator.credentials.get({ publicKey: { challenge: crypto.getRandomValues(new Uint8Array(16)), allowCredentials: [{ type: "public-key", id: raw, transports: ["internal"] }], userVerification: "required" } });
         state.user = { name: state.adminAccount.name || "Admin", role: "admin" }; state.pending = null; persistSession(); appendAuditLog("logAdminLogin", state.user.name); return render();
       }
-      if (!state.passkeyId || !state.account) return setMsg($("authMsg"), "Passkey not enrolled", "warn");
+      if (!state.passkeyId || !state.account) {
+        return setMsg($("authMsg"), `${t().studentBioSub} — ${t().enableBioBtn}`, "warn");
+      }
       const raw = Uint8Array.from(atob(state.passkeyId.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
       await navigator.credentials.get({ publicKey: { challenge: crypto.getRandomValues(new Uint8Array(16)), allowCredentials: [{ type: "public-key", id: raw, transports: ["internal"] }], userVerification: "required" } });
       if (!state.account.verified) { state.pending = { ...state.account }; state.user = null; persistSession(); return render(); }
       state.user = { ...state.account, role: "student" }; state.pending = null; state.year = state.account.year || "1ere"; state.category = state.account.category || "عادي"; persistSession(); render();
     }
 
-    async function syncRequestToSupabase(recordObj) {
-      if (!sb) return { ok: false };
-      const baseRow = { full_name: recordObj.full_name, full_name_ar: recordObj.full_name_ar, full_name_fr: recordObj.full_name_fr, study_year: recordObj.study_year, role: "student", verified: Boolean(recordObj.verified) };
-      let res = await sb.from("profiles").upsert(baseRow, { onConflict: "full_name" }).select().maybeSingle();
-      if (!res.error) return { ok: true, data: res.data };
-      const existing = await sb.from("profiles").select("id").eq("full_name_ar", recordObj.full_name_ar).maybeSingle();
-      if (existing.data?.id) { res = await sb.from("profiles").update({ verified: baseRow.verified, study_year: baseRow.study_year, full_name_fr: baseRow.full_name_fr }).eq("id", existing.data.id).select().maybeSingle(); if (!res.error) return { ok: true, data: res.data }; }
-      else { res = await sb.from("profiles").insert(baseRow).select().maybeSingle(); if (!res.error) return { ok: true, data: res.data }; }
-      return { ok: false };
-    }
-    async function notifyAdminRequest(payload) {
-      const localList = loadLocalRequests(), existingIdx = localList.findIndex((x) => norm(x.full_name_ar) === norm(payload.nameAr));
-      let reqId = existingIdx >= 0 ? localList[existingIdx].id : `local-${norm(payload.nameAr) || Date.now()}`;
-      const recordObj = { id: reqId, full_name: `${payload.nameAr} (${payload.nameFr})`, full_name_ar: payload.nameAr, full_name_fr: payload.nameFr, study_year: payload.year, student_category: payload.category || "عادي", code: payload.code, role: "student", verified: false, status: "pending", created_at: new Date().toISOString() };
-      const sync = await syncRequestToSupabase(recordObj); if (sync.ok && sync.data?.id) { reqId = String(sync.data.id); recordObj.id = reqId; }
-      if (existingIdx >= 0) localList[existingIdx] = recordObj; else localList.unshift(recordObj);
-      saveLocalRequests(localList); updatePendingVerifyBadge(localList);
-      pushNotification("admin", t().notifAdmin, `${payload.nameAr} (${payload.nameFr})`, String(reqId)); pushNotification("student", t().statusPending, payload.nameAr, String(reqId));
-    }
-
-    function renderAdminList(rows) {
-      const pack = t(), visibleRows = (rows || []).filter((p) => p.status !== "rejected");
-      state.adminProfiles = visibleRows; updatePendingVerifyBadge(visibleRows);
-      $("adminList").innerHTML = visibleRows.map((p, i) => {
-        const pid = String(p.id ?? i), isAccepted = Boolean(p.verified) || Boolean(state.acceptedIds[pid]), isDecided = isAccepted || Boolean(state.decidedIds[pid]);
-        const isFocused = state.focusedRequestId && String(p.id) === state.focusedRequestId, category = p.student_category || "عادي";
-        return `<div class="student-row ${isFocused ? "focused" : ""}" style="flex-direction:column;align-items:stretch;gap:8px;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><div><strong>${displayStudentName(p)}</strong><div class="student-meta">${pack.selectedYear}: ${yearLabel(p.study_year)} • ${pack.lblCategory}: ${categoryLabel(category)} • ${isAccepted ? pack.statusAccepted : pack.statusPending}</div></div>${!isDecided ? `<div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="navy" style="width:auto;padding:7px 12px;font-size:12px;" onclick="setStudentApproval('${encodeURIComponent(pid)}', 'accepted')">${pack.acceptBtn}</button><button style="width:auto;padding:7px 12px;font-size:12px;" onclick="setStudentApproval('${encodeURIComponent(pid)}', 'rejected')">${pack.rejectBtn}</button></div>` : ""}</div>${isAccepted ? `<div style="border-top:1px dashed var(--border);padding-top:8px;display:flex;gap:8px;flex-wrap:wrap;"><button class="ghost" style="width:auto;padding:7px 14px;font-size:12px;" onclick="openStudentProfileModal('${encodeURIComponent(pid)}')">${pack.profileBtn}</button></div>` : ""}</div>`;
-      }).join("") || `<div class="empty-box">${pack.noRequests}</div>`;
-    }
-
-    async function loadAdminRequests(silent = false) {
-      let rows = loadLocalRequests().filter((p) => p.status !== "rejected");
-      if (sb) {
-        try {
-          const { data, error } = await sb.from("profiles").select("*").order("created_at", { ascending: false });
-          if (error) { if (!silent) setMsg($("adminMsg"), error.message, "err"); }
-          else if (Array.isArray(data)) {
-            const allLocal = loadLocalRequests(), merged = data.map((remote) => {
-              const localMatch = allLocal.find((lr) => String(lr.id) === String(remote.id) || norm(lr.full_name_ar) === norm(remote.full_name_ar));
-              return { ...remote, student_category: localMatch?.student_category || remote.student_category || "عادي", status: remote.verified ? "accepted" : (localMatch?.status === "rejected" ? "rejected" : "pending") };
-            });
-            allLocal.forEach((lr) => { if (!merged.some((r) => String(r.id) === String(lr.id) || norm(r.full_name_ar) === norm(lr.full_name_ar))) merged.push(lr); });
-            saveLocalRequests(merged); rows = merged.filter((p) => p.status !== "rejected");
-          }
-        } catch (_) {}
-      }
-      renderAdminList(rows); renderAdminAccountsByYear();
-    }
-
-    window.setStudentApproval = async function (encodedId, decision) {
-      if (!isAdminSession()) return;
-      const id = decodeURIComponent(encodedId), target = state.adminProfiles.find((p, i) => String(p.id ?? i) === id);
-      if (!target) return;
-      const studentName = displayStudentName(target), allLocal = loadLocalRequests();
-      if (decision === "rejected") {
-        saveLocalRequests(allLocal.filter((x) => String(x.id) !== String(target.id) && norm(x.full_name_ar) !== norm(target.full_name_ar)));
-        if (sb && !String(target.id || "").startsWith("local-")) { try { await sb.from("profiles").delete().eq("id", target.id); } catch (_) {} }
-        state.adminProfiles = state.adminProfiles.filter((p, i) => String(p.id ?? i) !== id);
-        pushNotification("student", t().statusRejected, studentName, String(target.id || "")); appendAuditLog("logRejected", studentName);
-        setMsg($("adminMsg"), t().statusRejected, "warn"); renderAdminList(state.adminProfiles); renderAdminAccountsByYear(); return;
-      }
-      state.decidedIds[id] = true; state.acceptedIds[id] = true;
-      const idx = allLocal.findIndex((x) => String(x.id) === String(target.id) || norm(x.full_name_ar) === norm(target.full_name_ar));
-      if (idx >= 0) { allLocal[idx].verified = true; allLocal[idx].status = "accepted"; saveLocalRequests(allLocal); }
-      if (state.account && norm(state.account.nameAr) === norm(target.full_name_ar)) { state.account.verified = true; try { localStorage.setItem("agodent_account", JSON.stringify(state.account)); } catch (_) {} }
-      if (sb && !String(target.id || "").startsWith("local-")) { try { await sb.from("profiles").update({ verified: true }).eq("id", target.id); } catch (_) {} }
-      target.verified = true; target.status = "accepted";
-      pushNotification("student", t().statusAccepted, studentName, String(target.id || "")); appendAuditLog("logAccepted", studentName);
-      setMsg($("adminMsg"), t().statusAccepted, "ok"); renderAdminList(state.adminProfiles); renderAdminAccountsByYear();
-    };
-
-    window.openStudentProfileModal = function (encodedId) {
-      if (!isAdminSession()) return;
-      const id = decodeURIComponent(encodedId), pool = state.adminProfiles.length ? state.adminProfiles : loadLocalRequests().filter((p) => p.status !== "rejected"), target = pool.find((p, i) => String(p.id ?? i) === id);
-      if (!target) return;
-      const status = target.verified || state.acceptedIds[id] ? "accepted" : "pending", category = target.student_category || "عادي", pack = t();
-      $("editProfileId").value = String(target.id ?? id); $("editNameAr").value = target.full_name_ar || target.full_name || ""; $("editNameFr").value = target.full_name_fr || "";
-      populateSelects(); $("editYear").value = target.study_year || "1ere"; $("editCategory").value = category; $("editStatus").value = status;
-      $("profileSummaryBox").innerHTML = `<div><strong>${pack.lblNameAr}:</strong> ${target.full_name_ar || "—"}</div><div><strong>${pack.lblNameFr}:</strong> ${target.full_name_fr || "—"}</div><div><strong>${pack.selectedYear}:</strong> ${yearLabel(target.study_year)}</div><div><strong>${pack.lblCategory}:</strong> ${categoryLabel(category)}</div><div><strong>${pack.lblStatus}:</strong> ${status === "accepted" ? pack.statusAccepted : pack.statusPending}</div>`;
-      $("editProfileMsg").className = "status"; renderAdminStudentGrades(target.full_name_ar || target.full_name || ""); openModal($("studentProfileModal"));
-    };
+    async function syncRequestToSupabase(recordObj) { if (!sb) return { ok: false }; const baseRow = { full_name: recordObj.full_name, full_name_ar: recordObj.full_name_ar, full_name_fr: recordObj.full_name_fr, study_year: recordObj.study_year, role: "student", verified: Boolean(recordObj.verified) }; let res = await sb.from("profiles").upsert(baseRow, { onConflict: "full_name" }).select().maybeSingle(); if (!res.error) return { ok: true, data: res.data }; return { ok: false }; }
+    async function notifyAdminRequest(payload) { const localList = loadLocalRequests(), existingIdx = localList.findIndex((x) => norm(x.full_name_ar) === norm(payload.nameAr)); let reqId = existingIdx >= 0 ? localList[existingIdx].id : `local-${norm(payload.nameAr) || Date.now()}`; const recordObj = { id: reqId, full_name: `${payload.nameAr} (${payload.nameFr})`, full_name_ar: payload.nameAr, full_name_fr: payload.nameFr, study_year: payload.year, student_category: payload.category || "عادي", code: payload.code, role: "student", verified: false, status: "pending", created_at: new Date().toISOString() }; const sync = await syncRequestToSupabase(recordObj); if (sync.ok && sync.data?.id) { reqId = String(sync.data.id); recordObj.id = reqId; } if (existingIdx >= 0) localList[existingIdx] = recordObj; else localList.unshift(recordObj); saveLocalRequests(localList); updatePendingVerifyBadge(localList); pushNotification("admin", t().notifAdmin, `${payload.nameAr} (${payload.nameFr})`, String(reqId)); pushNotification("student", t().statusPending, payload.nameAr, String(reqId)); }
+    function renderAdminList(rows) { const pack = t(), visibleRows = (rows || []).filter((p) => p.status !== "rejected"); state.adminProfiles = visibleRows; updatePendingVerifyBadge(visibleRows); $("adminList").innerHTML = visibleRows.map((p, i) => { const pid = String(p.id ?? i), isAccepted = Boolean(p.verified) || Boolean(state.acceptedIds[pid]), isDecided = isAccepted || Boolean(state.decidedIds[pid]); const isFocused = state.focusedRequestId && String(p.id) === state.focusedRequestId, category = p.student_category || "عادي"; return `<div class="student-row ${isFocused ? "focused" : ""}" style="flex-direction:column;align-items:stretch;gap:8px;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><div><strong>${displayStudentName(p)}</strong><div class="student-meta">${pack.selectedYear}: ${yearLabel(p.study_year)} • ${pack.lblCategory}: ${categoryLabel(category)} • ${isAccepted ? pack.statusAccepted : pack.statusPending}</div></div>${!isDecided ? `<div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="navy" style="width:auto;padding:7px 12px;font-size:12px;" onclick="setStudentApproval('${encodeURIComponent(pid)}', 'accepted')">${pack.acceptBtn}</button><button style="width:auto;padding:7px 12px;font-size:12px;" onclick="setStudentApproval('${encodeURIComponent(pid)}', 'rejected')">${pack.rejectBtn}</button></div>` : ""}</div>${isAccepted ? `<div style="border-top:1px dashed var(--border);padding-top:8px;display:flex;gap:8px;flex-wrap:wrap;"><button class="ghost" style="width:auto;padding:7px 14px;font-size:12px;" onclick="openStudentProfileModal('${encodeURIComponent(pid)}')">${pack.profileBtn}</button></div>` : ""}</div>`; }).join("") || `<div class="empty-box">${pack.noRequests}</div>`; }
+    async function loadAdminRequests(silent = false) { let rows = loadLocalRequests().filter((p) => p.status !== "rejected"); if (sb) { try { const { data } = await sb.from("profiles").select("*").order("created_at", { ascending: false }); if (Array.isArray(data)) { const allLocal = loadLocalRequests(), merged = data.map((remote) => { const localMatch = allLocal.find((lr) => String(lr.id) === String(remote.id) || norm(lr.full_name_ar) === norm(remote.full_name_ar)); return { ...remote, student_category: localMatch?.student_category || remote.student_category || "عادي", status: remote.verified ? "accepted" : (localMatch?.status === "rejected" ? "rejected" : "pending") }; }); allLocal.forEach((lr) => { if (!merged.some((r) => String(r.id) === String(lr.id) || norm(r.full_name_ar) === norm(lr.full_name_ar))) merged.push(lr); }); saveLocalRequests(merged); rows = merged.filter((p) => p.status !== "rejected"); } } catch (_) {} } renderAdminList(rows); renderAdminAccountsByYear(); }
+    window.setStudentApproval = async function (encodedId, decision) { if (!isAdminSession()) return; const id = decodeURIComponent(encodedId), target = state.adminProfiles.find((p, i) => String(p.id ?? i) === id); if (!target) return; const studentName = displayStudentName(target), allLocal = loadLocalRequests(); if (decision === "rejected") { saveLocalRequests(allLocal.filter((x) => String(x.id) !== String(target.id) && norm(x.full_name_ar) !== norm(target.full_name_ar))); state.adminProfiles = state.adminProfiles.filter((p, i) => String(p.id ?? i) !== id); pushNotification("student", t().statusRejected, studentName, String(target.id || "")); appendAuditLog("logRejected", studentName); setMsg($("adminMsg"), t().statusRejected, "warn"); renderAdminList(state.adminProfiles); renderAdminAccountsByYear(); return; } state.decidedIds[id] = true; state.acceptedIds[id] = true; const idx = allLocal.findIndex((x) => String(x.id) === String(target.id) || norm(x.full_name_ar) === norm(target.full_name_ar)); if (idx >= 0) { allLocal[idx].verified = true; allLocal[idx].status = "accepted"; saveLocalRequests(allLocal); } if (state.account && norm(state.account.nameAr) === norm(target.full_name_ar)) { state.account.verified = true; try { localStorage.setItem("agodent_account", JSON.stringify(state.account)); } catch (_) {} } if (sb && !String(target.id || "").startsWith("local-")) { try { await sb.from("profiles").update({ verified: true }).eq("id", target.id); } catch (_) {} } target.verified = true; target.status = "accepted"; pushNotification("student", t().statusAccepted, studentName, String(target.id || "")); appendAuditLog("logAccepted", studentName); setMsg($("adminMsg"), t().statusAccepted, "ok"); renderAdminList(state.adminProfiles); renderAdminAccountsByYear(); };
+    window.openStudentProfileModal = function (encodedId) { if (!isAdminSession()) return; const id = decodeURIComponent(encodedId), pool = state.adminProfiles.length ? state.adminProfiles : loadLocalRequests().filter((p) => p.status !== "rejected"), target = pool.find((p, i) => String(p.id ?? i) === id); if (!target) return; const status = target.verified || state.acceptedIds[id] ? "accepted" : "pending", category = target.student_category || "عادي", pack = t(); $("editProfileId").value = String(target.id ?? id); $("editNameAr").value = target.full_name_ar || target.full_name || ""; $("editNameFr").value = target.full_name_fr || ""; populateSelects(); $("editYear").value = target.study_year || "1ere"; $("editCategory").value = category; $("editStatus").value = status; $("profileSummaryBox").innerHTML = `<div><strong>${pack.lblNameAr}:</strong> ${target.full_name_ar || "—"}</div><div><strong>${pack.lblNameFr}:</strong> ${target.full_name_fr || "—"}</div><div><strong>${pack.selectedYear}:</strong> ${yearLabel(target.study_year)}</div><div><strong>${pack.lblCategory}:</strong> ${categoryLabel(category)}</div><div><strong>${pack.lblStatus}:</strong> ${status === "accepted" ? pack.statusAccepted : pack.statusPending}</div>`; $("editProfileMsg").className = "status"; renderAdminStudentGrades(target.full_name_ar || target.full_name || ""); openModal($("studentProfileModal")); };
 
     $("btnCloseProfileModal").addEventListener("click", () => closeModal($("studentProfileModal")));
     $("btnCloseSummaryModal").addEventListener("click", () => closeModal($("summaryModal")));
@@ -1186,83 +919,29 @@
     $("btnOpenAddQuizModal").addEventListener("click", () => { populateSelects(); $("addQuizMsg").className = "status"; openModal($("addQuizModal")); });
     $("btnCloseAddQuizModal").addEventListener("click", () => closeModal($("addQuizModal")));
 
-    $("adminAddCourseForm").addEventListener("submit", async (e) => {
-      e.preventDefault(); if (!isAdminSession()) return;
-      const title = $("inpCourseTitle").value.trim(), year = $("inpCourseYear").value || "1ere", type = $("inpCourseType").value || "video";
-      const duration = $("inpCourseDuration").value.trim() || (type === "pdf" ? "PDF" : "10:00"), url = $("inpCourseUrl").value.trim();
-      const desc = $("inpCourseDesc").value.trim(), file = $("inpCourseFile").files?.[0] || null;
-      if (!title) return;
-      const rec = { id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, title, year, type, duration, url, desc, fileName: file?.name || "", fileMime: file?.type || "", fileBlob: file || null, createdAt: Date.now() };
-      await putCourseDB(rec); state.activeCourseId = rec.id;
-      $("inpCourseTitle").value = ""; $("inpCourseDuration").value = ""; $("inpCourseUrl").value = ""; $("inpCourseDesc").value = ""; $("inpCourseFile").value = "";
-      appendAuditLog("logCourseAdded", title); setMsg($("addCourseMsg"), `${t().saveCourseBtn} ✓`, "ok"); renderCoursesViews(); setTimeout(() => closeModal($("addCourseModal")), 350);
-    });
-    $("adminAddQuizForm").addEventListener("submit", (e) => {
-      e.preventDefault(); if (!isAdminSession()) return;
-      const type = $("inpQuizType").value || "quiz", year = $("inpQuizYear").value || "1ere", title = $("inpQuizTitle").value.trim(), body = $("inpQuizBody").value.trim();
-      if (!title || !body) return;
-      const list = loadQuizzes(); list.unshift({ id: `${Date.now()}`, type, year, title, body, createdAt: new Date().toISOString() }); saveQuizzes(list);
-      $("inpQuizTitle").value = ""; $("inpQuizBody").value = ""; appendAuditLog("logQuizAdded", title); setMsg($("addQuizMsg"), `${t().saveQuizBtn} ✓`, "ok"); renderQuizViews(); setTimeout(() => closeModal($("addQuizModal")), 350);
-    });
-    $("editStudentProfileForm").addEventListener("submit", async (e) => {
-      e.preventDefault(); if (!isAdminSession()) return;
-      const id = $("editProfileId").value, nameAr = $("editNameAr").value.trim(), nameFr = $("editNameFr").value.trim(), year = $("editYear").value, category = $("editCategory").value, status = $("editStatus").value;
-      if (status === "rejected") { closeModal($("studentProfileModal")); return window.setStudentApproval(encodeURIComponent(id), "rejected"); }
-      const verified = status === "accepted", allLocal = loadLocalRequests(), idx = allLocal.findIndex((x) => String(x.id) === id);
-      if (idx >= 0) { allLocal[idx] = { ...allLocal[idx], full_name_ar: nameAr, full_name_fr: nameFr, full_name: `${nameAr} (${nameFr})`, study_year: year, student_category: category, verified, status }; saveLocalRequests(allLocal); }
-      if (sb && !id.startsWith("local-")) { try { await sb.from("profiles").update({ full_name_ar: nameAr, full_name_fr: nameFr, full_name: `${nameAr} (${nameFr})`, study_year: year, verified }).eq("id", id); } catch (_) {} }
-      state.adminProfiles = state.adminProfiles.map((p, i) => String(p.id ?? i) !== id ? p : { ...p, full_name_ar: nameAr, full_name_fr: nameFr, study_year: year, student_category: category, verified, status });
-      if (state.account && norm(state.account.nameAr) === norm(nameAr)) { state.account.year = year; state.account.category = category; state.account.verified = verified; try { localStorage.setItem("agodent_account", JSON.stringify(state.account)); } catch (_) {} }
-      appendAuditLog("logProfileEdited", nameAr || nameFr); setMsg($("editProfileMsg"), `${t().saveChanges} ✓`, "ok"); renderAdminList(state.adminProfiles); renderAdminAccountsByYear();
-    });
-    $("addGradeForm").addEventListener("submit", (e) => {
-      e.preventDefault(); if (!isAdminSession()) return;
-      const nameAr = $("editNameAr").value.trim(), subject = $("inpGradeSubject").value.trim(), score = $("inpGradeScore").value;
-      if (!nameAr || !subject) return;
-      const map = loadGradesMap(), k = studentGradeKey(nameAr); if (!Array.isArray(map[k])) map[k] = [];
-      map[k].unshift({ subject, score, dateStr: new Date().toLocaleDateString() }); saveGradesMap(map);
-      $("inpGradeSubject").value = ""; $("inpGradeScore").value = ""; appendAuditLog("logGradeAdded", `${nameAr} (${subject}: ${score})`);
-      renderAdminStudentGrades(nameAr); renderStudentGrades(); renderAdminAllGrades();
-    });
+    $("adminAddCourseForm").addEventListener("submit", async (e) => { e.preventDefault(); if (!isAdminSession()) return; const title = $("inpCourseTitle").value.trim(), year = $("inpCourseYear").value || "1ere", type = $("inpCourseType").value || "video", duration = $("inpCourseDuration").value.trim() || (type === "pdf" ? "PDF" : "10:00"), url = $("inpCourseUrl").value.trim(), desc = $("inpCourseDesc").value.trim(), file = $("inpCourseFile").files?.[0] || null; if (!title) return; const rec = { id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, title, year, type, duration, url, desc, fileName: file?.name || "", fileMime: file?.type || "", fileBlob: file || null, createdAt: Date.now() }; await putCourseDB(rec); state.activeCourseId = rec.id; $("inpCourseTitle").value = ""; $("inpCourseDuration").value = ""; $("inpCourseUrl").value = ""; $("inpCourseDesc").value = ""; $("inpCourseFile").value = ""; appendAuditLog("logCourseAdded", title); setMsg($("addCourseMsg"), `${t().saveCourseBtn} ✓`, "ok"); renderCoursesViews(); setTimeout(() => closeModal($("addCourseModal")), 350); });
+    $("adminAddQuizForm").addEventListener("submit", (e) => { e.preventDefault(); if (!isAdminSession()) return; const type = $("inpQuizType").value || "quiz", year = $("inpQuizYear").value || "1ere", title = $("inpQuizTitle").value.trim(), body = $("inpQuizBody").value.trim(); if (!title || !body) return; const list = loadQuizzes(); list.unshift({ id: `${Date.now()}`, type, year, title, body, createdAt: new Date().toISOString() }); saveQuizzes(list); $("inpQuizTitle").value = ""; $("inpQuizBody").value = ""; appendAuditLog("logQuizAdded", title); setMsg($("addQuizMsg"), `${t().saveQuizBtn} ✓`, "ok"); renderQuizViews(); setTimeout(() => closeModal($("addQuizModal")), 350); });
+    $("editStudentProfileForm").addEventListener("submit", async (e) => { e.preventDefault(); if (!isAdminSession()) return; const id = $("editProfileId").value, nameAr = $("editNameAr").value.trim(), nameFr = $("editNameFr").value.trim(), year = $("editYear").value, category = $("editCategory").value, status = $("editStatus").value; if (status === "rejected") { closeModal($("studentProfileModal")); return window.setStudentApproval(encodeURIComponent(id), "rejected"); } const verified = status === "accepted", allLocal = loadLocalRequests(), idx = allLocal.findIndex((x) => String(x.id) === id); if (idx >= 0) { allLocal[idx] = { ...allLocal[idx], full_name_ar: nameAr, full_name_fr: nameFr, full_name: `${nameAr} (${nameFr})`, study_year: year, student_category: category, verified, status }; saveLocalRequests(allLocal); } state.adminProfiles = state.adminProfiles.map((p, i) => String(p.id ?? i) !== id ? p : { ...p, full_name_ar: nameAr, full_name_fr: nameFr, study_year: year, student_category: category, verified, status }); appendAuditLog("logProfileEdited", nameAr || nameFr); setMsg($("editProfileMsg"), `${t().saveChanges} ✓`, "ok"); renderAdminList(state.adminProfiles); renderAdminAccountsByYear(); });
+    $("addGradeForm").addEventListener("submit", (e) => { e.preventDefault(); if (!isAdminSession()) return; const nameAr = $("editNameAr").value.trim(), subject = $("inpGradeSubject").value.trim(), score = $("inpGradeScore").value; if (!nameAr || !subject) return; const map = loadGradesMap(), k = studentGradeKey(nameAr); if (!Array.isArray(map[k])) map[k] = []; map[k].unshift({ subject, score, dateStr: new Date().toLocaleDateString() }); saveGradesMap(map); $("inpGradeSubject").value = ""; $("inpGradeScore").value = ""; appendAuditLog("logGradeAdded", `${nameAr} (${subject}: ${score})`); renderAdminStudentGrades(nameAr); renderStudentGrades(); renderAdminAllGrades(); });
 
-    function syncBottomNavForRole() {
-      const pack = t(), isAdmin = isAdminSession(), fifthBtn = $("navFifthBtn");
-      fifthBtn.dataset.view = isAdmin ? "accounts" : "profile"; $("navFifthLabel").textContent = isAdmin ? pack.accounts : pack.profile;
-      const activeKey = isAdmin ? state.adminSection : state.view;
-      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === activeKey));
-    }
-
-    function applySwipeAnimToActiveSection() {
-      const cls = state.lastSwipeDir === "next" ? "swipe-next" : (state.lastSwipeDir === "prev" ? "swipe-prev" : "");
-      state.lastSwipeDir = "";
-      if (!cls) return;
-      const active = document.querySelector("#studentApp > div:not(.hidden), #adminApp > div:not(.hidden)");
-      if (!active) return;
-      active.classList.remove("swipe-next", "swipe-prev"); void active.offsetWidth; active.classList.add(cls);
-      setTimeout(() => active.classList.remove("swipe-next", "swipe-prev"), 420);
-    }
-
+    function syncBottomNavForRole() { const pack = t(), isAdmin = isAdminSession(), fifthBtn = $("navFifthBtn"); fifthBtn.dataset.view = isAdmin ? "accounts" : "profile"; $("navFifthLabel").textContent = isAdmin ? pack.accounts : pack.profile; const activeKey = isAdmin ? state.adminSection : state.view; document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === activeKey)); }
+    function applySwipeAnimToActiveSection() { const cls = state.lastSwipeDir === "next" ? "swipe-next" : (state.lastSwipeDir === "prev" ? "swipe-prev" : ""); state.lastSwipeDir = ""; if (!cls) return; const active = document.querySelector("#studentApp > div:not(.hidden), #adminApp > div:not(.hidden)"); if (!active) return; active.classList.remove("swipe-next", "swipe-prev"); void active.offsetWidth; active.classList.add(cls); setTimeout(() => active.classList.remove("swipe-next", "swipe-prev"), 420); }
     function render() {
       const hasPending = Boolean(state.pending) && !state.user, authed = Boolean(state.user);
       $("authCard").classList.toggle("hidden", authed || hasPending); $("pendingCard").classList.toggle("hidden", !hasPending);
       $("studentApp").classList.toggle("hidden", !authed || state.user.role === "admin"); $("adminApp").classList.toggle("hidden", !authed || state.user.role !== "admin");
       $("bottomNav").classList.toggle("hidden", !authed); $("userPill").classList.toggle("hidden", !authed && !hasPending);
       syncRoleVisibility(); syncBottomNavForRole(); renderNotifications(); renderAuditLog();
-
       if (hasPending) { $("pillName").textContent = displayStudentName({ full_name_ar: state.pending.nameAr, full_name_fr: state.pending.nameFr }); $("pendingText").textContent = displayStudentName({ full_name_ar: state.pending.nameAr, full_name_fr: state.pending.nameFr }); return; }
       if (!authed) return syncAuthUI();
-
       if (state.user.role === "admin") {
         $("pillName").textContent = state.user.name || t().roleAdmin; $("adminHomeName").textContent = state.user.name || t().roleAdmin;
         const sec = ["home", "courses", "quiz", "grades", "accounts", "verification", "auditlog"].includes(state.adminSection) ? state.adminSection : "home";
         ["home", "courses", "quiz", "grades", "accounts"].forEach((k) => $("admin-" + k).classList.toggle("hidden", sec !== k));
         $("adminVerificationSection").classList.toggle("hidden", sec !== "verification"); $("adminAuditLogSection").classList.toggle("hidden", sec !== "auditlog");
-        renderCoursesViews(); renderQuizViews(); renderAdminAllGrades(); renderAdminAccountsByYear(); applySwipeAnimToActiveSection();
-        startAdminPolling(); return loadAdminRequests(true);
+        renderCoursesViews(); renderQuizViews(); renderAdminAllGrades(); renderAdminAccountsByYear(); applySwipeAnimToActiveSection(); startAdminPolling(); return loadAdminRequests(true);
       }
-
-      $("pillName").textContent = displayStudentName({ full_name_ar: state.user.nameAr, full_name_fr: state.user.nameFr });
-      $("homeName").textContent = displayStudentName({ full_name_ar: state.user.nameAr, full_name_fr: state.user.nameFr });
+      $("pillName").textContent = displayStudentName({ full_name_ar: state.user.nameAr, full_name_fr: state.user.nameFr }); $("homeName").textContent = displayStudentName({ full_name_ar: state.user.nameAr, full_name_fr: state.user.nameFr });
       $("homeYearLabel").textContent = yearLabel(state.year); $("homeCategoryLabel").textContent = categoryLabel(state.category);
       $("profileNameAr").textContent = state.user.nameAr; $("profileNameFr").textContent = state.user.nameFr;
       renderCoursesViews(); renderQuizViews(); renderStudentGrades();
@@ -1270,36 +949,41 @@
       applySwipeAnimToActiveSection();
     }
 
+    // إصلاح السوايب (دعم RTL + عتبة 48px)
     (function enableSwipeNav() {
       const stage = $("swipeStage"), hud = $("swipeHud");
       let startX = 0, startY = 0, dx = 0, tracking = false, horizontalLocked = false;
-      function getTargetView(dir) { const current = isAdminSession() ? state.adminSection : state.view, idx = SWIPE_TABS.indexOf(current); if (idx === -1) return null; const nextIdx = idx + dir; return (nextIdx < 0 || nextIdx >= SWIPE_TABS.length) ? null : SWIPE_TABS[nextIdx]; }
+      const isRtl = () => document.documentElement.dir === "rtl";
+      function getTargetView(step) { const current = isAdminSession() ? state.adminSection : state.view, idx = SWIPE_TABS.indexOf(current); if (idx === -1) return null; const nextIdx = idx + step; return (nextIdx < 0 || nextIdx >= SWIPE_TABS.length) ? null : SWIPE_TABS[nextIdx]; }
       function labelForView(v) { const pack = t(); return (v === "profile" && isAdminSession()) ? pack.accounts : (pack[v] || v); }
       function onStart(clientX, clientY, target) { if (!isLoggedIn() || target.closest("input, textarea, select, iframe, video, .notif-table-wrap, .lang-modal-card, .drawer")) return; startX = clientX; startY = clientY; dx = 0; tracking = true; horizontalLocked = false; }
       function onMove(clientX, clientY) {
         if (!tracking) return;
         const moveX = clientX - startX, moveY = clientY - startY;
-        if (!horizontalLocked) { if (Math.abs(moveX) < 12) return; if (Math.abs(moveY) > Math.abs(moveX) * 1.15) { tracking = false; return; } horizontalLocked = true; stage.classList.add("dragging"); }
+        if (!horizontalLocked) { if (Math.abs(moveX) < 10) return; if (Math.abs(moveY) > Math.abs(moveX) * 1.25) { tracking = false; return; } horizontalLocked = true; stage.classList.add("dragging"); }
         dx = moveX;
-        const clamped = Math.max(-110, Math.min(110, dx));
-        stage.style.transform = `translateX(${clamped * 0.45}px)`; stage.style.opacity = String(Math.max(0.72, 1 - Math.abs(clamped) / 360));
-        const dir = dx > 0 ? -1 : 1, targetView = getTargetView(dir);
-        if (targetView && Math.abs(dx) > 24) { hud.textContent = `${dx > 0 ? "→" : "←"} ${labelForView(targetView)}`; hud.className = `swipe-hud show ${dx > 0 ? "right" : "left"}`; } else { hud.className = "swipe-hud"; }
+        const clamped = Math.max(-120, Math.min(120, dx));
+        stage.style.transform = `translateX(${clamped * 0.45}px)`; stage.style.opacity = String(Math.max(0.75, 1 - Math.abs(clamped) / 380));
+        const step = isRtl() ? (dx > 0 ? 1 : -1) : (dx < 0 ? 1 : -1);
+        const targetView = getTargetView(step);
+        if (targetView && Math.abs(dx) > 20) { hud.textContent = `${dx > 0 ? "→" : "←"} ${labelForView(targetView)}`; hud.className = `swipe-hud show ${dx > 0 ? "right" : "left"}`; }
+        else { hud.className = "swipe-hud"; }
       }
       function onEnd() {
         if (!tracking) return; tracking = false; stage.classList.remove("dragging"); stage.style.transform = ""; stage.style.opacity = ""; hud.className = "swipe-hud";
-        if (!horizontalLocked || Math.abs(dx) < 68) return;
-        const dir = dx > 0 ? -1 : 1, nextView = getTargetView(dir); if (!nextView) return;
-        state.lastSwipeDir = dx > 0 ? "prev" : "next";
+        if (!horizontalLocked || Math.abs(dx) < 48) return;
+        const step = isRtl() ? (dx > 0 ? 1 : -1) : (dx < 0 ? 1 : -1);
+        const nextView = getTargetView(step); if (!nextView) return;
+        state.lastSwipeDir = step > 0 ? "next" : "prev";
         if (isAdminSession()) state.adminSection = nextView; else state.view = nextView;
         persistSession(); render();
       }
       stage.addEventListener("touchstart", (e) => { if (e.touches.length === 1) onStart(e.touches[0].clientX, e.touches[0].clientY, e.target); }, { passive: true });
       stage.addEventListener("touchmove", (e) => { if (tracking && e.touches.length === 1) onMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
       stage.addEventListener("touchend", onEnd, { passive: true });
-      stage.addEventListener("mousedown", (e) => { if (e.button === 0) onStart(e.clientX, e.clientY, e.target); });
-      window.addEventListener("mousemove", (e) => { if (tracking) onMove(e.clientX, e.clientY); });
-      window.addEventListener("mouseup", onEnd);
+      stage.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse" && e.button === 0) onStart(e.clientX, e.clientY, e.target); });
+      window.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" && tracking) onMove(e.clientX, e.clientY); });
+      window.addEventListener("pointerup", (e) => { if (e.pointerType === "mouse") onEnd(); });
     })();
 
     $("btnNotifications").addEventListener("click", (e) => { if (!isLoggedIn()) return; e.stopPropagation(); renderNotifications(); triggerIconSwap($("btnNotifications")); $("notifPopover").classList.toggle("hidden"); });
@@ -1311,11 +995,7 @@
     $("authForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const nameAr = $("inpNameAr").value.trim(), nameFr = $("inpNameFr").value.trim(), code = $("inpCode").value, year = $("inpYear").value || "1ere";
-      if (state.role === "admin") {
-        if (!ADMIN_ACCESS_CODES.includes(code)) return setMsg($("authMsg"), "Invalid admin code", "err");
-        const adminAcc = { name: nameAr || "Admin", role: "admin" }; state.adminAccount = adminAcc; try { localStorage.setItem(ADMIN_ACCOUNT_KEY, JSON.stringify(adminAcc)); } catch (_) {}
-        state.user = adminAcc; state.pending = null; state.adminSection = "home"; persistSession(); appendAuditLog("logAdminLogin", adminAcc.name); return render();
-      }
+      if (state.role === "admin") { if (!ADMIN_ACCESS_CODES.includes(code)) return setMsg($("authMsg"), "Invalid admin code", "err"); const adminAcc = { name: nameAr || "Admin", role: "admin" }; state.adminAccount = adminAcc; try { localStorage.setItem(ADMIN_ACCOUNT_KEY, JSON.stringify(adminAcc)); } catch (_) {} state.user = adminAcc; state.pending = null; state.adminSection = "home"; persistSession(); appendAuditLog("logAdminLogin", adminAcc.name); return render(); }
       if (state.mode === "login") {
         const localMatch = loadLocalRequests().find((x) => norm(x.full_name_ar) === norm(nameAr) && x.code === code);
         let remoteMatch = null; if (sb) { try { const { data } = await sb.from("profiles").select("*").eq("full_name_ar", nameAr).maybeSingle(); remoteMatch = data || null; } catch (_) {} }
@@ -1328,60 +1008,28 @@
       await notifyAdminRequest(payload); state.pending = payload; persistSession(); render();
     });
 
-    $("btnRecheck").addEventListener("click", async () => {
-      if (!state.pending) return;
-      const localMatch = loadLocalRequests().find((x) => norm(x.full_name_ar) === norm(state.pending.nameAr));
-      if (sb) { try { const { data } = await sb.from("profiles").select("verified,study_year").eq("full_name_ar", state.pending.nameAr).maybeSingle(); if (data?.verified) { state.account = { ...state.pending, verified: true, year: data.study_year || state.pending.year || "1ere", category: localMatch?.student_category || "عادي" }; try { localStorage.setItem("agodent_account", JSON.stringify(state.account)); } catch (_) {} state.user = { ...state.account, role: "student" }; state.pending = null; state.year = state.account.year; state.category = state.account.category; persistSession(); return render(); } } catch (_) {} }
-      if (localMatch?.verified) { state.account = { ...state.pending, verified: true, year: localMatch.study_year || state.pending.year || "1ere", category: localMatch?.student_category || "عادي" }; try { localStorage.setItem("agodent_account", JSON.stringify(state.account)); } catch (_) {} state.user = { ...state.account, role: "student" }; state.pending = null; state.year = state.account.year; state.category = state.account.category; persistSession(); return render(); }
-      setMsg($("pendingMsg"), t().statusPending, "warn");
-    });
-
+    $("btnRecheck").addEventListener("click", async () => { if (!state.pending) return; const localMatch = loadLocalRequests().find((x) => norm(x.full_name_ar) === norm(state.pending.nameAr)); if (sb) { try { const { data } = await sb.from("profiles").select("verified,study_year").eq("full_name_ar", state.pending.nameAr).maybeSingle(); if (data?.verified) { state.account = { ...state.pending, verified: true, year: data.study_year || state.pending.year || "1ere", category: localMatch?.student_category || "عادي" }; try { localStorage.setItem("agodent_account", JSON.stringify(state.account)); } catch (_) {} state.user = { ...state.account, role: "student" }; state.pending = null; state.year = state.account.year; state.category = state.account.category; persistSession(); return render(); } } catch (_) {} } if (localMatch?.verified) { state.account = { ...state.pending, verified: true, year: localMatch.study_year || state.pending.year || "1ere", category: localMatch?.student_category || "عادي" }; try { localStorage.setItem("agodent_account", JSON.stringify(state.account)); } catch (_) {} state.user = { ...state.account, role: "student" }; state.pending = null; state.year = state.account.year; state.category = state.account.category; persistSession(); return render(); } setMsg($("pendingMsg"), t().statusPending, "warn"); });
     $("btnReturningBio").addEventListener("click", () => loginWithPasskey("student").catch(() => setMsg($("authMsg"), "Passkey failed", "err")));
     $("btnReturningAdminBio").addEventListener("click", () => loginWithPasskey("admin").catch(() => setMsg($("authMsg"), "Passkey failed", "err")));
     $("btnEnrollBio").addEventListener("click", () => enrollPasskey(state.user?.nameFr || "Student", "student").then((ok) => setMsg($("settingsMsg"), ok ? "✓" : "OFF", ok ? "ok" : "warn")));
     $("btnSwitchNewAccount").addEventListener("click", () => { state.account = null; try { localStorage.removeItem("agodent_account"); } catch (_) {} state.mode = "signup"; syncAuthUI(); });
-
     $("btnLogout").addEventListener("click", () => { const wasAdmin = isAdminSession(); if (wasAdmin) appendAuditLog("logAdminLogout", state.user?.name || "Admin"); state.user = null; state.pending = null; state.view = "home"; state.adminSection = "home"; state.role = wasAdmin ? "admin" : "student"; persistSession(); render(); });
     $("btnPendingLogout").addEventListener("click", () => { state.user = null; state.pending = null; persistSession(); render(); });
     $("btnRefreshProfiles").addEventListener("click", () => loadAdminRequests(false));
     $("btnTheme").addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
     $("btnMenu").addEventListener("click", openDrawer); $("btnCloseDrawer").addEventListener("click", closeDrawer); $("drawerBackdrop").addEventListener("click", closeDrawer);
-
-    document.querySelectorAll("[data-drawer-action]").forEach((b) => b.addEventListener("click", () => {
-      const act = b.dataset.drawerAction; closeDrawer();
-      if (act === "contact") { renderHubModals(); openModal($("contactModal")); return; }
-      if (act === "accounts") { renderHubModals(); openModal($("accountsModal")); return; }
-      if (act === "lang") { openModal($("langModal")); return; }
-      if (!isLoggedIn()) return;
-      if (act === "verification") { if (isAdminSession()) { state.adminSection = "verification"; persistSession(); render(); loadAdminRequests(false); } return; }
-      if (act === "auditlog") { if (isAdminSession()) { state.adminSection = "auditlog"; persistSession(); render(); } return; }
-      if (act === "settings" && isStudentSession()) { state.view = "settings"; persistSession(); render(); }
-      if (act === "favorites" && isStudentSession()) { state.view = "favorites"; persistSession(); render(); }
-      if (act === "cmd" && isStudentSession()) { openModal($("cmdModal")); $("cmdInput").focus(); }
-    }));
-
+    document.querySelectorAll("[data-drawer-action]").forEach((b) => b.addEventListener("click", () => { const act = b.dataset.drawerAction; closeDrawer(); if (act === "contact") { renderHubModals(); openModal($("contactModal")); return; } if (act === "accounts") { renderHubModals(); openModal($("accountsModal")); return; } if (act === "lang") { openModal($("langModal")); return; } if (!isLoggedIn()) return; if (act === "verification" && isAdminSession()) { state.adminSection = "verification"; persistSession(); render(); loadAdminRequests(false); } if (act === "auditlog" && isAdminSession()) { state.adminSection = "auditlog"; persistSession(); render(); } if (act === "settings" && isStudentSession()) { state.view = "settings"; persistSession(); render(); } if (act === "favorites" && isStudentSession()) { state.view = "favorites"; persistSession(); render(); } if (act === "cmd" && isStudentSession()) { openModal($("cmdModal")); $("cmdInput").focus(); } }));
     document.querySelectorAll("[data-year-filter]").forEach((b) => b.addEventListener("click", () => { state.adminAccountsYear = b.dataset.yearFilter; renderAdminAccountsByYear(); }));
     $("btnCloseLangModal").addEventListener("click", () => closeModal($("langModal")));
     document.querySelectorAll("[data-select-lang]").forEach((b) => b.addEventListener("click", () => { applyLang(b.dataset.selectLang); closeModal($("langModal")); }));
     $("btnCloseCmd").addEventListener("click", () => closeModal($("cmdModal")));
-    $("cmdInput").addEventListener("input", (e) => {
-      const q = norm(e.target.value), items = [["home", t().home], ["courses", t().courses], ["quiz", t().quiz], ["grades", t().grades], ["profile", t().profile], ["settings", t().settings], ["favorites", t().favorites]].filter((x) => !q || norm(x[1]).includes(q));
-      $("cmdResults").innerHTML = items.map((x) => `<button class="drawer-item" type="button" onclick="state.view='${x[0]}';persistSession();closeModal($('cmdModal'));render();"><span>${x[1]}</span><span>↵</span></button>`).join("");
-    });
-
+    $("cmdInput").addEventListener("input", (e) => { const q = norm(e.target.value), items = [["home", t().home], ["courses", t().courses], ["quiz", t().quiz], ["grades", t().grades], ["profile", t().profile], ["settings", t().settings], ["favorites", t().favorites]].filter((x) => !q || norm(x[1]).includes(q)); $("cmdResults").innerHTML = items.map((x) => `<button class="drawer-item" type="button" onclick="state.view='${x[0]}';persistSession();closeModal($('cmdModal'));render();"><span>${x[1]}</span><span>↵</span></button>`).join(""); });
     $("roleStudent").addEventListener("click", () => { state.role = "student"; syncAuthUI(); }); $("roleAdmin").addEventListener("click", () => { state.role = "admin"; syncAuthUI(); });
     $("tabSignup").addEventListener("click", () => { state.mode = "signup"; syncAuthUI(); }); $("tabLogin").addEventListener("click", () => { state.mode = "login"; syncAuthUI(); });
-    document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => {
-      const v = b.dataset.view, cur = isAdminSession() ? state.adminSection : state.view, iCur = SWIPE_TABS.indexOf(cur), iNext = SWIPE_TABS.indexOf(v);
-      if (iCur !== -1 && iNext !== -1 && iCur !== iNext) state.lastSwipeDir = iNext > iCur ? "next" : "prev";
-      if (isAdminSession()) state.adminSection = v; else state.view = v;
-      persistSession(); triggerIconSwap(b); render();
-    }));
-
+    document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => { const v = b.dataset.view, cur = isAdminSession() ? state.adminSection : state.view, iCur = SWIPE_TABS.indexOf(cur), iNext = SWIPE_TABS.indexOf(v); if (iCur !== -1 && iNext !== -1 && iCur !== iNext) state.lastSwipeDir = iNext > iCur ? "next" : "prev"; if (isAdminSession()) state.adminSection = v; else state.view = v; persistSession(); triggerIconSwap(b); render(); }));
     $("inpAvatarFile").addEventListener("change", (e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { state.avatar = String(r.result || ""); try { localStorage.setItem("agodent_avatar", state.avatar); } catch (_) {} $("settingsAvatarPreview").innerHTML = `<img src="${state.avatar}" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;"/>`; setMsg($("settingsMsg"), "✓", "ok"); }; r.readAsDataURL(f); });
     $("btnRemoveAvatar").addEventListener("click", () => { state.avatar = ""; try { localStorage.removeItem("agodent_avatar"); } catch (_) {} $("settingsAvatarPreview").textContent = "GA"; setMsg($("settingsMsg"), "✓", "ok"); });
     $("btnAddSampleFav").addEventListener("click", () => { state.favorites.push({ title: `${yearLabel(state.year)} #${state.favorites.length + 1}` }); try { localStorage.setItem("agodent_favorites", JSON.stringify(state.favorites)); } catch (_) {} $("favCountBadge").textContent = String(state.favorites.length); $("favoritesList").innerHTML = state.favorites.map((x) => `<div class="student-row"><strong>${x.title}</strong></div>`).join(""); });
-
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && isAdminSession()) loadAdminRequests(true); });
 
     (function init() {
