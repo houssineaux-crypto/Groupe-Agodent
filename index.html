@@ -150,6 +150,7 @@
     .empty-box { border: 1.5px dashed var(--empty-border); border-radius: 16px; padding: 24px 16px; text-align: center; color: var(--muted); background: var(--empty-bg); font-size: 14px; }
     .course-card { padding: 14px; border-radius: 16px; background: var(--glass-strong); border: 1px solid var(--glass-border); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
     .student-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 15px; border: 1px solid var(--glass-border); background: var(--glass-strong); margin-bottom: 8px; text-align: right; }
+    .student-row.focused { outline: 2px solid #2563eb; box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.16); }
     .student-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .badge { font-size: 11px; padding: 4px 10px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); border: 1px solid var(--glass-border); font-weight: 700; white-space: nowrap; }
     .badge.ok { background: var(--ok-bg); color: var(--ok); }
@@ -182,6 +183,7 @@
     .cmd-modal { position: fixed; inset: 0; background: rgba(2,6,23,0.6); backdrop-filter: blur(6px); z-index: 55; display: grid; place-items: start center; padding: 70px 14px 14px; }
     .cmd-box { width: 100%; max-width: 520px; background: var(--glass-strong); border: 1px solid var(--glass-border); border-radius: 20px; padding: 14px; animation: modalPop 0.22s ease both; }
     .avatar-preview { width: 78px; height: 78px; border-radius: 22px; object-fit: cover; border: 2px solid var(--glass-border); background: var(--empty-bg); display: grid; place-items: center; font-weight: 900; font-size: 22px; color: var(--navy); }
+    .profile-summary-box { padding: 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--empty-bg); margin-top: 12px; font-size: 13px; line-height: 1.7; }
 
     .bottom-nav { position: fixed; bottom: 10px; left: 12px; right: 12px; max-width: 980px; margin: 0 auto; background: var(--glass-strong); backdrop-filter: blur(18px); border: 1px solid var(--glass-border); border-radius: 20px; box-shadow: var(--shadow); display: flex; justify-content: space-around; padding: 6px; z-index: 30; }
     .nav-btn { flex: 1; background: transparent; color: var(--muted); border-radius: 14px; padding: 8px 4px; font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 3px; border: 1px solid transparent; }
@@ -287,16 +289,17 @@
     </div>
   </div>
 
-  <!-- مودال تعديل ملف الطالب بعد القبول -->
+  <!-- مودال الملف الشخصي للطالب بعد القبول -->
   <div id="studentProfileModal" class="modal-backdrop hidden">
     <div class="lang-modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
         <div>
-          <h2 style="margin:0;font-size:18px;">ملف الطالب وتعديله</h2>
-          <p style="margin:3px 0 0;color:var(--muted);font-size:12px;">تعديل بيانات الحساب مباشرة داخل السيت.</p>
+          <h2 style="margin:0;font-size:18px;">الملف الشخصي للطالب</h2>
+          <p style="margin:3px 0 0;color:var(--muted);font-size:12px;">جميع المعلومات المسجلة في طلب التحقق مع إمكانية التعديل.</p>
         </div>
         <button id="btnCloseProfileModal" class="ghost" style="width:auto;padding:7px 12px;" type="button">✕</button>
       </div>
+      <div id="profileSummaryBox" class="profile-summary-box"></div>
       <form id="editStudentProfileForm" class="grid-2" style="margin-top:12px;">
         <input id="editProfileId" type="hidden" />
         <div>
@@ -486,7 +489,7 @@
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
           <div>
             <h2 style="margin:0;">✅ التحقق من الحساب</h2>
-            <p style="margin:4px 0 0;color:var(--muted);font-size:13px;">الأسماء التي تنتظر التحقق داخل السيت: قبول أو رفض، ثم فتح الملف وتعديله.</p>
+            <p style="margin:4px 0 0;color:var(--muted);font-size:13px;">الأسماء التي تنتظر التحقق داخل السيت: قبول أو رفض، وبعد القبول يظهر زر الملف الشخصي.</p>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <button id="btnAdminEnrollBio" class="navy" style="width:auto;" type="button">👆 حفظ بصمة الإدارة</button>
@@ -532,7 +535,7 @@
     const state = {
       role: "student", mode: "signup", user: null, pending: null, year: "1ere", view: "home",
       theme: "light", lang: "ar", avatar: "", favorites: [], account: null, passkeyId: "",
-      adminAccount: null, adminPasskeyId: "", adminProfiles: [], acceptedIds: {}
+      adminAccount: null, adminPasskeyId: "", adminProfiles: [], acceptedIds: {}, focusedRequestId: ""
     };
 
     const $ = (id) => document.getElementById(id);
@@ -599,7 +602,7 @@
       }
 
       tbody.innerHTML = items.map((n, idx) => `
-        <tr class="${n.read ? "" : "unread"}" data-notif-id="${n.id}" style="cursor:pointer;">
+        <tr class="${n.read ? "" : "unread"}" data-notif-id="${n.id}" data-request-id="${n.requestId || ""}" style="cursor:pointer;">
           <td>${idx + 1}</td>
           <td><div>${n.title || "إشعار"}</div><div style="font-size:11px;color:var(--muted);">${n.body || ""}</div></td>
           <td style="white-space:nowrap;font-size:11px;color:var(--muted);">${new Date(n.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</td>
@@ -607,22 +610,31 @@
       `).join("");
 
       tbody.querySelectorAll("tr[data-notif-id]").forEach((tr) => {
-        tr.addEventListener("click", () => {
+        tr.addEventListener("click", async () => {
           const id = tr.getAttribute("data-notif-id");
+          const requestId = tr.getAttribute("data-request-id") || "";
           const currentChannel = activeNotifChannel();
           saveNotifications(loadNotifications(currentChannel).map((n) => n.id === id ? { ...n, read: true } : n), currentChannel);
           renderNotifications();
+          $("notifPopover").classList.add("hidden");
+
+          if (currentChannel === "admin" && isAdminSession()) {
+            state.focusedRequestId = requestId;
+            await loadAdminRequests();
+            $("adminVerificationSection").scrollIntoView({ behavior: "smooth" });
+          }
         });
       });
     }
 
-    function pushNotification(channel, title, body) {
+    function pushNotification(channel, title, body, requestId = "") {
       const target = channel === "admin" ? "admin" : "student";
       const items = loadNotifications(target);
       items.unshift({
         id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
         title,
         body,
+        requestId,
         read: false,
         createdAt: new Date().toISOString()
       });
@@ -659,7 +671,7 @@
             const rec = payload?.new || {};
             const name = rec.full_name_ar || rec.full_name_fr || rec.full_name || "طالب جديد";
             const yr = rec.study_year ? ` (${rec.study_year})` : "";
-            pushNotification("admin", "طلب تحقق جديد", `${name}${yr}`);
+            pushNotification("admin", "طلب تحقق جديد", `${name}${yr} — بانتظار القبول أو الرفض`, String(rec.id || ""));
             if (isAdminSession()) loadAdminRequests();
           })
           .subscribe();
@@ -819,10 +831,10 @@
 
     async function notifyAdminRequest(payload) {
       const localList = loadLocalRequests();
-      const reqId = `local-${norm(payload.nameAr) || Date.now()}`;
       const existingIdx = localList.findIndex((x) => norm(x.full_name_ar) === norm(payload.nameAr));
+      const reqId = existingIdx >= 0 ? localList[existingIdx].id : `local-${norm(payload.nameAr) || Date.now()}`;
       const recordObj = {
-        id: existingIdx >= 0 ? localList[existingIdx].id : reqId,
+        id: reqId,
         full_name: `${payload.nameAr} (${payload.nameFr})`,
         full_name_ar: payload.nameAr,
         full_name_fr: payload.nameFr,
@@ -850,8 +862,8 @@
           }, { onConflict: "full_name" });
         } catch (_) {}
       }
-      pushNotification("admin", "طلب تحقق جديد", `${payload.nameAr} — ${payload.year}`);
-      pushNotification("student", "تم إرسال طلبك", "طلب الانضمام بانتظار مراجعة الإدارة.");
+      pushNotification("admin", "طلب تحقق جديد", `${payload.nameAr} (${payload.nameFr}) • ${payload.year} — اضغط للمراجعة`, String(reqId));
+      pushNotification("student", "تم إرسال طلبك", "طلب الانضمام بانتظار مراجعة الإدارة.", String(reqId));
     }
 
     function renderAdminList(rows) {
@@ -861,16 +873,17 @@
       $("adminList").innerHTML = (state.adminProfiles || []).map((p, i) => {
         const pid = String(p.id ?? i);
         const isAccepted = Boolean(p.verified) || Boolean(state.acceptedIds[pid]);
+        const isFocused = state.focusedRequestId && String(p.id) === state.focusedRequestId;
         const statusText = p.status === "rejected" && !isAccepted
           ? "مرفوض ✕"
           : (isAccepted ? "مقبول ✓" : "بانتظار التحقق ⏳");
 
         return `
-          <div class="student-row" style="flex-direction:column;align-items:stretch;gap:8px;">
+          <div class="student-row ${isFocused ? "focused" : ""}" style="flex-direction:column;align-items:stretch;gap:8px;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
               <div>
                 <strong>${p.full_name_ar || p.full_name || "طالب"}</strong>
-                <div class="student-meta">${p.full_name_fr || ""} • ${p.study_year || "1ere"} • ${statusText}</div>
+                <div class="student-meta">${p.full_name_fr || ""} • السنة: ${p.study_year || "1ere"} • الحالة: ${statusText}</div>
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <button class="navy" style="width:auto;padding:7px 12px;font-size:12px;" onclick="setStudentApproval('${encodeURIComponent(pid)}', true)">قبول</button>
@@ -879,7 +892,7 @@
             </div>
             ${isAccepted ? `
               <div style="border-top:1px dashed var(--border);padding-top:8px;display:flex;justify-content:flex-start;">
-                <button class="ghost" style="width:auto;padding:7px 14px;font-size:12px;" onclick="openStudentProfileModal('${encodeURIComponent(pid)}')">📂 فتح الملف</button>
+                <button class="ghost" style="width:auto;padding:7px 14px;font-size:12px;" onclick="openStudentProfileModal('${encodeURIComponent(pid)}')">👤 الملف الشخصي</button>
               </div>
             ` : ""}
           </div>
@@ -936,8 +949,8 @@
       target.verified = verified;
       target.status = verified ? "accepted" : "rejected";
       const studentName = target.full_name_ar || target.full_name || "طالب";
-      pushNotification("student", verified ? "تم قبول حسابك ✓" : "تم تعليق حسابك", verified ? `مرحباً ${studentName}، يمكنك الدخول الآن.` : "يرجى مراجعة الإدارة.");
-      setMsg($("adminMsg"), verified ? "تم قبول الحساب ✓ يمكنك الآن فتح الملف وتعديله." : "تم رفض الحساب.", verified ? "ok" : "warn");
+      pushNotification("student", verified ? "تم قبول حسابك ✓" : "تم تعليق حسابك", verified ? `مرحباً ${studentName}، يمكنك الدخول الآن.` : "يرجى مراجعة الإدارة.", String(target.id || ""));
+      setMsg($("adminMsg"), verified ? "تم قبول الحساب ✓ ظهر الآن زر «الملف الشخصي» لفتح ملف الطالب." : "تم رفض الحساب.", verified ? "ok" : "warn");
       renderAdminList(state.adminProfiles);
     };
 
@@ -947,11 +960,19 @@
       const target = state.adminProfiles.find((p, i) => String(p.id ?? i) === id);
       if (!target) return;
 
+      const isAccepted = Boolean(target.verified) || Boolean(state.acceptedIds[id]);
       $("editProfileId").value = String(target.id ?? id);
       $("editNameAr").value = target.full_name_ar || target.full_name || "";
       $("editNameFr").value = target.full_name_fr || "";
       $("editYear").value = target.study_year || "1ere";
-      $("editVerified").value = target.verified || state.acceptedIds[id] ? "true" : "false";
+      $("editVerified").value = isAccepted ? "true" : "false";
+      $("profileSummaryBox").innerHTML = `
+        <div><strong>الاسم بالعربية:</strong> ${target.full_name_ar || target.full_name || "—"}</div>
+        <div><strong>الاسم بالفرنسية:</strong> ${target.full_name_fr || "—"}</div>
+        <div><strong>السنة الدراسية:</strong> ${target.study_year || "1ere"}</div>
+        <div><strong>الحالة:</strong> ${isAccepted ? "مقبول ✓" : (target.status === "rejected" ? "مرفوض ✕" : "قيد الانتظار ⏳")}</div>
+        <div><strong>تاريخ الطلب:</strong> ${target.created_at ? new Date(target.created_at).toLocaleString() : "—"}</div>
+      `;
       $("editProfileMsg").className = "status";
       $("studentProfileModal").classList.remove("hidden");
     };
@@ -1003,7 +1024,7 @@
       if (verified) state.acceptedIds[id] = true;
       else delete state.acceptedIds[id];
 
-      pushNotification("student", "تحديث الملف الدراسي", `تم تحديث بياناتك (${year}).`);
+      pushNotification("student", "تحديث الملف الدراسي", `تم تحديث بياناتك (${year}).`, id);
       setMsg($("editProfileMsg"), "تم حفظ تعديلات الملف ✓", "ok");
       renderAdminList(state.adminProfiles);
     });
