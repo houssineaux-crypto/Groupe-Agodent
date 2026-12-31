@@ -338,7 +338,7 @@
         <button id="roleAdmin" class="role-btn" type="button" data-i18n="roleAdmin">تسجيل دخول كإداري</button>
       </div>
 
-      <!-- دخول سريع بحساب محفوظ على نفس الجهاز -->
+      <!-- دخول سريع بحساب محفوظ على نفس الجهاز (طالب) -->
       <div id="returningBox" class="course-card hidden" style="margin-bottom:12px;">
         <div>
           <strong id="returningName">—</strong>
@@ -347,6 +347,17 @@
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button id="btnReturningBio" class="navy" style="width:auto;padding:8px 12px;font-size:12px;" type="button">👆 دخول بالبصمة</button>
           <button id="btnSwitchNewAccount" class="ghost" style="width:auto;padding:8px 12px;font-size:12px;" type="button">حساب آخر</button>
+        </div>
+      </div>
+
+      <!-- دخول سريع بحساب الإدارة المحفوظ على نفس الجهاز -->
+      <div id="returningAdminBox" class="course-card hidden" style="margin-bottom:12px;">
+        <div>
+          <strong id="returningAdminName">Admin</strong>
+          <div class="student-meta">حساب الإدارة محفوظ — دخول مباشر بالبصمة</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button id="btnReturningAdminBio" class="navy" style="width:auto;padding:8px 12px;font-size:12px;" type="button">👆 دخول الإدارة بالبصمة</button>
         </div>
       </div>
 
@@ -477,7 +488,10 @@
             <h2 style="margin:0;">✅ التحقق من الحساب</h2>
             <p style="margin:4px 0 0;color:var(--muted);font-size:13px;">الأسماء التي تنتظر التحقق داخل السيت: قبول أو رفض، ثم فتح الملف وتعديله.</p>
           </div>
-          <button id="btnRefreshProfiles" class="ghost" style="width:auto;" type="button">تحديث</button>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button id="btnAdminEnrollBio" class="navy" style="width:auto;" type="button">👆 حفظ بصمة الإدارة</button>
+            <button id="btnRefreshProfiles" class="ghost" style="width:auto;" type="button">تحديث</button>
+          </div>
         </div>
         <div id="adminMsg" class="status"></div>
         <div id="adminList" style="margin-top:12px;"></div>
@@ -500,6 +514,9 @@
     const ADMIN_NOTIF_STORAGE_KEY = "agodent_admin_notifications_v1";
     const STUDENT_NOTIF_STORAGE_KEY = "agodent_student_notifications_v1";
     const LOCAL_REQUESTS_KEY = "agodent_local_requests_v1";
+    const SESSION_STORAGE_KEY = "agodent_session_v1";
+    const ADMIN_ACCOUNT_KEY = "agodent_admin_account_v1";
+    const ADMIN_PASSKEY_KEY = "agodent_admin_passkey_id_v1";
     const ADMIN_ACCESS_CODES = ["AGODENT-ADMIN-2026"];
 
     const I18N = {
@@ -515,7 +532,7 @@
     const state = {
       role: "student", mode: "signup", user: null, pending: null, year: "1ere", view: "home",
       theme: "light", lang: "ar", avatar: "", favorites: [], account: null, passkeyId: "",
-      adminProfiles: [], acceptedIds: {}
+      adminAccount: null, adminPasskeyId: "", adminProfiles: [], acceptedIds: {}
     };
 
     const $ = (id) => document.getElementById(id);
@@ -523,19 +540,22 @@
     const norm = (s) => (s || "").trim().toLowerCase();
     const isAdminSession = () => state.user?.role === "admin";
     const activeNotifChannel = () => isAdminSession() ? "admin" : "student";
-    const activeNotifStorageKey = () => isAdminSession() ? ADMIN_NOTIF_STORAGE_KEY : STUDENT_NOTIF_STORAGE_KEY;
+
+    function persistSession() {
+      try {
+        localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({
+          user: state.user,
+          pending: state.pending,
+          year: state.year,
+          view: state.view
+        }));
+      } catch (_) {}
+    }
 
     function syncRoleVisibility() {
       const admin = isAdminSession();
       $("btnNotifications").classList.remove("hidden");
       $("drawerVerificationItem").classList.toggle("hidden", !admin);
-      if ($("notifTitleText")) {
-        const label = admin ? "إشعارات الإدارة" : "إشعاراتي";
-        const count = loadNotifications("admin").filter((n) => !n.read).length;
-        const currentCount = loadNotifications(activeNotifChannel()).filter((n) => !n.read).length;
-        $("notifTitleText").innerHTML = `${label} (<span id="notifCounterText">${currentCount}</span>)`;
-        void count;
-      }
     }
 
     function loadNotifications(channel = activeNotifChannel()) {
@@ -672,6 +692,12 @@
         $("returningSub").textContent = state.account.verified ? "مقبول ✓ — دخول بالبصمة أو بالرمز" : "بانتظار قبول الإدارة ⏳";
       }
 
+      const hasAdminPasskey = Boolean(state.adminPasskeyId) && Boolean(state.adminAccount);
+      $("returningAdminBox").classList.toggle("hidden", !isAdmin || !hasAdminPasskey);
+      if (hasAdminPasskey) {
+        $("returningAdminName").textContent = state.adminAccount.name || "Admin";
+      }
+
       if (isAdmin) {
         $("fieldNameFr").classList.add("hidden");
         $("fieldYear").classList.add("hidden");
@@ -680,7 +706,7 @@
         $("lblNameAr").textContent = "اسم الإداري";
         $("lblCode").textContent = "رمز الإدارة";
         $("authHeading").textContent = pack.roleAdmin;
-        $("authDesc").textContent = "أدخل اسم الإداري ورمز الإدارة.";
+        $("authDesc").textContent = "سجّل مرة واحدة بالاسم والرمز، وبعدها يمكنك الدخول بالبصمة.";
         $("btnAuthSubmit").textContent = pack.roleAdmin;
       } else {
         const isSignup = state.mode === "signup";
@@ -714,28 +740,60 @@
       try { localStorage.setItem("agodent_lang", next); } catch (_) {}
     }
 
-    async function enrollPasskey(label) {
-      if (!window.PublicKeyCredential) return false;
+    async function enrollPasskey(label, targetRole = "student") {
+      if (!window.PublicKeyCredential || !navigator.credentials?.create) return false;
       const cred = await navigator.credentials.create({
         publicKey: {
           challenge: crypto.getRandomValues(new Uint8Array(16)),
           rp: { name: "GROUPE AGODENT" },
-          user: { id: crypto.getRandomValues(new Uint8Array(16)), name: "student@agodent.local", displayName: label || "Student" },
-          pubKeyCredParams: [{ type: "public-key", alg: -7 }],
+          user: {
+            id: crypto.getRandomValues(new Uint8Array(16)),
+            name: targetRole === "admin" ? "admin@agodent.local" : "student@agodent.local",
+            displayName: label || (targetRole === "admin" ? "Admin" : "Student")
+          },
+          pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
           authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required" }
         }
       });
       if (cred?.id) {
-        state.passkeyId = cred.id;
-        try { localStorage.setItem("agodent_passkey_id", cred.id); } catch (_) {}
+        if (targetRole === "admin") {
+          state.adminPasskeyId = cred.id;
+          try { localStorage.setItem(ADMIN_PASSKEY_KEY, cred.id); } catch (_) {}
+        } else {
+          state.passkeyId = cred.id;
+          try { localStorage.setItem("agodent_passkey_id", cred.id); } catch (_) {}
+        }
         $("bioStatusBadge").textContent = "ON";
         return true;
       }
       return false;
     }
 
-    async function loginWithPasskey() {
-      if (!window.PublicKeyCredential || !state.passkeyId || !state.account) {
+    async function loginWithPasskey(preferredRole = null) {
+      const targetRole = preferredRole || state.role;
+      if (!window.PublicKeyCredential || !navigator.credentials?.get) {
+        return setMsg($("authMsg"), "البصمة غير مدعومة على هذا المتصفح أو الجهاز.", "warn");
+      }
+
+      if (targetRole === "admin") {
+        if (!state.adminPasskeyId || !state.adminAccount) {
+          return setMsg($("authMsg"), "سجّل دخولك كإداري مرة واحدة أولاً ثم احفظ البصمة.", "warn");
+        }
+        const raw = Uint8Array.from(atob(state.adminPasskeyId.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+        await navigator.credentials.get({
+          publicKey: {
+            challenge: crypto.getRandomValues(new Uint8Array(16)),
+            allowCredentials: [{ type: "public-key", id: raw, transports: ["internal"] }],
+            userVerification: "required"
+          }
+        });
+        state.user = { name: state.adminAccount.name || "Admin", role: "admin" };
+        state.pending = null;
+        persistSession();
+        return render();
+      }
+
+      if (!state.passkeyId || !state.account) {
         return setMsg($("authMsg"), "البصمة غير مفعلة على هذا الجهاز بعد.", "warn");
       }
       const raw = Uint8Array.from(atob(state.passkeyId.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
@@ -749,10 +807,13 @@
       if (!state.account.verified) {
         state.pending = { ...state.account };
         state.user = null;
+        persistSession();
         return render();
       }
       state.user = { ...state.account, role: "student" };
+      state.pending = null;
       state.year = state.account.year || "1ere";
+      persistSession();
       render();
     }
 
@@ -1012,7 +1073,12 @@
 
       if (state.role === "admin") {
         if (!ADMIN_ACCESS_CODES.includes(code)) return setMsg($("authMsg"), "رمز الإدارة غير صحيح.", "err");
-        state.user = { name: nameAr || "Admin", role: "admin" };
+        const adminAcc = { name: nameAr || "Admin", role: "admin" };
+        state.adminAccount = adminAcc;
+        try { localStorage.setItem(ADMIN_ACCOUNT_KEY, JSON.stringify(adminAcc)); } catch (_) {}
+        state.user = adminAcc;
+        state.pending = null;
+        persistSession();
         return render();
       }
 
@@ -1031,11 +1097,13 @@
         }
         if (!acc.verified) {
           state.pending = { ...acc };
+          persistSession();
           return render();
         }
         state.account = acc;
         state.user = { ...acc, role: "student" };
         state.year = acc.year || "1ere";
+        persistSession();
         return render();
       }
 
@@ -1044,11 +1112,12 @@
       try { localStorage.setItem("agodent_account", JSON.stringify(payload)); } catch (_) {}
 
       if ($("chkEnrollBio").checked) {
-        try { await enrollPasskey(nameFr || nameAr); } catch (_) {}
+        try { await enrollPasskey(nameFr || nameAr, "student"); } catch (_) {}
       }
 
       await notifyAdminRequest(payload);
       state.pending = payload;
+      persistSession();
       render();
     });
 
@@ -1060,6 +1129,7 @@
         try { localStorage.setItem("agodent_account", JSON.stringify(state.account)); } catch (_) {}
         state.user = { ...state.account, role: "student" };
         state.pending = null;
+        persistSession();
         return render();
       }
       if (sb) {
@@ -1070,6 +1140,7 @@
             try { localStorage.setItem("agodent_account", JSON.stringify(state.account)); } catch (_) {}
             state.user = { ...state.account, role: "student" };
             state.pending = null;
+            persistSession();
             return render();
           }
         } catch (_) {}
@@ -1077,13 +1148,28 @@
       setMsg($("pendingMsg"), "مازال الطلب قيد الانتظار من الإدارة.", "warn");
     });
 
-    $("btnReturningBio").addEventListener("click", () => loginWithPasskey().catch(() => setMsg($("authMsg"), "تعذر الدخول بالبصمة.", "err")));
-    $("btnFormBio").addEventListener("click", () => loginWithPasskey().catch(() => setMsg($("authMsg"), "تعذر الدخول بالبصمة.", "err")));
-    $("btnEnrollBio").addEventListener("click", () => enrollPasskey(state.user?.nameFr || "Student").then((ok) => setMsg($("settingsMsg"), ok ? "تم تفعيل البصمة ✓" : "غير مدعوم", ok ? "ok" : "warn")));
+    $("btnReturningBio").addEventListener("click", () => loginWithPasskey("student").catch(() => setMsg($("authMsg"), "تعذر الدخول بالبصمة.", "err")));
+    $("btnReturningAdminBio").addEventListener("click", () => loginWithPasskey("admin").catch(() => setMsg($("authMsg"), "تعذر دخول الإدارة بالبصمة.", "err")));
+    $("btnFormBio").addEventListener("click", () => loginWithPasskey(state.role).catch(() => setMsg($("authMsg"), "تعذر الدخول بالبصمة.", "err")));
+    $("btnAdminEnrollBio").addEventListener("click", () => {
+      const label = state.user?.name || state.adminAccount?.name || "Admin";
+      enrollPasskey(label, "admin")
+        .then((ok) => setMsg($("adminMsg"), ok ? "تم حفظ بصمة الإدارة ✓ من بعد غتقدر تدخل بالبصمة." : "البصمة غير مدعومة على هذا الجهاز.", ok ? "ok" : "warn"))
+        .catch(() => setMsg($("adminMsg"), "تعذر حفظ بصمة الإدارة.", "err"));
+    });
+    $("btnEnrollBio").addEventListener("click", () => enrollPasskey(state.user?.nameFr || "Student", "student").then((ok) => setMsg($("settingsMsg"), ok ? "تم تفعيل البصمة ✓" : "غير مدعوم", ok ? "ok" : "warn")));
     $("btnSwitchNewAccount").addEventListener("click", () => { state.account = null; try { localStorage.removeItem("agodent_account"); } catch (_) {} state.mode = "signup"; syncAuthUI(); });
 
-    $("btnLogout").addEventListener("click", () => { state.user = null; state.pending = null; state.view = "home"; render(); });
-    $("btnPendingLogout").addEventListener("click", () => { state.user = null; state.pending = null; render(); });
+    $("btnLogout").addEventListener("click", () => {
+      const wasAdmin = isAdminSession();
+      state.user = null;
+      state.pending = null;
+      state.view = "home";
+      state.role = wasAdmin ? "admin" : "student";
+      persistSession();
+      render();
+    });
+    $("btnPendingLogout").addEventListener("click", () => { state.user = null; state.pending = null; persistSession(); render(); });
     $("btnRefreshProfiles").addEventListener("click", loadAdminRequests);
     $("btnTheme").addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
     $("btnMenu").addEventListener("click", () => { syncRoleVisibility(); $("sideDrawer").classList.add("open"); $("drawerBackdrop").classList.remove("hidden"); });
@@ -1100,10 +1186,10 @@
         return;
       }
       if (act === "lang") $("langModal").classList.remove("hidden");
-      if (act === "settings") { state.view = "settings"; render(); }
-      if (act === "favorites") { state.view = "favorites"; render(); }
+      if (act === "settings") { state.view = "settings"; persistSession(); render(); }
+      if (act === "favorites") { state.view = "favorites"; persistSession(); render(); }
       if (act === "cmd") { $("cmdModal").classList.remove("hidden"); $("cmdInput").focus(); }
-      if (act === "biometric") enrollPasskey(state.user?.nameFr || "Student").catch(() => {});
+      if (act === "biometric") enrollPasskey(isAdminSession() ? (state.user?.name || "Admin") : (state.user?.nameFr || "Student"), isAdminSession() ? "admin" : "student").catch(() => {});
     }));
     $("btnCloseLangModal").addEventListener("click", () => $("langModal").classList.add("hidden"));
     document.querySelectorAll("[data-select-lang]").forEach((b) => b.addEventListener("click", () => { applyLang(b.dataset.selectLang); $("langModal").classList.add("hidden"); }));
@@ -1111,15 +1197,15 @@
     $("cmdInput").addEventListener("input", (e) => {
       const q = norm(e.target.value);
       const items = [["home", t().home], ["courses", t().courses], ["quiz", t().quiz], ["grades", t().grades], ["profile", t().profile], ["settings", t().settings], ["favorites", t().favorites]].filter((x) => !q || norm(x[1]).includes(q));
-      $("cmdResults").innerHTML = items.map((x) => `<button class="drawer-item" type="button" onclick="state.view='${x[0]}';$('cmdModal').classList.add('hidden');render();"><span>${x[1]}</span><span>↵</span></button>`).join("");
+      $("cmdResults").innerHTML = items.map((x) => `<button class="drawer-item" type="button" onclick="state.view='${x[0]}';persistSession();$('cmdModal').classList.add('hidden');render();"><span>${x[1]}</span><span>↵</span></button>`).join("");
     });
 
     $("roleStudent").addEventListener("click", () => { state.role = "student"; syncAuthUI(); });
     $("roleAdmin").addEventListener("click", () => { state.role = "admin"; syncAuthUI(); });
     $("tabSignup").addEventListener("click", () => { state.mode = "signup"; syncAuthUI(); });
     $("tabLogin").addEventListener("click", () => { state.mode = "login"; syncAuthUI(); });
-    document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => { state.view = b.dataset.view; render(); }));
-    document.querySelectorAll("#yearPicker .chip").forEach((b) => b.addEventListener("click", () => { state.year = b.dataset.year; render(); }));
+    document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => { state.view = b.dataset.view; persistSession(); render(); }));
+    document.querySelectorAll("#yearPicker .chip").forEach((b) => b.addEventListener("click", () => { state.year = b.dataset.year; persistSession(); render(); }));
 
     $("inpAvatarFile").addEventListener("change", (e) => {
       const f = e.target.files?.[0]; if (!f) return;
@@ -1147,13 +1233,23 @@
         applyLang(localStorage.getItem("agodent_lang") || "ar");
         state.account = JSON.parse(localStorage.getItem("agodent_account") || "null");
         state.passkeyId = localStorage.getItem("agodent_passkey_id") || "";
+        state.adminAccount = JSON.parse(localStorage.getItem(ADMIN_ACCOUNT_KEY) || "null");
+        state.adminPasskeyId = localStorage.getItem(ADMIN_PASSKEY_KEY) || "";
         state.avatar = localStorage.getItem("agodent_avatar") || "";
         state.favorites = JSON.parse(localStorage.getItem("agodent_favorites") || "[]");
+        const sess = JSON.parse(localStorage.getItem(SESSION_STORAGE_KEY) || "null");
+        if (sess) {
+          state.user = sess.user || null;
+          state.pending = sess.pending || null;
+          state.year = sess.year || "1ere";
+          state.view = sess.view || "home";
+          if (state.user?.role === "admin") state.role = "admin";
+        }
       } catch (_) {}
-      if (state.passkeyId) $("bioStatusBadge").textContent = "ON";
+      if (state.passkeyId || state.adminPasskeyId) $("bioStatusBadge").textContent = "ON";
       updatePendingVerifyBadge(loadLocalRequests());
-      renderNotifications();
       subscribeRealtimeNotifications();
+      renderNotifications();
       render();
     })();
   </script>
