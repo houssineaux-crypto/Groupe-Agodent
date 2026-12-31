@@ -34,6 +34,7 @@
       --bg-img-opacity: 0.52;
       --bg-img-filter: saturate(1.38) contrast(1.16) brightness(1.04);
       --bg-overlay: linear-gradient(180deg, rgba(238, 243, 250, 0.36), rgba(238, 243, 250, 0.62));
+      --ease-fast: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     html[data-theme="dark"] {
@@ -66,9 +67,8 @@
       --bg-overlay: linear-gradient(180deg, rgba(5, 10, 20, 0.34), rgba(5, 10, 20, 0.6));
     }
 
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; transition: background-color 0.2s var(--ease-fast), color 0.2s var(--ease-fast), border-color 0.2s var(--ease-fast), transform 0.22s var(--ease-fast), opacity 0.2s var(--ease-fast); }
     body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 98px; position: relative; overflow-x: hidden; }
-    .scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: linear-gradient(90deg, var(--red), #60a5fa, #34d399); z-index: 60; pointer-events: none; }
     .bg-poster { position: fixed; inset: 0; z-index: -2; background-image: var(--bg-poster-url, none); background-size: cover; background-position: center; opacity: var(--bg-img-opacity); filter: var(--bg-img-filter); transform: scale(1.03); pointer-events: none; }
     .bg-poster-overlay { position: fixed; inset: 0; z-index: -1; background: var(--bg-overlay); pointer-events: none; }
 
@@ -79,11 +79,29 @@
     .brand-title { font-size: 13px; line-height: 1.15; white-space: nowrap; }
     .brand-sub { font-size: 10px; opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px; }
     .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; position: relative; }
-    .glass-icon-btn { position: relative; width: 36px; height: 36px; padding: 0; border-radius: 11px; background: var(--pill-bg); border: 1px solid var(--pill-border); color: #fff; display: grid; place-items: center; cursor: pointer; }
-    .glass-icon-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+    .glass-icon-btn { position: relative; width: 36px; height: 36px; padding: 0; border-radius: 11px; background: var(--pill-bg); border: 1px solid var(--pill-border); color: #fff; display: grid; place-items: center; cursor: pointer; will-change: transform; }
+    .glass-icon-btn:hover { transform: translateY(-1.5px) scale(1.04); background: rgba(255, 255, 255, 0.24); }
+    .glass-icon-btn:active { transform: scale(0.92); }
+    .glass-icon-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; transition: transform 0.26s var(--ease-fast), opacity 0.2s var(--ease-fast); will-change: transform; }
+    .glass-icon-btn.icon-swap svg { animation: iconSwap 0.34s var(--ease-fast) both; }
+    #btnTheme:hover #iconMoon, #btnTheme:hover #iconSun { transform: rotate(22deg) scale(1.08); }
+    #btnMenu.is-open svg { transform: rotate(90deg) scale(1.05); }
+    #btnNotifications:hover svg { animation: bellWiggle 0.45s var(--ease-fast); }
+
+    @keyframes iconSwap {
+      0% { opacity: 0.35; transform: scale(0.72) rotate(-35deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    @keyframes bellWiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-14deg); }
+      60% { transform: rotate(12deg); }
+    }
 
     .notif-badge { position: absolute; top: -5px; inset-inline-end: -5px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--red); color: #fff; font-size: 10px; font-weight: 900; line-height: 18px; text-align: center; border: 2px solid var(--navy-2); }
-    .notif-popover { position: fixed; top: 66px; inset-inline-end: 14px; width: min(370px, calc(100vw - 28px)); max-height: 72vh; overflow-y: auto; background: var(--glass-strong); backdrop-filter: blur(22px); border: 1px solid var(--glass-border); border-radius: 18px; box-shadow: var(--shadow); padding: 12px; z-index: 56; }
+    .notif-popover { position: fixed; top: 66px; inset-inline-end: 14px; width: min(370px, calc(100vw - 28px)); max-height: 72vh; overflow-y: auto; background: var(--glass-strong); backdrop-filter: blur(22px); border: 1px solid var(--glass-border); border-radius: 18px; box-shadow: var(--shadow); padding: 12px; z-index: 56; animation: popoverIn 0.22s var(--ease-fast) both; }
+    @keyframes popoverIn { from { opacity: 0; transform: translateY(-6px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
     .notif-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
     .notif-actions { display: flex; gap: 6px; }
     .notif-mini-btn { width: auto; padding: 5px 9px; font-size: 11px; border-radius: 9px; }
@@ -99,8 +117,8 @@
     .btn-logout-sm { width: auto; padding: 4px 8px; border-radius: 999px; font-size: 10px; background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
 
     main { max-width: 980px; margin: -8px auto 0; padding: 0 14px; }
-    @keyframes portalEnter { from { opacity: 0; transform: translateY(12px) scale(0.988); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    .portal-anim { animation: portalEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes portalEnter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .portal-anim { animation: portalEnter 0.26s var(--ease-fast) both; }
     .card { background: var(--glass); backdrop-filter: blur(18px); border: 1px solid var(--glass-border); border-radius: 20px; padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow); }
     .role-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--soft); padding: 5px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 12px; }
     .role-btn { background: transparent; color: var(--muted); border: 1px solid transparent; padding: 9px 10px; border-radius: 10px; font-size: 13px; }
@@ -110,6 +128,7 @@
     input, select, button { width: 100%; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--border); font-size: 14px; }
     input, select { background: var(--empty-bg); color: var(--text); }
     button { background: linear-gradient(135deg, var(--red), #be123c); color: #fff; border: none; font-weight: 700; cursor: pointer; }
+    button:active { transform: scale(0.97); }
     button.navy { background: linear-gradient(135deg, var(--navy), #1e40af); }
     button.ghost { background: var(--soft); color: var(--text); border: 1px solid var(--glass-border); }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
@@ -130,38 +149,70 @@
     .status.warn { background: var(--warn-bg); color: var(--warn); }
     .hidden { display: none !important; }
 
-    .drawer-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,0.52); backdrop-filter: blur(4px); z-index: 45; }
-    .drawer { position: fixed; top: 0; bottom: 0; width: min(340px, 88vw); background: var(--glass-strong); backdrop-filter: blur(22px); border: 1px solid var(--glass-border); z-index: 50; padding: 18px 16px; overflow-y: auto; transition: transform 0.28s cubic-bezier(0.22,1,0.36,1); }
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,0.52); backdrop-filter: blur(4px); z-index: 45; animation: fadeBackdrop 0.22s var(--ease-fast) both; }
+    .drawer-backdrop.closing { animation: fadeBackdropOut 0.2s var(--ease-fast) both; }
+    .drawer { position: fixed; top: 0; bottom: 0; width: min(340px, 88vw); background: var(--glass-strong); backdrop-filter: blur(22px); border: 1px solid var(--glass-border); z-index: 50; padding: 18px 16px; overflow-y: auto; transition: transform 0.28s var(--ease-fast); will-change: transform; }
     html[dir="rtl"] .drawer { right: 0; transform: translateX(100%); }
     html[dir="rtl"] .drawer.open { transform: translateX(0); }
     html[dir="ltr"] .drawer { left: 0; transform: translateX(-100%); }
     html[dir="ltr"] .drawer.open { transform: translateX(0); }
-    .drawer-item { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: 14px; background: var(--soft); color: var(--text); border: 1px solid var(--glass-border); margin-bottom: 8px; font-size: 14px; }
+    .drawer-item { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: 14px; background: var(--soft); color: var(--text); border: 1px solid var(--glass-border); margin-bottom: 8px; font-size: 14px; will-change: transform, opacity; }
+    .drawer.open .drawer-item { animation: drawerItemIn 0.26s var(--ease-fast) both; }
+    .drawer.open .drawer-item:nth-child(2) { animation-delay: 0.03s; }
+    .drawer.open .drawer-item:nth-child(3) { animation-delay: 0.06s; }
+    .drawer.open .drawer-item:nth-child(4) { animation-delay: 0.09s; }
+    .drawer.open .drawer-item:nth-child(5) { animation-delay: 0.12s; }
+    .drawer.open .drawer-item:nth-child(6) { animation-delay: 0.15s; }
+    .drawer.open .drawer-item:nth-child(7) { animation-delay: 0.18s; }
+    .drawer.open .drawer-item:nth-child(8) { animation-delay: 0.21s; }
+    .drawer-item:hover { transform: translateY(-1px); }
+    @keyframes drawerItemIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-    @keyframes modalPop { from { opacity: 0; transform: translateY(18px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,0.62); backdrop-filter: blur(8px); z-index: 58; display: grid; place-items: center; padding: 16px; }
-    .lang-modal-card { width: 100%; max-width: 560px; background: var(--glass-strong); border: 1px solid var(--glass-border); border-radius: 24px; padding: 18px; animation: modalPop 0.28s ease both; max-height: 90vh; overflow-y: auto; }
+    @keyframes fadeBackdrop { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes fadeBackdropOut { from { opacity: 1; } to { opacity: 0; } }
+    @keyframes modalPop { from { opacity: 0; transform: translateY(16px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes modalOut { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(12px) scale(0.96); } }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,0.62); backdrop-filter: blur(8px); z-index: 58; display: grid; place-items: center; padding: 16px; animation: fadeBackdrop 0.22s var(--ease-fast) both; }
+    .modal-backdrop.closing { animation: fadeBackdropOut 0.2s var(--ease-fast) both; pointer-events: none; }
+    .modal-backdrop .lang-modal-card { animation: modalPop 0.26s var(--ease-fast) both; will-change: transform, opacity; }
+    .modal-backdrop.closing .lang-modal-card { animation: modalOut 0.19s var(--ease-fast) both; }
+    .lang-modal-card { width: 100%; max-width: 560px; background: var(--glass-strong); border: 1px solid var(--glass-border); border-radius: 24px; padding: 18px; max-height: 90vh; overflow-y: auto; }
     .lang-table { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 14px; }
     .lang-tile { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px; border-radius: 18px; background: var(--soft); color: var(--text); border: 1.5px solid var(--glass-border); text-align: start; }
     .lang-tile.active { border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37,99,235,0.25); }
     .flag-badge { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 24px; background: var(--glass); border: 1px solid var(--glass-border); }
-    .cmd-modal { position: fixed; inset: 0; background: rgba(2,6,23,0.6); backdrop-filter: blur(6px); z-index: 55; display: grid; place-items: start center; padding: 70px 14px 14px; }
-    .cmd-box { width: 100%; max-width: 520px; background: var(--glass-strong); border: 1px solid var(--glass-border); border-radius: 20px; padding: 14px; animation: modalPop 0.22s ease both; }
+    .cmd-modal { position: fixed; inset: 0; background: rgba(2,6,23,0.6); backdrop-filter: blur(6px); z-index: 55; display: grid; place-items: start center; padding: 70px 14px 14px; animation: fadeBackdrop 0.2s var(--ease-fast) both; }
+    .cmd-modal.closing { animation: fadeBackdropOut 0.18s var(--ease-fast) both; pointer-events: none; }
+    .cmd-box { width: 100%; max-width: 520px; background: var(--glass-strong); border: 1px solid var(--glass-border); border-radius: 20px; padding: 14px; animation: modalPop 0.22s var(--ease-fast) both; }
+    .cmd-modal.closing .cmd-box { animation: modalOut 0.18s var(--ease-fast) both; }
     .avatar-preview { width: 78px; height: 78px; border-radius: 22px; object-fit: cover; border: 2px solid var(--glass-border); background: var(--empty-bg); display: grid; place-items: center; font-weight: 900; font-size: 22px; color: var(--navy); }
     .profile-summary-box { padding: 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--empty-bg); margin-top: 12px; font-size: 13px; line-height: 1.7; }
     .hub-list { display: grid; gap: 10px; margin-top: 14px; }
-    .hub-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 14px; border-radius: 16px; background: var(--soft); border: 1px solid var(--glass-border); text-decoration: none; color: var(--text); }
+    .hub-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 14px; border-radius: 16px; background: var(--soft); border: 1px solid var(--glass-border); text-decoration: none; color: var(--text); will-change: transform, opacity; animation: hubCardIn 0.25s var(--ease-fast) both; }
+    .hub-card:nth-child(2) { animation-delay: 0.05s; }
+    .hub-card:nth-child(3) { animation-delay: 0.1s; }
+    .hub-card:nth-child(4) { animation-delay: 0.15s; }
+    .hub-card:not(.disabled):hover { transform: translateY(-2px); }
+    .hub-card:not(.disabled):active { transform: scale(0.98); }
     .hub-card.disabled { opacity: 0.65; pointer-events: none; }
+    @keyframes hubCardIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
     .bottom-nav { position: fixed; bottom: 10px; left: 12px; right: 12px; max-width: 980px; margin: 0 auto; background: var(--glass-strong); backdrop-filter: blur(18px); border: 1px solid var(--glass-border); border-radius: 20px; box-shadow: var(--shadow); display: flex; justify-content: space-around; padding: 6px; z-index: 30; }
-    .nav-btn { flex: 1; background: transparent; color: var(--muted); border-radius: 14px; padding: 8px 4px; font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 3px; border: 1px solid transparent; }
+    .nav-btn { flex: 1; background: transparent; color: var(--muted); border-radius: 14px; padding: 8px 4px; font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 3px; border: 1px solid transparent; will-change: transform; }
+    .nav-btn:hover { transform: translateY(-1.5px); color: var(--text); }
+    .nav-btn:active { transform: scale(0.94); }
     .nav-btn.active { color: var(--text); background: var(--soft); border-color: var(--glass-border); font-weight: 800; }
-    .nav-ico { width: 22px; height: 22px; border-radius: 8px; display: grid; place-items: center; background: var(--badge-bg); border: 1px solid var(--glass-border); }
+    .nav-ico { width: 22px; height: 22px; border-radius: 8px; display: grid; place-items: center; background: var(--badge-bg); border: 1px solid var(--glass-border); transition: transform 0.24s var(--ease-fast); will-change: transform; }
+    .nav-btn.active .nav-ico { transform: translateY(-2px) scale(1.1); }
     .nav-ico svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2.1; }
+    .nav-btn.icon-swap .nav-ico svg { animation: iconSwap 0.3s var(--ease-fast) both; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
   </style>
 </head>
 <body>
-  <div id="scrollProgress" class="scroll-progress"></div>
   <div id="bgPoster" class="bg-poster"></div>
   <div class="bg-poster-overlay"></div>
 
@@ -692,6 +743,59 @@
     const categoryLabel = (c) => t().categories?.[c] || c || "عادي";
     const displayStudentName = (p) => state.lang === "ar" ? (p.full_name_ar || p.full_name_fr || p.full_name || "—") : (p.full_name_fr || p.full_name_ar || p.full_name || "—");
 
+    function triggerIconSwap(el) {
+      if (!el) return;
+      el.classList.remove("icon-swap");
+      void el.offsetWidth;
+      el.classList.add("icon-swap");
+      setTimeout(() => el.classList.remove("icon-swap"), 360);
+    }
+
+    const modalTimers = new WeakMap();
+    function openModal(el) {
+      if (!el) return;
+      if (modalTimers.has(el)) { clearTimeout(modalTimers.get(el)); modalTimers.delete(el); }
+      el.classList.remove("closing");
+      el.classList.remove("hidden");
+    }
+    function closeModal(el) {
+      if (!el || el.classList.contains("hidden") || el.classList.contains("closing")) return;
+      el.classList.add("closing");
+      const timer = setTimeout(() => {
+        el.classList.add("hidden");
+        el.classList.remove("closing");
+        modalTimers.delete(el);
+      }, 200);
+      modalTimers.set(el, timer);
+    }
+
+    let drawerTimer = null;
+    function openDrawer() {
+      syncRoleVisibility();
+      renderAuditLog();
+      if (drawerTimer) { clearTimeout(drawerTimer); drawerTimer = null; }
+      const backdrop = $("drawerBackdrop");
+      const drawer = $("sideDrawer");
+      backdrop.classList.remove("closing", "hidden");
+      drawer.classList.add("open");
+      $("btnMenu").classList.add("is-open");
+      triggerIconSwap($("btnMenu"));
+    }
+    function closeDrawer() {
+      const backdrop = $("drawerBackdrop");
+      const drawer = $("sideDrawer");
+      drawer.classList.remove("open");
+      $("btnMenu").classList.remove("is-open");
+      if (!backdrop.classList.contains("hidden")) {
+        backdrop.classList.add("closing");
+        drawerTimer = setTimeout(() => {
+          backdrop.classList.add("hidden");
+          backdrop.classList.remove("closing");
+          drawerTimer = null;
+        }, 200);
+      }
+    }
+
     function renderHubModals() {
       const pack = t();
       const gmailHref = CONTACT_CONFIG.gmail ? `mailto:${CONTACT_CONFIG.gmail}` : "";
@@ -715,7 +819,7 @@
         const lbl = accLabelMap[acc.id] || acc.id;
         return acc.url
           ? `<a class="hub-card" href="${acc.url}" target="_blank" rel="noopener"><div><strong>${acc.icon} ${lbl}</strong><div class="student-meta">${acc.url}</div></div><span class="badge">${pack.openAction}</span></a>`
-          : `<div class="hub-card disabled"><div><strong>${acc.icon} ${lbl}</strong><div class="student-meta">${pack.notConfigured}</div></div><span class="badge">${pack.notConfigured}</span></div>`;
+          : `<div class="hub-card disabled"><div><strong>${acc.icon} ${lbl}</strong><div class="student-meta">${acc.notConfigured}</div></div><span class="badge">${pack.notConfigured}</span></div>`;
       }).join("");
     }
 
@@ -887,6 +991,7 @@
       document.documentElement.setAttribute("data-theme", next);
       $("iconMoon").classList.toggle("hidden", next === "dark");
       $("iconSun").classList.toggle("hidden", next !== "dark");
+      triggerIconSwap($("btnTheme"));
       try { localStorage.setItem("agodent_theme", next); } catch (_) {}
     }
 
@@ -1183,12 +1288,12 @@
         <div><strong>${pack.lblStatus}:</strong> ${status === "accepted" ? pack.statusAccepted : pack.statusPending}</div>
       `;
       $("editProfileMsg").className = "status";
-      $("studentProfileModal").classList.remove("hidden");
+      openModal($("studentProfileModal"));
     };
 
-    $("btnCloseProfileModal").addEventListener("click", () => $("studentProfileModal").classList.add("hidden"));
-    $("btnCloseContactModal").addEventListener("click", () => $("contactModal").classList.add("hidden"));
-    $("btnCloseAccountsModal").addEventListener("click", () => $("accountsModal").classList.add("hidden"));
+    $("btnCloseProfileModal").addEventListener("click", () => closeModal($("studentProfileModal")));
+    $("btnCloseContactModal").addEventListener("click", () => closeModal($("contactModal")));
+    $("btnCloseAccountsModal").addEventListener("click", () => closeModal($("accountsModal")));
 
     $("editStudentProfileForm").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1201,7 +1306,7 @@
       const status = $("editStatus").value;
 
       if (status === "rejected") {
-        $("studentProfileModal").classList.add("hidden");
+        closeModal($("studentProfileModal"));
         return window.setStudentApproval(encodeURIComponent(id), "rejected");
       }
 
@@ -1265,7 +1370,7 @@
       document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === state.view));
     }
 
-    $("btnNotifications").addEventListener("click", (e) => { if (!isLoggedIn()) return; e.stopPropagation(); renderNotifications(); $("notifPopover").classList.toggle("hidden"); });
+    $("btnNotifications").addEventListener("click", (e) => { if (!isLoggedIn()) return; e.stopPropagation(); renderNotifications(); triggerIconSwap($("btnNotifications")); $("notifPopover").classList.toggle("hidden"); });
     document.addEventListener("click", (e) => {
       const pop = $("notifPopover");
       if (pop && !pop.classList.contains("hidden") && !pop.contains(e.target) && !$("btnNotifications").contains(e.target)) pop.classList.add("hidden");
@@ -1342,36 +1447,36 @@
     $("btnPendingLogout").addEventListener("click", () => { state.user = null; state.pending = null; persistSession(); render(); });
     $("btnRefreshProfiles").addEventListener("click", () => loadAdminRequests(false));
     $("btnTheme").addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
-    $("btnMenu").addEventListener("click", () => { syncRoleVisibility(); renderAuditLog(); $("sideDrawer").classList.add("open"); $("drawerBackdrop").classList.remove("hidden"); });
-    $("btnCloseDrawer").addEventListener("click", () => { $("sideDrawer").classList.remove("open"); $("drawerBackdrop").classList.add("hidden"); });
-    $("drawerBackdrop").addEventListener("click", () => { $("sideDrawer").classList.remove("open"); $("drawerBackdrop").classList.add("hidden"); });
+    $("btnMenu").addEventListener("click", openDrawer);
+    $("btnCloseDrawer").addEventListener("click", closeDrawer);
+    $("drawerBackdrop").addEventListener("click", closeDrawer);
     document.querySelectorAll("[data-drawer-action]").forEach((b) => b.addEventListener("click", () => {
       const act = b.dataset.drawerAction;
-      $("sideDrawer").classList.remove("open"); $("drawerBackdrop").classList.add("hidden");
-      if (act === "contact") { renderHubModals(); $("contactModal").classList.remove("hidden"); return; }
-      if (act === "accounts") { renderHubModals(); $("accountsModal").classList.remove("hidden"); return; }
-      if (act === "lang") { $("langModal").classList.remove("hidden"); return; }
+      closeDrawer();
+      if (act === "contact") { renderHubModals(); openModal($("contactModal")); return; }
+      if (act === "accounts") { renderHubModals(); openModal($("accountsModal")); return; }
+      if (act === "lang") { openModal($("langModal")); return; }
       if (!isLoggedIn()) return;
       if (act === "verification") { if (isAdminSession()) { state.adminSection = "verification"; persistSession(); render(); loadAdminRequests(false); } return; }
       if (act === "auditlog") { if (isAdminSession()) { state.adminSection = "auditlog"; persistSession(); render(); } return; }
       if (act === "settings" && isStudentSession()) { state.view = "settings"; persistSession(); render(); }
       if (act === "favorites" && isStudentSession()) { state.view = "favorites"; persistSession(); render(); }
-      if (act === "cmd" && isStudentSession()) { $("cmdModal").classList.remove("hidden"); $("cmdInput").focus(); }
+      if (act === "cmd" && isStudentSession()) { openModal($("cmdModal")); $("cmdInput").focus(); }
     }));
-    $("btnCloseLangModal").addEventListener("click", () => $("langModal").classList.add("hidden"));
-    document.querySelectorAll("[data-select-lang]").forEach((b) => b.addEventListener("click", () => { applyLang(b.dataset.selectLang); $("langModal").classList.add("hidden"); }));
-    $("btnCloseCmd").addEventListener("click", () => $("cmdModal").classList.add("hidden"));
+    $("btnCloseLangModal").addEventListener("click", () => closeModal($("langModal")));
+    document.querySelectorAll("[data-select-lang]").forEach((b) => b.addEventListener("click", () => { applyLang(b.dataset.selectLang); closeModal($("langModal")); }));
+    $("btnCloseCmd").addEventListener("click", () => closeModal($("cmdModal")));
     $("cmdInput").addEventListener("input", (e) => {
       const q = norm(e.target.value);
       const items = [["home", t().home], ["courses", t().courses], ["quiz", t().quiz], ["grades", t().grades], ["profile", t().profile], ["settings", t().settings], ["favorites", t().favorites]].filter((x) => !q || norm(x[1]).includes(q));
-      $("cmdResults").innerHTML = items.map((x) => `<button class="drawer-item" type="button" onclick="state.view='${x[0]}';persistSession();$('cmdModal').classList.add('hidden');render();"><span>${x[1]}</span><span>↵</span></button>`).join("");
+      $("cmdResults").innerHTML = items.map((x) => `<button class="drawer-item" type="button" onclick="state.view='${x[0]}';persistSession();closeModal($('cmdModal'));render();"><span>${x[1]}</span><span>↵</span></button>`).join("");
     });
 
     $("roleStudent").addEventListener("click", () => { state.role = "student"; syncAuthUI(); });
     $("roleAdmin").addEventListener("click", () => { state.role = "admin"; syncAuthUI(); });
     $("tabSignup").addEventListener("click", () => { state.mode = "signup"; syncAuthUI(); });
     $("tabLogin").addEventListener("click", () => { state.mode = "login"; syncAuthUI(); });
-    document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => { state.view = b.dataset.view; persistSession(); render(); }));
+    document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => { state.view = b.dataset.view; persistSession(); triggerIconSwap(b); render(); }));
 
     $("inpAvatarFile").addEventListener("change", (e) => {
       const f = e.target.files?.[0]; if (!f) return;
@@ -1388,10 +1493,6 @@
     });
 
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && isAdminSession()) loadAdminRequests(true); });
-    window.addEventListener("scroll", () => {
-      const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
-      $("scrollProgress").style.width = max > 0 ? `${(h.scrollTop / max) * 100}%` : "0%";
-    }, { passive: true });
 
     (function init() {
       applyPoster();
