@@ -430,16 +430,11 @@
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
           <div>
             <h2 style="margin:0;"><span data-i18n="welcome">مرحباً</span>، <span id="homeName">طالب</span></h2>
-            <p style="margin:4px 0 0;color:var(--muted);font-size:13px;"><span data-i18n="selectedYear">السنة المختارة</span>: <strong id="homeYearLabel">1ère année</strong></p>
+            <p style="margin:4px 0 0;color:var(--muted);font-size:13px;"><span data-i18n="selectedYear">السنة الدراسية</span>: <strong id="homeYearLabel">1ère année</strong></p>
           </div>
           <span class="badge ok">✓ Accepted</span>
         </div>
-        <div class="chips" id="yearPicker" style="margin-top:14px;">
-          <button class="chip" data-year="1ere" type="button">1ère année</button>
-          <button class="chip" data-year="2eme" type="button">2ème année</button>
-          <button class="chip" data-year="3eme" type="button">3ème année</button>
-        </div>
-        <div class="empty-box" style="margin-top:10px;" data-i18n="homeReady"></div>
+        <div class="empty-box" style="margin-top:12px;" data-i18n="homeReady"></div>
       </div>
 
       <div id="view-courses" class="card portal-anim hidden">
@@ -489,7 +484,7 @@
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
           <div>
             <h2 style="margin:0;">✅ التحقق من الحساب</h2>
-            <p style="margin:4px 0 0;color:var(--muted);font-size:13px;">الأسماء التي تنتظر التحقق داخل السيت: قبول أو رفض، وبعد القبول يظهر زر الملف الشخصي.</p>
+            <p style="margin:4px 0 0;color:var(--muted);font-size:13px;">الأسماء التي تنتظر التحقق داخل السيت: قبول أو رفض، وبعد القرار يظهر زر الملف الشخصي.</p>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <button id="btnAdminEnrollBio" class="navy" style="width:auto;" type="button">👆 حفظ بصمة الإدارة</button>
@@ -523,7 +518,7 @@
     const ADMIN_ACCESS_CODES = ["AGODENT-ADMIN-2026"];
 
     const I18N = {
-      ar: { dir: "rtl", badge: "🇲🇦 العربية", brandSub: "Prothèse Dentaire", logout: "خروج", menuTitle: "القائمة", settings: "⚙️ الإعدادات", favorites: "⭐ الدروس المفضلة", language: "🌐 تغيير اللغة", quickSearch: "⚡ انتقال سريع", langModalTitle: "اختيار لغة المنصة", langModalDesc: "يتحول المحتوى فوراً.", roleStudent: "تسجيل دخول كطالب", roleAdmin: "تسجيل دخول كإداري", signup: "حساب جديد", login: "دخول بالرمز", studyYear: "السنة الدراسية", welcome: "مرحباً", selectedYear: "السنة المختارة", homeReady: "الفضاء جاهز.", home: "الرئيسية", courses: "الدروس", quiz: "التدريب", grades: "النقط", profile: "حسابي", noGrades: "لا توجد نقط.", changeAvatar: "تغيير صورة الحساب", removeAvatar: "إزالة الصورة", sampleCourses: [{ title: "التشريح السني", tag: "Anatomie", desc: "مقدمة في التشريح السني." }, { title: "الأطقم الجزئية PAPR", tag: "Prothèse", desc: "تصميم الهياكل." }] },
+      ar: { dir: "rtl", badge: "🇲🇦 العربية", brandSub: "Prothèse Dentaire", logout: "خروج", menuTitle: "القائمة", settings: "⚙️ الإعدادات", favorites: "⭐ الدروس المفضلة", language: "🌐 تغيير اللغة", quickSearch: "⚡ انتقال سريع", langModalTitle: "اختيار لغة المنصة", langModalDesc: "يتحول المحتوى فوراً.", roleStudent: "تسجيل دخول كطالب", roleAdmin: "تسجيل دخول كإداري", signup: "حساب جديد", login: "دخول بالرمز", studyYear: "السنة الدراسية", welcome: "مرحباً", selectedYear: "السنة الدراسية", homeReady: "الفضاء جاهز.", home: "الرئيسية", courses: "الدروس", quiz: "التدريب", grades: "النقط", profile: "حسابي", noGrades: "لا توجد نقط.", changeAvatar: "تغيير صورة الحساب", removeAvatar: "إزالة الصورة", sampleCourses: [{ title: "التشريح السني", tag: "Anatomie", desc: "مقدمة في التشريح السني." }, { title: "الأطقم الجزئية PAPR", tag: "Prothèse", desc: "تصميم الهياكل." }] },
       fr: { dir: "ltr", badge: "🇫🇷 Français", brandSub: "Prothèse Dentaire", logout: "Déconnexion", menuTitle: "Menu", settings: "⚙️ Paramètres", favorites: "⭐ Favoris", language: "🌐 Langue", quickSearch: "⚡ Recherche", langModalTitle: "Langue", langModalDesc: "Changement instantané.", roleStudent: "Étudiant", roleAdmin: "Admin", signup: "Nouveau compte", login: "Connexion code", studyYear: "Année", welcome: "Bienvenue", selectedYear: "Année", homeReady: "Espace prêt.", home: "Accueil", courses: "Cours", quiz: "Quiz", grades: "Notes", profile: "Profil", noGrades: "Aucune note.", changeAvatar: "Photo", removeAvatar: "Supprimer", sampleCourses: [{ title: "Anatomie dentaire", tag: "Anatomie", desc: "Introduction." }, { title: "PAPR", tag: "Prothèse", desc: "Conception." }] },
       de: { dir: "ltr", badge: "🇩🇪 Deutsch", brandSub: "Zahntechnik", logout: "Abmelden", menuTitle: "Menü", settings: "⚙️ Einstellungen", favorites: "⭐ Favoriten", language: "🌐 Sprache", quickSearch: "⚡ Suche", langModalTitle: "Sprache", langModalDesc: "Sofort.", roleStudent: "Student", roleAdmin: "Admin", signup: "Neu", login: "Code-Login", studyYear: "Jahr", welcome: "Willkommen", selectedYear: "Jahr", homeReady: "Bereit.", home: "Start", courses: "Kurse", quiz: "Quiz", grades: "Noten", profile: "Profil", noGrades: "Keine Noten.", changeAvatar: "Foto", removeAvatar: "Entfernen", sampleCourses: [{ title: "Zahnanatomie", tag: "Anatomie", desc: "Einführung." }] },
       en: { dir: "ltr", badge: "🇬🇧 English", brandSub: "Dental Prosthetics", logout: "Logout", menuTitle: "Menu", settings: "⚙️ Settings", favorites: "⭐ Favorites", language: "🌐 Language", quickSearch: "⚡ Jump", langModalTitle: "Language", langModalDesc: "Instant.", roleStudent: "Student", roleAdmin: "Admin", signup: "Sign Up", login: "Code Login", studyYear: "Year", welcome: "Welcome", selectedYear: "Year", homeReady: "Ready.", home: "Home", courses: "Courses", quiz: "Quiz", grades: "Grades", profile: "Profile", noGrades: "No grades.", changeAvatar: "Photo", removeAvatar: "Remove", sampleCourses: [{ title: "Dental Anatomy", tag: "Anatomy", desc: "Overview." }] }
@@ -535,7 +530,7 @@
     const state = {
       role: "student", mode: "signup", user: null, pending: null, year: "1ere", view: "home",
       theme: "light", lang: "ar", avatar: "", favorites: [], account: null, passkeyId: "",
-      adminAccount: null, adminPasskeyId: "", adminProfiles: [], acceptedIds: {}, focusedRequestId: ""
+      adminAccount: null, adminPasskeyId: "", adminProfiles: [], acceptedIds: {}, decidedIds: {}, focusedRequestId: ""
     };
 
     const $ = (id) => document.getElementById(id);
@@ -873,10 +868,10 @@
       $("adminList").innerHTML = (state.adminProfiles || []).map((p, i) => {
         const pid = String(p.id ?? i);
         const isAccepted = Boolean(p.verified) || Boolean(state.acceptedIds[pid]);
+        const isRejected = p.status === "rejected" && !isAccepted;
+        const isDecided = isAccepted || isRejected || Boolean(state.decidedIds[pid]);
         const isFocused = state.focusedRequestId && String(p.id) === state.focusedRequestId;
-        const statusText = p.status === "rejected" && !isAccepted
-          ? "مرفوض ✕"
-          : (isAccepted ? "مقبول ✓" : "بانتظار التحقق ⏳");
+        const statusText = isRejected ? "مرفوض ✕" : (isAccepted ? "مقبول ✓" : "بانتظار التحقق ⏳");
 
         return `
           <div class="student-row ${isFocused ? "focused" : ""}" style="flex-direction:column;align-items:stretch;gap:8px;">
@@ -885,10 +880,12 @@
                 <strong>${p.full_name_ar || p.full_name || "طالب"}</strong>
                 <div class="student-meta">${p.full_name_fr || ""} • السنة: ${p.study_year || "1ere"} • الحالة: ${statusText}</div>
               </div>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button class="navy" style="width:auto;padding:7px 12px;font-size:12px;" onclick="setStudentApproval('${encodeURIComponent(pid)}', true)">قبول</button>
-                <button style="width:auto;padding:7px 12px;font-size:12px;" onclick="setStudentApproval('${encodeURIComponent(pid)}', false)">رفض</button>
-              </div>
+              ${!isDecided ? `
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button class="navy" style="width:auto;padding:7px 12px;font-size:12px;" onclick="setStudentApproval('${encodeURIComponent(pid)}', true)">قبول</button>
+                  <button style="width:auto;padding:7px 12px;font-size:12px;" onclick="setStudentApproval('${encodeURIComponent(pid)}', false)">رفض</button>
+                </div>
+              ` : ""}
             </div>
             ${isAccepted ? `
               <div style="border-top:1px dashed var(--border);padding-top:8px;display:flex;justify-content:flex-start;">
@@ -924,6 +921,7 @@
       const target = state.adminProfiles.find((p, i) => String(p.id ?? i) === id);
       if (!target) return;
 
+      state.decidedIds[id] = true;
       if (verified) state.acceptedIds[id] = true;
       else delete state.acceptedIds[id];
 
@@ -950,7 +948,7 @@
       target.status = verified ? "accepted" : "rejected";
       const studentName = target.full_name_ar || target.full_name || "طالب";
       pushNotification("student", verified ? "تم قبول حسابك ✓" : "تم تعليق حسابك", verified ? `مرحباً ${studentName}، يمكنك الدخول الآن.` : "يرجى مراجعة الإدارة.", String(target.id || ""));
-      setMsg($("adminMsg"), verified ? "تم قبول الحساب ✓ ظهر الآن زر «الملف الشخصي» لفتح ملف الطالب." : "تم رفض الحساب.", verified ? "ok" : "warn");
+      setMsg($("adminMsg"), verified ? "تم قبول الحساب ✓ ظهر الآن زر «الملف الشخصي»." : "تم رفض الحساب ✓", verified ? "ok" : "warn");
       renderAdminList(state.adminProfiles);
     };
 
@@ -1021,6 +1019,7 @@
         if (String(p.id ?? i) !== id) return p;
         return { ...p, full_name_ar: nameAr, full_name_fr: nameFr, study_year: year, verified };
       });
+      state.decidedIds[id] = true;
       if (verified) state.acceptedIds[id] = true;
       else delete state.acceptedIds[id];
 
@@ -1059,7 +1058,6 @@
       $("profileNameFr").textContent = state.user.nameFr;
       ["home", "courses", "quiz", "grades", "profile", "settings", "favorites"].forEach((v) => $("view-" + v).classList.toggle("hidden", state.view !== v));
       document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === state.view));
-      document.querySelectorAll("#yearPicker .chip").forEach((b) => b.classList.toggle("active", b.dataset.year === state.year));
     }
 
     $("btnNotifications").addEventListener("click", (e) => {
@@ -1146,21 +1144,23 @@
       if (!state.pending) return;
       const localMatch = loadLocalRequests().find((x) => norm(x.full_name_ar) === norm(state.pending.nameAr));
       if (localMatch?.verified) {
-        state.account = { ...state.pending, verified: true };
+        state.account = { ...state.pending, verified: true, year: localMatch.study_year || state.pending.year || "1ere" };
         try { localStorage.setItem("agodent_account", JSON.stringify(state.account)); } catch (_) {}
         state.user = { ...state.account, role: "student" };
         state.pending = null;
+        state.year = state.account.year || "1ere";
         persistSession();
         return render();
       }
       if (sb) {
         try {
-          const { data } = await sb.from("profiles").select("verified").eq("full_name_ar", state.pending.nameAr).maybeSingle();
+          const { data } = await sb.from("profiles").select("verified,study_year").eq("full_name_ar", state.pending.nameAr).maybeSingle();
           if (data?.verified) {
-            state.account = { ...state.pending, verified: true };
+            state.account = { ...state.pending, verified: true, year: data.study_year || state.pending.year || "1ere" };
             try { localStorage.setItem("agodent_account", JSON.stringify(state.account)); } catch (_) {}
             state.user = { ...state.account, role: "student" };
             state.pending = null;
+            state.year = state.account.year || "1ere";
             persistSession();
             return render();
           }
@@ -1226,7 +1226,6 @@
     $("tabSignup").addEventListener("click", () => { state.mode = "signup"; syncAuthUI(); });
     $("tabLogin").addEventListener("click", () => { state.mode = "login"; syncAuthUI(); });
     document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => { state.view = b.dataset.view; persistSession(); render(); }));
-    document.querySelectorAll("#yearPicker .chip").forEach((b) => b.addEventListener("click", () => { state.year = b.dataset.year; persistSession(); render(); }));
 
     $("inpAvatarFile").addEventListener("change", (e) => {
       const f = e.target.files?.[0]; if (!f) return;
