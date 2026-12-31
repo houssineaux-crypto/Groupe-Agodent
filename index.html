@@ -1163,11 +1163,149 @@
       state.user = { ...state.account, role: "student" }; state.pending = null; state.year = state.account.year || "1ere"; state.category = state.account.category || "عادي"; persistSession(); SoundFX.success(); render();
     }
 
-    async function syncRequestToSupabase(recordObj) { if (!sb) return { ok: false }; const baseRow = { full_name: recordObj.full_name, full_name_ar: recordObj.full_name_ar, full_name_fr: recordObj.full_name_fr, study_year: recordObj.study_year, role: "student", verified: Boolean(recordObj.verified) }; let res = await sb.from("profiles").upsert(baseRow, { onConflict: "full_name" }).select().maybeSingle(); if (!res.error) return { ok: true, data: res.data }; return { ok: false }; }
-    async function notifyAdminRequest(payload) { const localList = loadLocalRequests(), existingIdx = localList.findIndex((x) => norm(x.full_name_ar) === norm(payload.nameAr)); let reqId = existingIdx >= 0 ? localList[existingIdx].id : `local-${norm(payload.nameAr) || Date.now()}`; const recordObj = { id: reqId, full_name: `${payload.nameAr} (${payload.nameFr})`, full_name_ar: payload.nameAr, full_name_fr: payload.nameFr, study_year: payload.year, student_category: payload.category || "عادي", code: payload.code, role: "student", verified: false, status: "pending", created_at: new Date().toISOString() }; const sync = await syncRequestToSupabase(recordObj); if (sync.ok && sync.data?.id) { reqId = String(sync.data.id); recordObj.id = reqId; } if (existingIdx >= 0) localList[existingIdx] = recordObj; else localList.unshift(recordObj); saveLocalRequests(localList); updatePendingVerifyBadge(localList); pushNotification("admin", t().notifAdmin, `${payload.nameAr} (${payload.nameFr})`, String(reqId)); pushNotification("student", t().statusPending, payload.nameAr, String(reqId)); }
-    function renderAdminList(rows) { const pack = t(), visibleRows = (rows || []).filter((p) => p.status !== "rejected"); state.adminProfiles = visibleRows; updatePendingVerifyBadge(visibleRows); $("adminList").innerHTML = visibleRows.map((p, i) => { const pid = String(p.id ?? i), isAccepted = Boolean(p.verified) || Boolean(state.acceptedIds[pid]), isDecided = isAccepted || Boolean(state.decidedIds[pid]); const category = p.student_category || "عادي"; return `<div class="student-row" style="flex-direction:column;align-items:stretch;gap:8px;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><div><strong>${displayStudentName(p)}</strong><div class="student-meta">${pack.selectedYear}: ${yearLabel(p.study_year)} • ${pack.lblCategory}: ${categoryLabel(category)} • ${isAccepted ? pack.statusAccepted : pack.statusPending}</div></div>${!isDecided ? `<div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="navy" style="width:auto;padding:7px 12px;font-size:12px;" onclick="setStudentApproval('${encodeURIComponent(pid)}', 'accepted')">${pack.acceptBtn}</button><button style="width:auto;padding:7px 12px;font-size:12px;" onclick="setStudentApproval('${encodeURIComponent(pid)}', 'rejected')">${pack.rejectBtn}</button></div>` : ""}</div>${isAccepted ? `<div style="border-top:1px dashed var(--border);padding-top:8px;display:flex;gap:8px;flex-wrap:wrap;"><button class="ghost" style="width:auto;padding:7px 14px;font-size:12px;" onclick="openStudentProfileModal('${encodeURIComponent(pid)}')">${pack.profileBtn}</button></div>` : ""}</div>`; }).join("") || `<div class="empty-box">${pack.noRequests}</div>`; }
-    async function loadAdminRequests(silent = false) { let rows = loadLocalRequests().filter((p) => p.status !== "rejected"); if (sb) { try { const { data } = await sb.from("profiles").select("*").order("created_at", { ascending: false }); if (Array.isArray(data)) { const allLocal = loadLocalRequests(), merged = data.map((remote) => { const localMatch = allLocal.find((lr) => String(lr.id) === String(remote.id) || norm(lr.full_name_ar) === norm(remote.full_name_ar)); return { ...remote, student_category: localMatch?.student_category || remote.student_category || "عادي", status: remote.verified ? "accepted" : (localMatch?.status === "rejected" ? "rejected" : "pending") }; }); allLocal.forEach((lr) => { if (!merged.some((r) => String(r.id) === String(lr.id) || norm(r.full_name_ar) === norm(lr.full_name_ar))) merged.push(lr); }); saveLocalRequests(merged); rows = merged.filter((p) => p.status !== "rejected"); } } catch (_) {} } renderAdminList(rows); renderAdminAccountsByYear(); renderStatsCards(); }
-    window.setStudentApproval = async function (encodedId, decision) { if (!canAccessAdminSection("verification")) return; const id = decodeURIComponent(encodedId), target = state.adminProfiles.find((p, i) => String(p.id ?? i) === id); if (!target) return; const studentName = displayStudentName(target), allLocal = loadLocalRequests(); if (decision === "rejected") { saveLocalRequests(allLocal.filter((x) => String(x.id) !== String(target.id) && norm(x.full_name_ar) !== norm(target.full_name_ar))); state.adminProfiles = state.adminProfiles.filter((p, i) => String(p.id ?? i) !== id); pushNotification("student", t().statusRejected, studentName, String(target.id || "")); appendAuditLog("logRejected", studentName); setMsg($("adminMsg"), t().statusRejected, "warn"); renderAdminList(state.adminProfiles); renderAdminAccountsByYear(); renderStatsCards(); return; } state.decidedIds[id] = true; state.acceptedIds[id] = true; const idx = allLocal.findIndex((x) => String(x.id) === String(target.id) || norm(x.full_name_ar) === norm(target.full_name_ar)); if (idx >= 0) { allLocal[idx].verified = true; allLocal[idx].status = "accepted"; saveLocalRequests(allLocal); } target.verified = true; target.status = "accepted"; SoundFX.success(); pushNotification("student", t().statusAccepted, studentName, String(target.id || "")); appendAuditLog("logAccepted", studentName); setMsg($("adminMsg"), t().statusAccepted, "ok"); renderAdminList(state.adminProfiles); renderAdminAccountsByYear(); renderStatsCards(); };
+    // === Supabase Sync Functions (Merged) ===
+    async function syncRequestToSupabase(recordObj) {
+      if (!sb) return { ok: false, error: "Supabase غير مهيأ" };
+      const row = {
+        full_name: recordObj.full_name,
+        full_name_ar: (recordObj.full_name_ar || "").trim(),
+        full_name_fr: (recordObj.full_name_fr || "").trim(),
+        study_year: recordObj.study_year || "1ere",
+        student_category: recordObj.student_category || "عادي",
+        access_code: recordObj.code || "",
+        role: "student",
+        status: recordObj.status || "pending",
+        verified: Boolean(recordObj.verified),
+        updated_at: new Date().toISOString()
+      };
+
+      const { data: existing } = await sb
+        .from("profiles")
+        .select("id")
+        .ilike("full_name_ar", row.full_name_ar)
+        .maybeSingle();
+
+      let res;
+      if (existing?.id) {
+        res = await sb.from("profiles").update(row).eq("id", existing.id).select().single();
+      } else {
+        res = await sb.from("profiles").insert(row).select().single();
+      }
+
+      if (res.error) {
+        console.error("Supabase sync error:", res.error);
+        return { ok: false, error: res.error.message };
+      }
+      return { ok: true, data: res.data };
+    }
+
+    async function notifyAdminRequest(payload) {
+      const localList = loadLocalRequests(), existingIdx = localList.findIndex((x) => norm(x.full_name_ar) === norm(payload.nameAr));
+      let reqId = existingIdx >= 0 ? localList[existingIdx].id : `local-${norm(payload.nameAr) || Date.now()}`;
+      const recordObj = { id: reqId, full_name: `${payload.nameAr} (${payload.nameFr})`, full_name_ar: payload.nameAr, full_name_fr: payload.nameFr, study_year: payload.year, student_category: payload.category || "عادي", code: payload.code, role: "student", verified: false, status: "pending", created_at: new Date().toISOString() };
+      const sync = await syncRequestToSupabase(recordObj);
+      if (sync.ok && sync.data?.id) { reqId = String(sync.data.id); recordObj.id = reqId; }
+      if (existingIdx >= 0) localList[existingIdx] = recordObj; else localList.unshift(recordObj);
+      saveLocalRequests(localList); updatePendingVerifyBadge(localList);
+      pushNotification("admin", t().notifAdmin, `${payload.nameAr} (${payload.nameFr})`, String(reqId));
+      pushNotification("student", t().statusPending, payload.nameAr, String(reqId));
+    }
+
+    function renderAdminList(rows) {
+      const pack = t(), visibleRows = (rows || []).filter((p) => p.status !== "rejected");
+      state.adminProfiles = visibleRows; updatePendingVerifyBadge(visibleRows);
+      $("adminList").innerHTML = visibleRows.map((p, i) => {
+        const pid = String(p.id ?? i), isAccepted = Boolean(p.verified) || Boolean(state.acceptedIds[pid]), isDecided = isAccepted || Boolean(state.decidedIds[pid]);
+        const category = p.student_category || "عادي";
+        return `<div class="student-row" style="flex-direction:column;align-items:stretch;gap:8px;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><div><strong>${displayStudentName(p)}</strong><div class="student-meta">${pack.selectedYear}: ${yearLabel(p.study_year)} • ${pack.lblCategory}: ${categoryLabel(category)} • ${isAccepted ? pack.statusAccepted : pack.statusPending}</div></div>${!isDecided ? `<div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="navy" style="width:auto;padding:7px 12px;font-size:12px;" onclick="setStudentApproval('${encodeURIComponent(pid)}', 'accepted')">${pack.acceptBtn}</button><button style="width:auto;padding:7px 12px;font-size:12px;" onclick="setStudentApproval('${encodeURIComponent(pid)}', 'rejected')">${pack.rejectBtn}</button></div>` : ""}</div>${isAccepted ? `<div style="border-top:1px dashed var(--border);padding-top:8px;display:flex;gap:8px;flex-wrap:wrap;"><button class="ghost" style="width:auto;padding:7px 14px;font-size:12px;" onclick="openStudentProfileModal('${encodeURIComponent(pid)}')">${pack.profileBtn}</button></div>` : ""}</div>`;
+      }).join("") || `<div class="empty-box">${pack.noRequests}</div>`;
+    }
+
+    async function loadAdminRequests(silent = false) {
+      let rows = loadLocalRequests().filter((p) => p.status !== "rejected");
+      if (sb) {
+        try {
+          const { data, error } = await sb
+            .from("profiles")
+            .select("*")
+            .order("created_at", { ascending: false });
+
+          if (error) {
+            console.error("Supabase load error:", error);
+            if (!silent) setMsg($("adminMsg"), "خطأ في جلب الطلبات: " + error.message, "err");
+          } else if (Array.isArray(data)) {
+            const mapped = data.map((remote) => ({
+              ...remote,
+              code: remote.access_code || remote.code || "",
+              student_category: remote.student_category || "عادي",
+              status: remote.status || (remote.verified ? "accepted" : "pending")
+            }));
+            saveLocalRequests(mapped);
+            rows = mapped.filter((p) => p.status !== "rejected");
+          }
+        } catch (err) {
+          console.error(err);
+        }
+      }
+      renderAdminList(rows);
+      renderAdminAccountsByYear();
+      renderStatsCards();
+    }
+
+    window.setStudentApproval = async function (encodedId, decision) {
+      if (!canAccessAdminSection("verification")) return;
+      const id = decodeURIComponent(encodedId);
+      const target = state.adminProfiles.find((p, i) => String(p.id ?? i) === id);
+      if (!target) return;
+
+      const isAccepted = decision === "accepted";
+      const studentName = displayStudentName(target);
+
+      if (sb && target.id && !String(target.id).startsWith("local-")) {
+        const { error } = await sb
+          .from("profiles")
+          .update({
+            verified: isAccepted,
+            status: isAccepted ? "accepted" : "rejected",
+            updated_at: new Date().toISOString()
+          })
+          .eq("id", target.id);
+
+        if (error) {
+          console.error("Approval error:", error);
+          return setMsg($("adminMsg"), "تعذر التحديث في السيرفر: " + error.message, "err");
+        }
+      }
+
+      const allLocal = loadLocalRequests();
+      if (!isAccepted) {
+        saveLocalRequests(allLocal.filter((x) => String(x.id) !== String(target.id)));
+        state.adminProfiles = state.adminProfiles.filter((p, i) => String(p.id ?? i) !== id);
+        pushNotification("student", t().statusRejected, studentName, String(target.id || ""));
+        appendAuditLog("logRejected", studentName);
+        setMsg($("adminMsg"), t().statusRejected, "warn");
+      } else {
+        state.decidedIds[id] = true;
+        state.acceptedIds[id] = true;
+        const idx = allLocal.findIndex((x) => String(x.id) === String(target.id));
+        if (idx >= 0) {
+          allLocal[idx].verified = true;
+          allLocal[idx].status = "accepted";
+          saveLocalRequests(allLocal);
+        }
+        target.verified = true;
+        target.status = "accepted";
+        SoundFX.success();
+        pushNotification("student", t().statusAccepted, studentName, String(target.id || ""));
+        appendAuditLog("logAccepted", studentName);
+        setMsg($("adminMsg"), t().statusAccepted, "ok");
+      }
+
+      renderAdminList(state.adminProfiles);
+      renderAdminAccountsByYear();
+      renderStatsCards();
+    };
+
     window.openStudentProfileModal = function (encodedId) { if (!canAccessAdminSection("accounts")) return; const id = decodeURIComponent(encodedId), pool = state.adminProfiles.length ? state.adminProfiles : loadLocalRequests().filter((p) => p.status !== "rejected"), target = pool.find((p, i) => String(p.id ?? i) === id); if (!target) return; const status = target.verified || state.acceptedIds[id] ? "accepted" : "pending", category = target.student_category || "عادي", pack = t(); $("editProfileId").value = String(target.id ?? id); $("editNameAr").value = target.full_name_ar || target.full_name || ""; $("editNameFr").value = target.full_name_fr || ""; populateSelects(); $("editYear").value = target.study_year || "1ere"; $("editCategory").value = category; $("editStatus").value = status; $("profileSummaryBox").innerHTML = `<div><strong>${pack.lblNameAr}:</strong> ${target.full_name_ar || "—"}</div><div><strong>${pack.lblNameFr}:</strong> ${target.full_name_fr || "—"}</div><div><strong>${pack.selectedYear}:</strong> ${yearLabel(target.study_year)}</div><div><strong>${pack.lblCategory}:</strong> ${categoryLabel(category)}</div><div><strong>${pack.lblStatus}:</strong> ${status === "accepted" ? pack.statusAccepted : pack.statusPending}</div>`; $("editProfileMsg").className = "status"; renderAdminStudentGrades(target.full_name_ar || target.full_name || ""); openModal($("studentProfileModal")); };
 
     function syncBottomNavForRole() {
@@ -1391,7 +1529,40 @@
       await notifyAdminRequest(payload); state.pending = payload; persistSession(); render();
     });
 
-    $("btnRecheck").addEventListener("click", async () => { if (!state.pending) return; const localMatch = loadLocalRequests().find((x) => norm(x.full_name_ar) === norm(state.pending.nameAr)); if (localMatch?.verified) { state.account = { ...state.pending, verified: true, year: localMatch.study_year || state.pending.year || "1ere", category: localMatch?.student_category || "عادي" }; state.user = { ...state.account, role: "student" }; state.pending = null; persistSession(); SoundFX.success(); return render(); } setMsg($("pendingMsg"), t().statusPending, "warn"); });
+    // === Student Recheck from Supabase (Merged) ===
+    $("btnRecheck").addEventListener("click", async () => {
+      if (!state.pending) return;
+      if (sb) {
+        try {
+          const { data, error } = await sb
+            .from("profiles")
+            .select("*")
+            .ilike("full_name_ar", state.pending.nameAr.trim())
+            .maybeSingle();
+
+          if (!error && data) {
+            if (data.status === "rejected") {
+              return setMsg($("pendingMsg"), t().statusRejected, "err");
+            }
+            if (data.verified || data.status === "accepted") {
+              state.account = {
+                ...state.pending,
+                verified: true,
+                year: data.study_year || state.pending.year || "1ere",
+                category: data.student_category || "عادي"
+              };
+              state.user = { ...state.account, role: "student" };
+              state.pending = null;
+              persistSession();
+              SoundFX.success();
+              return render();
+            }
+          }
+        } catch (_) {}
+      }
+      setMsg($("pendingMsg"), t().statusPending, "warn");
+    });
+
     $("btnReturningBio").addEventListener("click", () => loginWithPasskey("student").catch(() => setMsg($("authMsg"), "تعذر فتح البصمة على هذا الجهاز", "err")));
     $("btnReturningAdminBio").addEventListener("click", () => loginWithPasskey("admin").catch(() => setMsg($("authMsg"), "تعذر فتح بصمة الإدارة", "err")));
     $("btnEnrollBio").addEventListener("click", () => enrollPasskey(state.user?.nameFr || "Student", "student").then((mode) => { SoundFX.success(); setMsg($("settingsMsg"), mode === "passkey" ? "تم تفعيل البصمة ✓" : "تم حفظ البصمة المحلية ✓", "ok"); }).catch(() => setMsg($("settingsMsg"), "تم إلغاء البصمة", "warn")));
