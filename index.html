@@ -254,6 +254,7 @@
       <strong style="font-size:16px;" data-i18n="menuTitle">القائمة</strong>
       <button id="btnCloseDrawer" class="ghost" style="width:auto;padding:6px 12px;" type="button">✕</button>
     </div>
+    <button class="drawer-item" data-drawer-action="verification" type="button"><span>✅ التحقق من الحساب</span><span id="pendingVerifyBadge" class="badge warn">0</span></button>
     <button class="drawer-item" data-drawer-action="settings" type="button"><span data-i18n="settings">⚙️ الإعدادات</span><span>›</span></button>
     <button class="drawer-item" data-drawer-action="favorites" type="button"><span data-i18n="favorites">⭐ الدروس المفضلة</span><span id="favCountBadge" class="badge">0</span></button>
     <button class="drawer-item" data-drawer-action="lang" type="button"><span data-i18n="language">🌐 تغيير اللغة</span><span id="langBadge" class="badge">🇲🇦 العربية</span></button>
@@ -283,6 +284,49 @@
         <button id="btnCloseCmd" class="ghost" style="width:auto;" type="button">✕</button>
       </div>
       <div id="cmdResults"></div>
+    </div>
+  </div>
+
+  <!-- مودال تعديل ملف الطالب بعد القبول -->
+  <div id="studentProfileModal" class="modal-backdrop hidden">
+    <div class="lang-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <h2 style="margin:0;font-size:18px;">ملف الطالب وتعديله</h2>
+          <p style="margin:3px 0 0;color:var(--muted);font-size:12px;">تعديل بيانات الحساب مباشرة داخل السيت.</p>
+        </div>
+        <button id="btnCloseProfileModal" class="ghost" style="width:auto;padding:7px 12px;" type="button">✕</button>
+      </div>
+      <form id="editStudentProfileForm" class="grid-2" style="margin-top:12px;">
+        <input id="editProfileId" type="hidden" />
+        <div>
+          <label>الاسم الكامل بالعربية</label>
+          <input id="editNameAr" type="text" required />
+        </div>
+        <div>
+          <label>الاسم الكامل بالفرنسية</label>
+          <input id="editNameFr" type="text" />
+        </div>
+        <div>
+          <label>السنة الدراسية</label>
+          <select id="editYear">
+            <option value="1ere">1ère année</option>
+            <option value="2eme">2ème année</option>
+            <option value="3eme">3ème année</option>
+          </select>
+        </div>
+        <div>
+          <label>الحالة</label>
+          <select id="editVerified">
+            <option value="true">مقبول ✓</option>
+            <option value="false">قيد الانتظار / معلق</option>
+          </select>
+        </div>
+        <div style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+          <button class="navy" type="submit">حفظ التعديلات</button>
+        </div>
+      </form>
+      <div id="editProfileMsg" class="status"></div>
     </div>
   </div>
 
@@ -427,9 +471,12 @@
 
     <!-- فضاء الإدارة -->
     <section id="adminApp" class="hidden">
-      <div class="card portal-anim">
+      <div id="adminVerificationSection" class="card portal-anim">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <div><h2 style="margin:0;">طلبات الدخول والقبول</h2><p style="margin:4px 0 0;color:var(--muted);font-size:13px;">اقبل الطلبة أو علّق حساباتهم مباشرة.</p></div>
+          <div>
+            <h2 style="margin:0;">✅ التحقق من الحساب</h2>
+            <p style="margin:4px 0 0;color:var(--muted);font-size:13px;">الأسماء التي تنتظر التحقق داخل السيت: قبول أو رفض، ثم فتح الملف وتعديله.</p>
+          </div>
           <button id="btnRefreshProfiles" class="ghost" style="width:auto;" type="button">تحديث</button>
         </div>
         <div id="adminMsg" class="status"></div>
@@ -450,8 +497,8 @@
     const SUPABASE_URL = "https://tizkbbaaltsvfrsjagom.supabase.co";
     const SUPABASE_KEY = "sb_publishable_tANhnwily9sA4EkaBPppQg_lXgSTo-J";
     const BG_IMAGE_URL = "./FB_IMG_1792592415404.jpg";
-    const NOTIFY_WEBHOOK_URL = "https://tizkbbaaltsvfrsjagom.supabase.co/functions/v1/notify-admin-";
     const NOTIF_STORAGE_KEY = "agodent_notifications_v1";
+    const LOCAL_REQUESTS_KEY = "agodent_local_requests_v1";
     const ADMIN_ACCESS_CODES = ["AGODENT-ADMIN-2026"];
 
     const I18N = {
@@ -466,7 +513,8 @@
 
     const state = {
       role: "student", mode: "signup", user: null, pending: null, year: "1ere", view: "home",
-      theme: "light", lang: "ar", avatar: "", favorites: [], account: null, passkeyId: ""
+      theme: "light", lang: "ar", avatar: "", favorites: [], account: null, passkeyId: "",
+      adminProfiles: [], acceptedIds: {}
     };
 
     const $ = (id) => document.getElementById(id);
@@ -537,6 +585,27 @@
       renderNotifications();
     }
 
+    function loadLocalRequests() {
+      try {
+        const raw = localStorage.getItem(LOCAL_REQUESTS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveLocalRequests(list) {
+      try {
+        localStorage.setItem(LOCAL_REQUESTS_KEY, JSON.stringify(list));
+      } catch (_) {}
+    }
+
+    function updatePendingVerifyBadge(list) {
+      const pendingCount = (list || []).filter((p) => !p.verified && p.status !== "rejected").length;
+      if ($("pendingVerifyBadge")) $("pendingVerifyBadge").textContent = String(pendingCount);
+    }
+
     function subscribeRealtimeNotifications() {
       if (!sb || typeof sb.channel !== "function") return;
       try {
@@ -545,7 +614,8 @@
             const rec = payload?.new || {};
             const name = rec.full_name_ar || rec.full_name_fr || rec.full_name || "طالب جديد";
             const yr = rec.study_year ? ` (${rec.study_year})` : "";
-            pushNotification("تسجيل طالب جديد", `${name}${yr}`);
+            pushNotification("طلب تحقق جديد", `${name}${yr}`);
+            if (state.user?.role === "admin") loadAdminRequests();
           })
           .subscribe();
       } catch (_) {}
@@ -662,10 +732,30 @@
     }
 
     async function notifyAdminRequest(payload) {
+      const localList = loadLocalRequests();
+      const reqId = `local-${norm(payload.nameAr) || Date.now()}`;
+      const existingIdx = localList.findIndex((x) => norm(x.full_name_ar) === norm(payload.nameAr));
+      const recordObj = {
+        id: existingIdx >= 0 ? localList[existingIdx].id : reqId,
+        full_name: `${payload.nameAr} (${payload.nameFr})`,
+        full_name_ar: payload.nameAr,
+        full_name_fr: payload.nameFr,
+        study_year: payload.year,
+        code: payload.code,
+        role: "student",
+        verified: false,
+        status: "pending",
+        created_at: new Date().toISOString()
+      };
+      if (existingIdx >= 0) localList[existingIdx] = recordObj;
+      else localList.unshift(recordObj);
+      saveLocalRequests(localList);
+      updatePendingVerifyBadge(localList);
+
       if (sb) {
         try {
           await sb.from("profiles").upsert({
-            full_name: `${payload.nameAr} (${payload.nameFr})`,
+            full_name: recordObj.full_name,
             full_name_ar: payload.nameAr,
             full_name_fr: payload.nameFr,
             study_year: payload.year,
@@ -674,58 +764,156 @@
           }, { onConflict: "full_name" });
         } catch (_) {}
       }
-      pushNotification("طلب تسجيل جديد", `${payload.nameAr} — ${payload.year}`);
-      if (NOTIFY_WEBHOOK_URL) {
-        try {
-          await fetch(NOTIFY_WEBHOOK_URL, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "apikey": SUPABASE_KEY,
-              "Authorization": `Bearer ${SUPABASE_KEY}`
-            },
-            keepalive: true,
-            body: JSON.stringify({
-              type: "INSERT",
-              table: "profiles",
-              event: "student_access_request",
-              record: {
-                full_name_ar: payload.nameAr,
-                full_name_fr: payload.nameFr,
-                study_year: payload.year,
-                verified: false
-              }
-            })
-          });
-        } catch (_) {}
-      }
+      pushNotification("طلب تحقق جديد", `${payload.nameAr} — ${payload.year}`);
+    }
+
+    function renderAdminList(rows) {
+      state.adminProfiles = rows || [];
+      updatePendingVerifyBadge(state.adminProfiles);
+
+      $("adminList").innerHTML = (state.adminProfiles || []).map((p, i) => {
+        const pid = String(p.id ?? i);
+        const isAccepted = Boolean(p.verified) || Boolean(state.acceptedIds[pid]);
+        const statusText = p.status === "rejected" && !isAccepted
+          ? "مرفوض ✕"
+          : (isAccepted ? "مقبول ✓" : "بانتظار التحقق ⏳");
+
+        return `
+          <div class="student-row" style="flex-direction:column;align-items:stretch;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <div>
+                <strong>${p.full_name_ar || p.full_name || "طالب"}</strong>
+                <div class="student-meta">${p.full_name_fr || ""} • ${p.study_year || "1ere"} • ${statusText}</div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="navy" style="width:auto;padding:7px 12px;font-size:12px;" onclick="setStudentApproval('${encodeURIComponent(pid)}', true)">قبول</button>
+                <button style="width:auto;padding:7px 12px;font-size:12px;" onclick="setStudentApproval('${encodeURIComponent(pid)}', false)">رفض</button>
+              </div>
+            </div>
+            ${isAccepted ? `
+              <div style="border-top:1px dashed var(--border);padding-top:8px;display:flex;justify-content:flex-start;">
+                <button class="ghost" style="width:auto;padding:7px 14px;font-size:12px;" onclick="openStudentProfileModal('${encodeURIComponent(pid)}')">📂 فتح الملف</button>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("") || `<div class="empty-box">لا توجد طلبات تحقق حالياً.</div>`;
     }
 
     async function loadAdminRequests() {
-      if (!sb) return;
-      const { data, error } = await sb.from("profiles").select("*").order("created_at", { ascending: false });
-      if (error) return setMsg($("adminMsg"), error.message, "err");
-      $("adminList").innerHTML = (data || []).map((p) => `
-        <div class="student-row" style="flex-wrap:wrap;">
-          <div style="flex:1;min-width:180px;">
-            <strong>${p.full_name_ar || p.full_name || "طالب"}</strong>
-            <div class="student-meta">${p.full_name_fr || ""} • ${p.study_year || "1ere"} • ${p.verified ? "مقبول ✓" : "بانتظار القبول ⏳"}</div>
-          </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="navy" style="width:auto;padding:7px 12px;font-size:12px;" onclick="setStudentApproval('${p.id}', true)">قبول الدخول</button>
-            <button style="width:auto;padding:7px 12px;font-size:12px;" onclick="setStudentApproval('${p.id}', false)">رفض / تعليق</button>
-          </div>
-        </div>
-      `).join("") || `<div class="empty-box">لا توجد طلبات حالياً.</div>`;
+      let rows = loadLocalRequests();
+      if (sb) {
+        try {
+          const { data, error } = await sb.from("profiles").select("*").order("created_at", { ascending: false });
+          if (!error && Array.isArray(data) && data.length) {
+            const merged = [...data];
+            rows.forEach((lr) => {
+              const exists = merged.some((r) => norm(r.full_name_ar) === norm(lr.full_name_ar));
+              if (!exists) merged.push(lr);
+            });
+            rows = merged;
+          }
+        } catch (_) {}
+      }
+      renderAdminList(rows);
     }
 
-    window.setStudentApproval = async function (id, verified) {
-      if (!sb) return;
-      const { error } = await sb.from("profiles").update({ verified }).eq("id", id);
-      if (error) return setMsg($("adminMsg"), error.message, "err");
-      setMsg($("adminMsg"), verified ? "تم قبول الطالب ✓" : "تم تعليق الحساب.", "ok");
-      await loadAdminRequests();
+    window.setStudentApproval = async function (encodedId, verified) {
+      const id = decodeURIComponent(encodedId);
+      const target = state.adminProfiles.find((p, i) => String(p.id ?? i) === id);
+      if (!target) return;
+
+      if (verified) state.acceptedIds[id] = true;
+      else delete state.acceptedIds[id];
+
+      const localList = loadLocalRequests();
+      const idx = localList.findIndex((x) => String(x.id) === String(target.id) || norm(x.full_name_ar) === norm(target.full_name_ar));
+      if (idx >= 0) {
+        localList[idx].verified = verified;
+        localList[idx].status = verified ? "accepted" : "rejected";
+        saveLocalRequests(localList);
+      }
+
+      if (state.account && norm(state.account.nameAr) === norm(target.full_name_ar)) {
+        state.account.verified = verified;
+        try { localStorage.setItem("agodent_account", JSON.stringify(state.account)); } catch (_) {}
+      }
+
+      if (sb && !String(target.id || "").startsWith("local-")) {
+        try {
+          await sb.from("profiles").update({ verified }).eq("id", target.id);
+        } catch (_) {}
+      }
+
+      target.verified = verified;
+      target.status = verified ? "accepted" : "rejected";
+      setMsg($("adminMsg"), verified ? "تم قبول الحساب ✓ يمكنك الآن فتح الملف وتعديله." : "تم رفض الحساب.", verified ? "ok" : "warn");
+      renderAdminList(state.adminProfiles);
     };
+
+    window.openStudentProfileModal = function (encodedId) {
+      const id = decodeURIComponent(encodedId);
+      const target = state.adminProfiles.find((p, i) => String(p.id ?? i) === id);
+      if (!target) return;
+
+      $("editProfileId").value = String(target.id ?? id);
+      $("editNameAr").value = target.full_name_ar || target.full_name || "";
+      $("editNameFr").value = target.full_name_fr || "";
+      $("editYear").value = target.study_year || "1ere";
+      $("editVerified").value = target.verified || state.acceptedIds[id] ? "true" : "false";
+      $("editProfileMsg").className = "status";
+      $("studentProfileModal").classList.remove("hidden");
+    };
+
+    $("btnCloseProfileModal").addEventListener("click", () => {
+      $("studentProfileModal").classList.add("hidden");
+    });
+
+    $("editStudentProfileForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = $("editProfileId").value;
+      const nameAr = $("editNameAr").value.trim();
+      const nameFr = $("editNameFr").value.trim();
+      const year = $("editYear").value;
+      const verified = $("editVerified").value === "true";
+
+      const localList = loadLocalRequests();
+      const idx = localList.findIndex((x) => String(x.id) === id);
+      if (idx >= 0) {
+        localList[idx] = {
+          ...localList[idx],
+          full_name_ar: nameAr,
+          full_name_fr: nameFr,
+          full_name: `${nameAr} (${nameFr})`,
+          study_year: year,
+          verified,
+          status: verified ? "accepted" : "rejected"
+        };
+        saveLocalRequests(localList);
+      }
+
+      if (sb && !id.startsWith("local-")) {
+        try {
+          await sb.from("profiles").update({
+            full_name_ar: nameAr,
+            full_name_fr: nameFr,
+            full_name: `${nameAr} (${nameFr})`,
+            study_year: year,
+            verified
+          }).eq("id", id);
+        } catch (_) {}
+      }
+
+      state.adminProfiles = state.adminProfiles.map((p, i) => {
+        if (String(p.id ?? i) !== id) return p;
+        return { ...p, full_name_ar: nameAr, full_name_fr: nameFr, study_year: year, verified };
+      });
+      if (verified) state.acceptedIds[id] = true;
+      else delete state.acceptedIds[id];
+
+      setMsg($("editProfileMsg"), "تم حفظ تعديلات الملف ✓", "ok");
+      renderAdminList(state.adminProfiles);
+    });
 
     function render() {
       const hasPending = Boolean(state.pending) && !state.user;
@@ -792,15 +980,25 @@
       }
 
       if (state.mode === "login") {
-        if (!state.account || norm(nameAr) !== norm(state.account.nameAr) || code !== state.account.code) {
+        const localMatch = loadLocalRequests().find((x) => norm(x.full_name_ar) === norm(nameAr) && x.code === code);
+        const acc = state.account || (localMatch ? {
+          nameAr: localMatch.full_name_ar,
+          nameFr: localMatch.full_name_fr || "",
+          code: localMatch.code,
+          year: localMatch.study_year || "1ere",
+          verified: Boolean(localMatch.verified)
+        } : null);
+
+        if (!acc || norm(nameAr) !== norm(acc.nameAr) || code !== acc.code) {
           return setMsg($("authMsg"), "الاسم أو الرمز غير مطابق للحساب المحفوظ.", "err");
         }
-        if (!state.account.verified) {
-          state.pending = { ...state.account };
+        if (!acc.verified) {
+          state.pending = { ...acc };
           return render();
         }
-        state.user = { ...state.account, role: "student" };
-        state.year = state.account.year || "1ere";
+        state.account = acc;
+        state.user = { ...acc, role: "student" };
+        state.year = acc.year || "1ere";
         return render();
       }
 
@@ -819,6 +1017,14 @@
 
     $("btnRecheck").addEventListener("click", async () => {
       if (!state.pending) return;
+      const localMatch = loadLocalRequests().find((x) => norm(x.full_name_ar) === norm(state.pending.nameAr));
+      if (localMatch?.verified) {
+        state.account = { ...state.pending, verified: true };
+        try { localStorage.setItem("agodent_account", JSON.stringify(state.account)); } catch (_) {}
+        state.user = { ...state.account, role: "student" };
+        state.pending = null;
+        return render();
+      }
       if (sb) {
         try {
           const { data } = await sb.from("profiles").select("verified").eq("full_name_ar", state.pending.nameAr).maybeSingle();
@@ -849,6 +1055,16 @@
     document.querySelectorAll("[data-drawer-action]").forEach((b) => b.addEventListener("click", () => {
       const act = b.dataset.drawerAction;
       $("sideDrawer").classList.remove("open"); $("drawerBackdrop").classList.add("hidden");
+      if (act === "verification") {
+        if (state.user?.role === "admin") {
+          $("adminVerificationSection").scrollIntoView({ behavior: "smooth" });
+          loadAdminRequests();
+        } else {
+          state.role = "admin";
+          syncAuthUI();
+          setMsg($("authMsg"), "سجّل دخولك كإداري للوصول إلى التحقق من الحساب.", "warn");
+        }
+      }
       if (act === "lang") $("langModal").classList.remove("hidden");
       if (act === "settings") { state.view = "settings"; render(); }
       if (act === "favorites") { state.view = "favorites"; render(); }
@@ -901,6 +1117,7 @@
         state.favorites = JSON.parse(localStorage.getItem("agodent_favorites") || "[]");
       } catch (_) {}
       if (state.passkeyId) $("bioStatusBadge").textContent = "ON";
+      updatePendingVerifyBadge(loadLocalRequests());
       renderNotifications();
       subscribeRealtimeNotifications();
       render();
