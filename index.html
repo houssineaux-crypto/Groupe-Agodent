@@ -82,7 +82,7 @@
     .glass-icon-btn { position: relative; width: 36px; height: 36px; padding: 0; border-radius: 11px; background: var(--pill-bg); border: 1px solid var(--pill-border); color: #fff; display: grid; place-items: center; cursor: pointer; }
     .glass-icon-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
 
-    /* عداد الجرس (1, 2, 3...) */
+    /* عداد الإشعارات فوق الجرس */
     .notif-badge {
       position: absolute;
       top: -5px;
@@ -101,7 +101,7 @@
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
     }
 
-    /* قائمة الإشعارات */
+    /* قائمة الإشعارات المنبثقة */
     .notif-popover {
       position: fixed;
       top: 66px;
@@ -120,7 +120,15 @@
     .notif-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
     .notif-actions { display: flex; gap: 6px; }
     .notif-mini-btn { width: auto; padding: 5px 9px; font-size: 11px; border-radius: 9px; }
-    .notif-item { padding: 10px 12px; border-radius: 13px; border: 1px solid var(--glass-border); background: var(--soft); margin-bottom: 8px; text-align: start; cursor: pointer; }
+    .notif-item {
+      padding: 10px 12px;
+      border-radius: 13px;
+      border: 1px solid var(--glass-border);
+      background: var(--soft);
+      margin-bottom: 8px;
+      text-align: start;
+      cursor: pointer;
+    }
     .notif-item.unread { border-inline-start: 4px solid var(--red); background: var(--glass); }
     .notif-title { font-size: 12px; font-weight: 800; }
     .notif-body { font-size: 11px; color: var(--muted); margin-top: 2px; }
@@ -150,8 +158,45 @@
     .chip.active { background: linear-gradient(135deg, var(--navy), #2563eb); color: #fff; border-color: transparent; }
     .empty-box { border: 1.5px dashed var(--empty-border); border-radius: 16px; padding: 24px 16px; text-align: center; color: var(--muted); background: var(--empty-bg); font-size: 14px; }
     .course-card { padding: 14px; border-radius: 16px; background: var(--glass-strong); border: 1px solid var(--glass-border); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .student-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 15px; border: 1px solid var(--glass-border); background: var(--glass-strong); margin-bottom: 8px; text-align: right; }
+    .student-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .badge { font-size: 11px; padding: 4px 10px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); border: 1px solid var(--glass-border); font-weight: 700; white-space: nowrap; }
+    .badge.ok { background: var(--ok-bg); color: var(--ok); }
+    .badge.warn { background: var(--warn-bg); color: var(--warn); }
+    .badge.admin { background: rgba(244, 63, 94, 0.16); color: var(--red); }
+    .status { margin-top: 10px; padding: 10px 12px; border-radius: 12px; font-size: 13px; display: none; }
+    .status.show { display: block; }
+    .status.ok { background: var(--ok-bg); color: var(--ok); }
+    .status.err { background: var(--err-bg); color: var(--err); }
+    .status.warn { background: var(--warn-bg); color: var(--warn); }
     .hidden { display: none !important; }
+    .check-row { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--empty-bg); border: 1px solid var(--border); font-size: 13px; }
+    .check-row input { width: auto; }
+
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,0.52); backdrop-filter: blur(4px); z-index: 45; }
+    .drawer { position: fixed; top: 0; bottom: 0; width: min(340px, 88vw); background: var(--glass-strong); backdrop-filter: blur(22px); border: 1px solid var(--glass-border); z-index: 50; padding: 18px 16px; overflow-y: auto; transition: transform 0.28s cubic-bezier(0.22,1,0.36,1); }
+    html[dir="rtl"] .drawer { right: 0; transform: translateX(100%); }
+    html[dir="rtl"] .drawer.open { transform: translateX(0); }
+    html[dir="ltr"] .drawer { left: 0; transform: translateX(-100%); }
+    html[dir="ltr"] .drawer.open { transform: translateX(0); }
+    .drawer-item { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: 14px; background: var(--soft); color: var(--text); border: 1px solid var(--glass-border); margin-bottom: 8px; font-size: 14px; }
+
+    @keyframes modalPop { from { opacity: 0; transform: translateY(18px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,0.62); backdrop-filter: blur(8px); z-index: 58; display: grid; place-items: center; padding: 16px; }
+    .lang-modal-card { width: 100%; max-width: 540px; background: var(--glass-strong); border: 1px solid var(--glass-border); border-radius: 24px; padding: 18px; animation: modalPop 0.28s ease both; }
+    .lang-table { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 14px; }
+    .lang-tile { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px; border-radius: 18px; background: var(--soft); color: var(--text); border: 1.5px solid var(--glass-border); text-align: start; }
+    .lang-tile.active { border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37,99,235,0.25); }
+    .flag-badge { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 24px; background: var(--glass); border: 1px solid var(--glass-border); }
+    .cmd-modal { position: fixed; inset: 0; background: rgba(2,6,23,0.6); backdrop-filter: blur(6px); z-index: 55; display: grid; place-items: start center; padding: 70px 14px 14px; }
+    .cmd-box { width: 100%; max-width: 520px; background: var(--glass-strong); border: 1px solid var(--glass-border); border-radius: 20px; padding: 14px; animation: modalPop 0.22s ease both; }
+    .avatar-preview { width: 78px; height: 78px; border-radius: 22px; object-fit: cover; border: 2px solid var(--glass-border); background: var(--empty-bg); display: grid; place-items: center; font-weight: 900; font-size: 22px; color: var(--navy); }
+
+    .bottom-nav { position: fixed; bottom: 10px; left: 12px; right: 12px; max-width: 980px; margin: 0 auto; background: var(--glass-strong); backdrop-filter: blur(18px); border: 1px solid var(--glass-border); border-radius: 20px; box-shadow: var(--shadow); display: flex; justify-content: space-around; padding: 6px; z-index: 30; }
+    .nav-btn { flex: 1; background: transparent; color: var(--muted); border-radius: 14px; padding: 8px 4px; font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 3px; border: 1px solid transparent; }
+    .nav-btn.active { color: var(--text); background: var(--soft); border-color: var(--glass-border); font-weight: 800; }
+    .nav-ico { width: 22px; height: 22px; border-radius: 8px; display: grid; place-items: center; background: var(--badge-bg); border: 1px solid var(--glass-border); }
+    .nav-ico svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2.1; }
   </style>
 </head>
 <body>
@@ -169,7 +214,6 @@
         </div>
       </div>
       <div class="top-actions">
-        <!-- جرس الإشعارات مع العداد -->
         <button id="btnNotifications" class="glass-icon-btn" type="button" aria-label="Notifications">
           <svg viewBox="0 0 24 24">
             <path d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14.2V11a6 6 0 1 0-12 0v3.2a2 2 0 0 1-.6 1.4L4 17h5" />
@@ -177,7 +221,6 @@
           </svg>
           <span id="notifBadge" class="notif-badge hidden">0</span>
         </button>
-
         <button id="btnMenu" class="glass-icon-btn" type="button" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
         <button id="btnTheme" class="glass-icon-btn" type="button" aria-label="Theme">
           <svg id="iconMoon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z" /></svg>
@@ -203,169 +246,27 @@
     <div id="notifList"></div>
   </div>
 
-  <main>
-    <section id="authCard" class="card portal-anim">
-      <div class="role-switch">
-        <button id="roleStudent" class="role-btn active" type="button" data-i18n="roleStudent">تسجيل دخول كطالب</button>
-        <button id="roleAdmin" class="role-btn" type="button" data-i18n="roleAdmin">تسجيل دخول كإداري</button>
+  <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+  <aside id="sideDrawer" class="drawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <strong style="font-size:16px;" data-i18n="menuTitle">القائمة</strong>
+      <button id="btnCloseDrawer" class="ghost" style="width:auto;padding:6px 12px;" type="button">✕</button>
+    </div>
+    <button class="drawer-item" data-drawer-action="settings" type="button"><span data-i18n="settings">⚙️ الإعدادات</span><span>›</span></button>
+    <button class="drawer-item" data-drawer-action="favorites" type="button"><span data-i18n="favorites">⭐ الدروس المفضلة</span><span id="favCountBadge" class="badge">0</span></button>
+    <button class="drawer-item" data-drawer-action="lang" type="button"><span data-i18n="language">🌐 تغيير اللغة</span><span id="langBadge" class="badge">🇲🇦 العربية</span></button>
+    <button class="drawer-item" data-drawer-action="cmd" type="button"><span data-i18n="quickSearch">⚡ انتقال سريع</span><span class="badge">Ctrl+K</span></button>
+    <button class="drawer-item" data-drawer-action="biometric" type="button"><span>👆 البصمة (Passkey)</span><span id="bioStatusBadge" class="badge">OFF</span></button>
+  </aside>
+
+  <div id="langModal" class="modal-backdrop hidden">
+    <div class="lang-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div><h2 style="margin:0;font-size:18px;" data-i18n="langModalTitle">اختيار لغة المنصة</h2><p style="margin:3px 0 0;color:var(--muted);font-size:12px;" data-i18n="langModalDesc"></p></div>
+        <button id="btnCloseLangModal" class="ghost" style="width:auto;padding:7px 12px;" type="button">✕</button>
       </div>
-
-      <form id="authForm" class="grid-2" style="margin-top:12px;">
-        <div id="fieldNameAr">
-          <label id="lblNameAr">الاسم الكامل بالعربية</label>
-          <input id="inpNameAr" type="text" required placeholder="مثال: لحسين فرح" />
-        </div>
-        <div id="fieldNameFr">
-          <label id="lblNameFr">الاسم الكامل بالفرنسية</label>
-          <input id="inpNameFr" type="text" required placeholder="Ex: Lahoussine Farah" />
-        </div>
-        <!-- باقي الحقول: الكود، السنة الدراسية، البصمة، زر الإرسال، pendingCard -->
-      </form>
-    </section>
-  </main>
-
-  <script>
-    const NOTIFY_ADMIN_URL =
-      "https://tizkbbaaltsvfrsjagom.supabase.co/functions/v1/notify-admin-";
-    const NOTIF_STORAGE_KEY = "agodent_notifications_v1";
-
-    let lastNotifyKey = "";
-    let lastNotifyAt = 0;
-
-    function loadNotifications() {
-      try {
-        const raw = localStorage.getItem(NOTIF_STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
-      } catch {
-        return [];
-      }
-    }
-
-    function saveNotifications(items) {
-      try {
-        localStorage.setItem(NOTIF_STORAGE_KEY, JSON.stringify(items.slice(0, 50)));
-      } catch {}
-    }
-
-    function renderNotifications() {
-      const items = loadNotifications();
-      const unreadCount = items.filter((n) => !n.read).length;
-
-      const badge = document.getElementById("notifBadge");
-      if (badge) {
-        badge.textContent = unreadCount > 99 ? "99+" : String(unreadCount);
-        badge.classList.toggle("hidden", unreadCount === 0);
-      }
-
-      const list = document.getElementById("notifList");
-      if (!list) return;
-
-      if (items.length === 0) {
-        list.innerHTML = '<div class="empty-box" style="padding:14px;">ما كايناش إشعارات جديدة</div>';
-        return;
-      }
-
-      list.innerHTML = items
-        .map(
-          (n) => `
-          <div class="notif-item ${n.read ? "" : "unread"}" data-notif-id="${n.id}">
-            <div class="notif-title">${n.title || "إشعار جديد"}</div>
-            <div class="notif-body">${n.body || ""}</div>
-            <div class="notif-time">${new Date(n.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</div>
-          </div>
-        `
-        )
-        .join("");
-
-      list.querySelectorAll(".notif-item").forEach((el) => {
-        el.addEventListener("click", () => {
-          const id = el.getAttribute("data-notif-id");
-          const next = loadNotifications().map((n) => (n.id === id ? { ...n, read: true } : n));
-          saveNotifications(next);
-          renderNotifications();
-        });
-      });
-    }
-
-    function pushSiteNotification(title, body) {
-      const items = loadNotifications();
-      items.unshift({
-        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-        title,
-        body,
-        read: false,
-        createdAt: new Date().toISOString(),
-      });
-      saveNotifications(items);
-      renderNotifications();
-    }
-
-    async function notifyAdminNewProfile(profileRecord) {
-      const record = profileRecord || {};
-      const payload = { type: "INSERT", table: "profiles", record };
-
-      const key = JSON.stringify(payload.record);
-      const now = Date.now();
-      if (key === lastNotifyKey && now - lastNotifyAt < 5000) return;
-      lastNotifyKey = key;
-      lastNotifyAt = now;
-
-      const label = record.full_name_ar || record.full_name_fr || "طالب جديد";
-      const year = record.study_year ? ` (${record.study_year})` : "";
-      pushSiteNotification("تسجيل طالب جديد", `${label}${year}`);
-
-      try {
-        await fetch(NOTIFY_ADMIN_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          keepalive: true,
-          body: JSON.stringify(payload),
-        });
-      } catch (err) {
-        console.error("Notify admin error:", err);
-      }
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-      renderNotifications();
-
-      const btnNotif = document.getElementById("btnNotifications");
-      const popover = document.getElementById("notifPopover");
-      btnNotif?.addEventListener("click", (e) => {
-        e.stopPropagation();
-        popover?.classList.toggle("hidden");
-      });
-      document.addEventListener("click", (e) => {
-        if (!popover || popover.classList.contains("hidden")) return;
-        if (!popover.contains(e.target) && !btnNotif?.contains(e.target)) {
-          popover.classList.add("hidden");
-        }
-      });
-
-      document.getElementById("btnMarkAllRead")?.addEventListener("click", () => {
-        saveNotifications(loadNotifications().map((n) => ({ ...n, read: true })));
-        renderNotifications();
-      });
-
-      document.getElementById("btnClearNotifs")?.addEventListener("click", () => {
-        saveNotifications([]);
-        renderNotifications();
-      });
-
-      const authForm = document.getElementById("authForm");
-      authForm?.addEventListener("submit", () => {
-        const isSignup = document.getElementById("tabSignup")?.classList.contains("active");
-        const isAdmin = document.getElementById("roleAdmin")?.classList.contains("active");
-        if (isAdmin || !isSignup) return;
-
-        notifyAdminNewProfile({
-          full_name_ar: document.getElementById("inpNameAr")?.value?.trim() || null,
-          full_name_fr: document.getElementById("inpNameFr")?.value?.trim() || null,
-          study_year: document.getElementById("inpYear")?.value || null,
-        });
-      });
-    });
-  </script>
-</body>
-</html>
+      <div class="lang-table">
+        <button class="lang-tile" data-select-lang="ar" type="button"><div style="display:flex;align-items:center;gap:10px;"><span class="flag-badge">🇲🇦</span><div><div class="lang-name">العربية</div><div class="lang-sub">RTL</div></div></div><span class="badge">✓</span></button>
+        <button class="lang-tile" data-select-lang="fr" type="button"><div style="display:flex;align-items:center;gap:10px;"><span class="flag-badge">🇫🇷</span><div><div class="lang-name">Français</div><div class="lang-sub">LTR</div></div></div><span class="badge">✓</span></button>
+        <button class="lang-tile" data-select-lang="de" type="button"><div style="display:flex;align-items:center;gap:10px;"><span class="flag-badge">🇩🇪</span><div><div class="lang-name">Deutsch</div><div class="lang-sub">LTR</div></div></div><span class="badge">✓</span></button>
+        <button class="lang-tile" data-select-lang="en" type="button"><div style="display:flex;align-items:center;gap:10px;"><span class="flag-badge">🇬🇧</span><div><div class="lang-name">English</div><div class="lang-sub">LTR</div></div></div><span c
