@@ -228,7 +228,7 @@
 
   <div id="notifPopover" class="notif-popover hidden" role="dialog" aria-label="Notifications">
     <div class="notif-header">
-      <strong style="font-size:14px;">الإشعارات (<span id="notifCounterText">0</span>)</strong>
+      <strong id="notifTitleText" style="font-size:14px;">الإشعارات (<span id="notifCounterText">0</span>)</strong>
       <div class="notif-actions">
         <button id="btnMarkAllNotifsRead" class="ghost notif-mini-btn" type="button">تحديد الكل كمقروء</button>
         <button id="btnClearAllNotifs" class="ghost notif-mini-btn" type="button">مسح الكل</button>
@@ -254,7 +254,7 @@
       <strong style="font-size:16px;" data-i18n="menuTitle">القائمة</strong>
       <button id="btnCloseDrawer" class="ghost" style="width:auto;padding:6px 12px;" type="button">✕</button>
     </div>
-    <button class="drawer-item" data-drawer-action="verification" type="button"><span>✅ التحقق من الحساب</span><span id="pendingVerifyBadge" class="badge warn">0</span></button>
+    <button id="drawerVerificationItem" class="drawer-item hidden" data-drawer-action="verification" type="button"><span>✅ التحقق من الحساب</span><span id="pendingVerifyBadge" class="badge warn">0</span></button>
     <button class="drawer-item" data-drawer-action="settings" type="button"><span data-i18n="settings">⚙️ الإعدادات</span><span>›</span></button>
     <button class="drawer-item" data-drawer-action="favorites" type="button"><span data-i18n="favorites">⭐ الدروس المفضلة</span><span id="favCountBadge" class="badge">0</span></button>
     <button class="drawer-item" data-drawer-action="lang" type="button"><span data-i18n="language">🌐 تغيير اللغة</span><span id="langBadge" class="badge">🇲🇦 العربية</span></button>
@@ -497,7 +497,8 @@
     const SUPABASE_URL = "https://tizkbbaaltsvfrsjagom.supabase.co";
     const SUPABASE_KEY = "sb_publishable_tANhnwily9sA4EkaBPppQg_lXgSTo-J";
     const BG_IMAGE_URL = "./FB_IMG_1792592415404.jpg";
-    const NOTIF_STORAGE_KEY = "agodent_notifications_v1";
+    const ADMIN_NOTIF_STORAGE_KEY = "agodent_admin_notifications_v1";
+    const STUDENT_NOTIF_STORAGE_KEY = "agodent_student_notifications_v1";
     const LOCAL_REQUESTS_KEY = "agodent_local_requests_v1";
     const ADMIN_ACCESS_CODES = ["AGODENT-ADMIN-2026"];
 
@@ -520,10 +521,27 @@
     const $ = (id) => document.getElementById(id);
     const t = () => I18N[state.lang] || I18N.ar;
     const norm = (s) => (s || "").trim().toLowerCase();
+    const isAdminSession = () => state.user?.role === "admin";
+    const activeNotifChannel = () => isAdminSession() ? "admin" : "student";
+    const activeNotifStorageKey = () => isAdminSession() ? ADMIN_NOTIF_STORAGE_KEY : STUDENT_NOTIF_STORAGE_KEY;
 
-    function loadNotifications() {
+    function syncRoleVisibility() {
+      const admin = isAdminSession();
+      $("btnNotifications").classList.remove("hidden");
+      $("drawerVerificationItem").classList.toggle("hidden", !admin);
+      if ($("notifTitleText")) {
+        const label = admin ? "إشعارات الإدارة" : "إشعاراتي";
+        const count = loadNotifications("admin").filter((n) => !n.read).length;
+        const currentCount = loadNotifications(activeNotifChannel()).filter((n) => !n.read).length;
+        $("notifTitleText").innerHTML = `${label} (<span id="notifCounterText">${currentCount}</span>)`;
+        void count;
+      }
+    }
+
+    function loadNotifications(channel = activeNotifChannel()) {
+      const key = channel === "admin" ? ADMIN_NOTIF_STORAGE_KEY : STUDENT_NOTIF_STORAGE_KEY;
       try {
-        const raw = localStorage.getItem(NOTIF_STORAGE_KEY);
+        const raw = localStorage.getItem(key);
         const parsed = raw ? JSON.parse(raw) : [];
         return Array.isArray(parsed) ? parsed : [];
       } catch (_) {
@@ -531,21 +549,26 @@
       }
     }
 
-    function saveNotifications(items) {
+    function saveNotifications(items, channel = activeNotifChannel()) {
+      const key = channel === "admin" ? ADMIN_NOTIF_STORAGE_KEY : STUDENT_NOTIF_STORAGE_KEY;
       try {
-        localStorage.setItem(NOTIF_STORAGE_KEY, JSON.stringify(items.slice(0, 100)));
+        localStorage.setItem(key, JSON.stringify(items.slice(0, 100)));
       } catch (_) {}
     }
 
     function renderNotifications() {
-      const items = loadNotifications();
+      const channel = activeNotifChannel();
+      const items = loadNotifications(channel);
       const unreadCount = items.filter((n) => !n.read).length;
       const badge = $("notifBadge");
       if (badge) {
         badge.textContent = unreadCount > 99 ? "99+" : String(unreadCount);
         badge.classList.toggle("hidden", unreadCount === 0);
       }
-      if ($("notifCounterText")) $("notifCounterText").textContent = String(unreadCount);
+      if ($("notifTitleText")) {
+        const label = channel === "admin" ? "إشعارات الإدارة" : "إشعاراتي";
+        $("notifTitleText").innerHTML = `${label} (<span id="notifCounterText">${unreadCount}</span>)`;
+      }
 
       const tbody = $("notifTableBody");
       if (!tbody) return;
@@ -558,7 +581,7 @@
       tbody.innerHTML = items.map((n, idx) => `
         <tr class="${n.read ? "" : "unread"}" data-notif-id="${n.id}" style="cursor:pointer;">
           <td>${idx + 1}</td>
-          <td><div>${n.title || "إشعار جديد"}</div><div style="font-size:11px;color:var(--muted);">${n.body || ""}</div></td>
+          <td><div>${n.title || "إشعار"}</div><div style="font-size:11px;color:var(--muted);">${n.body || ""}</div></td>
           <td style="white-space:nowrap;font-size:11px;color:var(--muted);">${new Date(n.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</td>
         </tr>
       `).join("");
@@ -566,14 +589,16 @@
       tbody.querySelectorAll("tr[data-notif-id]").forEach((tr) => {
         tr.addEventListener("click", () => {
           const id = tr.getAttribute("data-notif-id");
-          saveNotifications(loadNotifications().map((n) => n.id === id ? { ...n, read: true } : n));
+          const currentChannel = activeNotifChannel();
+          saveNotifications(loadNotifications(currentChannel).map((n) => n.id === id ? { ...n, read: true } : n), currentChannel);
           renderNotifications();
         });
       });
     }
 
-    function pushNotification(title, body) {
-      const items = loadNotifications();
+    function pushNotification(channel, title, body) {
+      const target = channel === "admin" ? "admin" : "student";
+      const items = loadNotifications(target);
       items.unshift({
         id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
         title,
@@ -581,7 +606,7 @@
         read: false,
         createdAt: new Date().toISOString()
       });
-      saveNotifications(items);
+      saveNotifications(items, target);
       renderNotifications();
     }
 
@@ -614,8 +639,8 @@
             const rec = payload?.new || {};
             const name = rec.full_name_ar || rec.full_name_fr || rec.full_name || "طالب جديد";
             const yr = rec.study_year ? ` (${rec.study_year})` : "";
-            pushNotification("طلب تحقق جديد", `${name}${yr}`);
-            if (state.user?.role === "admin") loadAdminRequests();
+            pushNotification("admin", "طلب تحقق جديد", `${name}${yr}`);
+            if (isAdminSession()) loadAdminRequests();
           })
           .subscribe();
       } catch (_) {}
@@ -764,7 +789,8 @@
           }, { onConflict: "full_name" });
         } catch (_) {}
       }
-      pushNotification("طلب تحقق جديد", `${payload.nameAr} — ${payload.year}`);
+      pushNotification("admin", "طلب تحقق جديد", `${payload.nameAr} — ${payload.year}`);
+      pushNotification("student", "تم إرسال طلبك", "طلب الانضمام بانتظار مراجعة الإدارة.");
     }
 
     function renderAdminList(rows) {
@@ -819,6 +845,7 @@
     }
 
     window.setStudentApproval = async function (encodedId, verified) {
+      if (!isAdminSession()) return;
       const id = decodeURIComponent(encodedId);
       const target = state.adminProfiles.find((p, i) => String(p.id ?? i) === id);
       if (!target) return;
@@ -847,11 +874,14 @@
 
       target.verified = verified;
       target.status = verified ? "accepted" : "rejected";
+      const studentName = target.full_name_ar || target.full_name || "طالب";
+      pushNotification("student", verified ? "تم قبول حسابك ✓" : "تم تعليق حسابك", verified ? `مرحباً ${studentName}، يمكنك الدخول الآن.` : "يرجى مراجعة الإدارة.");
       setMsg($("adminMsg"), verified ? "تم قبول الحساب ✓ يمكنك الآن فتح الملف وتعديله." : "تم رفض الحساب.", verified ? "ok" : "warn");
       renderAdminList(state.adminProfiles);
     };
 
     window.openStudentProfileModal = function (encodedId) {
+      if (!isAdminSession()) return;
       const id = decodeURIComponent(encodedId);
       const target = state.adminProfiles.find((p, i) => String(p.id ?? i) === id);
       if (!target) return;
@@ -871,6 +901,7 @@
 
     $("editStudentProfileForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (!isAdminSession()) return;
       const id = $("editProfileId").value;
       const nameAr = $("editNameAr").value.trim();
       const nameFr = $("editNameFr").value.trim();
@@ -911,6 +942,7 @@
       if (verified) state.acceptedIds[id] = true;
       else delete state.acceptedIds[id];
 
+      pushNotification("student", "تحديث الملف الدراسي", `تم تحديث بياناتك (${year}).`);
       setMsg($("editProfileMsg"), "تم حفظ تعديلات الملف ✓", "ok");
       renderAdminList(state.adminProfiles);
     });
@@ -925,6 +957,8 @@
       $("adminApp").classList.toggle("hidden", !authed || state.user.role !== "admin");
       $("bottomNav").classList.toggle("hidden", !authed || state.user.role === "admin");
       $("userPill").classList.toggle("hidden", !authed && !hasPending);
+      syncRoleVisibility();
+      renderNotifications();
 
       if (hasPending) {
         $("pillName").textContent = state.pending.nameAr;
@@ -948,6 +982,7 @@
 
     $("btnNotifications").addEventListener("click", (e) => {
       e.stopPropagation();
+      renderNotifications();
       $("notifPopover").classList.toggle("hidden");
     });
     document.addEventListener("click", (e) => {
@@ -958,11 +993,13 @@
       }
     });
     $("btnMarkAllNotifsRead").addEventListener("click", () => {
-      saveNotifications(loadNotifications().map((n) => ({ ...n, read: true })));
+      const channel = activeNotifChannel();
+      saveNotifications(loadNotifications(channel).map((n) => ({ ...n, read: true })), channel);
       renderNotifications();
     });
     $("btnClearAllNotifs").addEventListener("click", () => {
-      saveNotifications([]);
+      const channel = activeNotifChannel();
+      saveNotifications([], channel);
       renderNotifications();
     });
 
@@ -1049,21 +1086,18 @@
     $("btnPendingLogout").addEventListener("click", () => { state.user = null; state.pending = null; render(); });
     $("btnRefreshProfiles").addEventListener("click", loadAdminRequests);
     $("btnTheme").addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
-    $("btnMenu").addEventListener("click", () => { $("sideDrawer").classList.add("open"); $("drawerBackdrop").classList.remove("hidden"); });
+    $("btnMenu").addEventListener("click", () => { syncRoleVisibility(); $("sideDrawer").classList.add("open"); $("drawerBackdrop").classList.remove("hidden"); });
     $("btnCloseDrawer").addEventListener("click", () => { $("sideDrawer").classList.remove("open"); $("drawerBackdrop").classList.add("hidden"); });
     $("drawerBackdrop").addEventListener("click", () => { $("sideDrawer").classList.remove("open"); $("drawerBackdrop").classList.add("hidden"); });
     document.querySelectorAll("[data-drawer-action]").forEach((b) => b.addEventListener("click", () => {
       const act = b.dataset.drawerAction;
       $("sideDrawer").classList.remove("open"); $("drawerBackdrop").classList.add("hidden");
       if (act === "verification") {
-        if (state.user?.role === "admin") {
+        if (isAdminSession()) {
           $("adminVerificationSection").scrollIntoView({ behavior: "smooth" });
           loadAdminRequests();
-        } else {
-          state.role = "admin";
-          syncAuthUI();
-          setMsg($("authMsg"), "سجّل دخولك كإداري للوصول إلى التحقق من الحساب.", "warn");
         }
+        return;
       }
       if (act === "lang") $("langModal").classList.remove("hidden");
       if (act === "settings") { state.view = "settings"; render(); }
