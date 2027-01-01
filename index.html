@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GROUPE AGODENT — فضاء الطلبة والإدارة</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.7.76/pdf.min.mjs" type="module"></script>
   <style>
     :root {
       --navy: #0c2d6b;
@@ -309,7 +310,7 @@
     .ref-player-card { background: var(--glass-strong); border: 1px solid var(--glass-border); border-radius: 20px; padding: 14px; margin-bottom: 14px; box-shadow: var(--shadow); }
     .ref-stage { position: relative; border-radius: 16px; overflow: hidden; background: #071b42; min-height: 220px; display: grid; place-items: center; }
     .ref-stage iframe, .ref-stage video, .ref-stage img { width: 100%; height: 255px; object-fit: cover; border: 0; display: block; }
-    .ref-tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
+    .ref-tools-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 12px 0; }
     .ref-tool-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 8px; border-radius: 16px; background: var(--soft); color: var(--text); border: 1px solid var(--glass-border); font-size: 12px; }
     .ref-tool-ico { font-size: 20px; }
     .ref-actions-stack { display: grid; gap: 8px; }
@@ -443,6 +444,23 @@
     <button id="drawerVerificationItem" class="drawer-item hidden" data-drawer-action="verification" type="button"><span data-i18n="drawerVerify"></span><span id="pendingVerifyBadge" class="badge warn">0</span></button>
     <button id="drawerAuditLogItem" class="drawer-item hidden" data-drawer-action="auditlog" type="button"><span data-i18n="drawerAuditLog"></span><span id="auditLogBadge" class="badge">0</span></button>
   </aside>
+
+  <div id="aiSummaryModal" class="modal-backdrop hidden">
+    <div class="lang-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <h2 id="aiSummaryTitle" style="margin:0;font-size:18px;">✨ تلخيص الدرس بالـ AI</h2>
+          <p id="aiSummaryMeta" style="margin:3px 0 0;color:var(--muted);font-size:12px;"></p>
+        </div>
+        <button id="btnCloseAiSummaryModal" class="ghost" style="width:auto;padding:7px 12px;" type="button">✕</button>
+      </div>
+      <div id="aiSummaryBody" class="profile-summary-box" style="white-space:pre-wrap;max-height:55vh;overflow-y:auto;"></div>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+        <button id="btnCopyAiSummary" class="navy" style="width:auto;" type="button">نسخ الملخص</button>
+        <button id="btnRegenAiSummary" class="ghost" style="width:auto;" type="button">إعادة التلخيص</button>
+      </div>
+    </div>
+  </div>
 
   <div id="refPortalModal" class="modal-backdrop hidden">
     <div class="lang-modal-card">
@@ -673,7 +691,7 @@
       </div>
 
       <div id="view-courses" class="card portal-anim hidden">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><span class="badge">صفحة الدروس</span><span class="badge ok">فيديو + PDF</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><span class="badge">صفحة الدروس</span><span class="badge ok">فيديو + PDF + AI</span></div>
         <div id="coursesContent"></div>
       </div>
 
@@ -918,6 +936,7 @@
     const STAFF_ACCOUNTS_KEY = "agodent_staff_accounts_v1";
     const ANNOUNCEMENTS_STORAGE_KEY = "agodent_announcements_v1";
     const READ_ANNOUNCEMENTS_KEY = "agodent_read_announcements_v1";
+    const AI_SUMMARY_CACHE_KEY = "agodent_ai_course_summaries_v1";
 
     const STAFF_RANKS = {
       director:  { label: "مدير / مديرة", codes: ["AGODENT-DIR-2026", "AGODENT-ADMIN-2026"] },
@@ -942,7 +961,6 @@
       { id: "ref-4", title: "الدرس 4: عضلات الوجه", year: "1ere", type: "image", duration: "09:15", url: "", desc: "مخطط بصري لعضلات المضغ والتعبير الوجهي.", createdAt: 1004 }
     ];
 
-    // فضاء التدريب عند الطالب فارغ افتراضياً (يُملأ فقط بما يضيفه الإداري)
     const DEFAULT_QUESTIONS = [];
     const FLASHCARDS = [];
 
@@ -988,7 +1006,8 @@
         logAdminLogin: "دخول الإداري {name}", logAdminLogout: "خروج الإداري {name}",
         refSubject: "Anatomie", refSubjectAr: "التشريح", refProgressLabel: "تقدمك في المادة", refLessonsList: "قائمة الدروس",
         refHereBadge: "أنت هنا", refQuickQuiz: "أسئلة الدرس", refQuickQuizSub: "اختيار من متعدد", refSummary: "بطاقات الحفظ", refSummarySub: "تصويرة والجزء",
-        refPdf: "تحميل PDF", refPdfSub: "ملف الدرس", refDoneBtn: "ساليت هاد الدرس", refDoneDone: "تم إكمال الدرس ✓",
+        refPdf: "تحميل PDF", refPdfSub: "ملف الدرس", refAiSummary: "تلخيص AI", refAiSummarySub: "ملخص PDF/الدرس",
+        refDoneBtn: "ساليت هاد الدرس", refDoneDone: "تم إكمال الدرس ✓",
         refNextBtn: "الدرس اللي بعدو ←", refShareCopied: "تم نسخ رابط الدرس ✓",
         years: { "1ere": "السنة الأولى", "2eme": "السنة الثانية", "3eme": "السنة الثالثة" },
         categories: { "عادي": "عادي", "متفوق": "متفوق", "منحة": "منحة", "متأخر": "متأخر" }
@@ -1376,11 +1395,86 @@
       if (!active) $("coursesContent").innerHTML = `<div class="empty-box">${pack.coursesEmpty}</div>`;
       else {
         const isDone = Boolean(state.completedCourses[String(active.id)]), typeLabelMap = { video: pack.typeVideo, youtube: pack.typeYoutube, pdf: pack.typePdf, image: pack.typeImage };
-        $("coursesContent").innerHTML = `<div class="ref-hero"><div class="ref-hero-top"><div class="ref-hero-brand"><div class="ref-tooth-box">🦷</div><div><div style="font-size:20px;font-weight:900;line-height:1.1;">${pack.refSubject}</div><div style="font-size:13px;opacity:0.9;">${pack.refSubjectAr} • ${yearLabel(state.year)}</div></div></div><button class="glass-icon-btn" type="button" onclick="shareLesson('${encodeURIComponent(active.title)}')" aria-label="Share">⤴</button></div><div class="ref-progress-card"><div class="ref-ring" style="background:conic-gradient(#4ade80 ${pct * 3.6}deg, rgba(255,255,255,0.22) 0deg);"><span style="width:42px;height:42px;border-radius:999px;background:#071b42;display:grid;place-items:center;">${pct}%</span></div><div style="flex:1;"><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;"><span>${pack.refProgressLabel}</span><span>${doneCount}/${list.length}</span></div><div class="ref-bar"><span style="width:${pct}%;"></span></div></div></div></div><div class="ref-player-card"><div class="ref-stage">${renderCourseStage(active)}</div><div style="margin-top:12px;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><h3 style="margin:0;font-size:18px;">${active.title}</h3><span class="badge">${typeLabelMap[active.type] || pack.typeVideo}</span></div><div class="student-meta" style="margin-top:4px;">${pack.refSubjectAr} • ${pack.refSubject} • ${active.duration || "10:00"}</div></div><div class="ref-tools-grid"><button class="ref-tool-btn" type="button" onclick="state.view='quiz';state.quizSubTab='questions';persistSession();render();"><span class="ref-tool-ico">❓</span><strong>${pack.refQuickQuiz}</strong><span style="font-size:10px;color:var(--muted);">${pack.refQuickQuizSub}</span></button><button class="ref-tool-btn" type="button" onclick="state.view='quiz';state.quizSubTab='flashcards';persistSession();render();"><span class="ref-tool-ico">🦷</span><strong>${pack.refSummary}</strong><span style="font-size:10px;color:var(--muted);">${pack.refSummarySub}</span></button><button class="ref-tool-btn" type="button" onclick="openCoursePdf('${active.id}')"><span class="ref-tool-ico">📥</span><strong>${pack.refPdf}</strong><span style="font-size:10px;color:var(--muted);">${pack.refPdfSub}</span></button></div><div class="ref-actions-stack"><button class="ref-done-btn ${isDone ? "is-done" : ""}" type="button" onclick="toggleCourseComplete('${active.id}')">${isDone ? pack.refDoneDone : pack.refDoneBtn}</button><button class="ghost" type="button" onclick="nextCourseLesson('${nextCourse?.id || ""}')">${pack.refNextBtn}</button></div></div><div style="display:flex;justify-content:space-between;align-items:center;margin:12px 0 8px;"><h3 style="margin:0;font-size:16px;">${pack.refLessonsList}</h3><span class="badge">${list.length}</span></div>${list.map((c, idx) => { const isCur = String(c.id) === String(active.id), isDoneItem = Boolean(state.completedCourses[String(c.id)]), tLbl = typeLabelMap[c.type] || pack.typeVideo; return `<div class="ref-list-item ${isCur ? "active" : ""}" onclick="selectCourseLesson('${c.id}')"><div style="display:flex;align-items:center;gap:10px;min-width:0;"><span class="ref-num-badge">${idx + 1}</span><div style="min-width:0;"><div style="font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${c.title}</div><div class="student-meta">${c.duration || "10:00"} • ${tLbl} ${isDoneItem ? "• ✓" : ""}</div></div></div><div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">${isCur ? `<span class="badge" style="background:var(--red);color:#fff;">${pack.refHereBadge}</span>` : ""}<span class="ref-play-circle">▶</span></div></div>`; }).join("")}`;
+        $("coursesContent").innerHTML = `<div class="ref-hero"><div class="ref-hero-top"><div class="ref-hero-brand"><div class="ref-tooth-box">🦷</div><div><div style="font-size:20px;font-weight:900;line-height:1.1;">${pack.refSubject}</div><div style="font-size:13px;opacity:0.9;">${pack.refSubjectAr} • ${yearLabel(state.year)}</div></div></div><button class="glass-icon-btn" type="button" onclick="shareLesson('${encodeURIComponent(active.title)}')" aria-label="Share">⤴</button></div><div class="ref-progress-card"><div class="ref-ring" style="background:conic-gradient(#4ade80 ${pct * 3.6}deg, rgba(255,255,255,0.22) 0deg);"><span style="width:42px;height:42px;border-radius:999px;background:#071b42;display:grid;place-items:center;">${pct}%</span></div><div style="flex:1;"><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;"><span>${pack.refProgressLabel}</span><span>${doneCount}/${list.length}</span></div><div class="ref-bar"><span style="width:${pct}%;"></span></div></div></div></div><div class="ref-player-card"><div class="ref-stage">${renderCourseStage(active)}</div><div style="margin-top:12px;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><h3 style="margin:0;font-size:18px;">${active.title}</h3><span class="badge">${typeLabelMap[active.type] || pack.typeVideo}</span></div><div class="student-meta" style="margin-top:4px;">${pack.refSubjectAr} • ${pack.refSubject} • ${active.duration || "10:00"}</div></div><div class="ref-tools-grid"><button class="ref-tool-btn" type="button" onclick="state.view='quiz';state.quizSubTab='questions';persistSession();render();"><span class="ref-tool-ico">❓</span><strong>${pack.refQuickQuiz}</strong><span style="font-size:10px;color:var(--muted);">${pack.refQuickQuizSub}</span></button><button class="ref-tool-btn" type="button" onclick="state.view='quiz';state.quizSubTab='flashcards';persistSession();render();"><span class="ref-tool-ico">🦷</span><strong>${pack.refSummary}</strong><span style="font-size:10px;color:var(--muted);">${pack.refSummarySub}</span></button><button class="ref-tool-btn" type="button" onclick="openCoursePdf('${active.id}')"><span class="ref-tool-ico">📥</span><strong>${pack.refPdf}</strong><span style="font-size:10px;color:var(--muted);">${pack.refPdfSub}</span></button><button class="ref-tool-btn" type="button" onclick="summarizeCourseWithAI('${active.id}')"><span class="ref-tool-ico">✨</span><strong>${pack.refAiSummary}</strong><span style="font-size:10px;color:var(--muted);">${pack.refAiSummarySub}</span></button></div><div class="ref-actions-stack"><button class="ref-done-btn ${isDone ? "is-done" : ""}" type="button" onclick="toggleCourseComplete('${active.id}')">${isDone ? pack.refDoneDone : pack.refDoneBtn}</button><button class="ghost" type="button" onclick="nextCourseLesson('${nextCourse?.id || ""}')">${pack.refNextBtn}</button></div></div><div style="display:flex;justify-content:space-between;align-items:center;margin:12px 0 8px;"><h3 style="margin:0;font-size:16px;">${pack.refLessonsList}</h3><span class="badge">${list.length}</span></div>${list.map((c, idx) => { const isCur = String(c.id) === String(active.id), isDoneItem = Boolean(state.completedCourses[String(c.id)]), tLbl = typeLabelMap[c.type] || pack.typeVideo; return `<div class="ref-list-item ${isCur ? "active" : ""}" onclick="selectCourseLesson('${c.id}')"><div style="display:flex;align-items:center;gap:10px;min-width:0;"><span class="ref-num-badge">${idx + 1}</span><div style="min-width:0;"><div style="font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${c.title}</div><div class="student-meta">${c.duration || "10:00"} • ${tLbl} ${isDoneItem ? "• ✓" : ""}</div></div></div><div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">${isCur ? `<span class="badge" style="background:var(--red);color:#fff;">${pack.refHereBadge}</span>` : ""}<span class="ref-play-circle">▶</span></div></div>`; }).join("")}`;
       }
       $("adminCoursesList").innerHTML = all.length ? all.map((c) => `<div class="course-card"><div><span class="badge">${yearLabel(c.year)}</span> <span class="badge">${c.type || "video"}</span><h3 style="margin:6px 0 4px;">${c.title}</h3><p style="margin:0;color:var(--muted);">${c.desc || ""}</p></div><div class="course-actions"><button class="navy" style="width:auto;padding:7px 12px;font-size:12px;" type="button" onclick="openEditCourseModal('${c.id}')">${pack.editCourseBtn}</button><button style="width:auto;padding:7px 12px;font-size:12px;" type="button" onclick="removeCourse('${c.id}')">${pack.deleteBtn}</button></div></div>`).join("") : `<div class="empty-box">${pack.coursesEmpty}</div>`;
     }
     window.removeCourse = async function (id) { if (!canAccessAdminSection("courses")) return; const all = await getAllCoursesDB(), target = all.find((c) => String(c.id) === String(id)); await deleteCourseDB(id); if (String(state.activeCourseId) === String(id)) state.activeCourseId = ""; if (target) appendAuditLog("logCourseDeleted", target.title); SoundFX.success(); renderCoursesViews(); };
+
+    function loadSummaryCache() { try { return JSON.parse(localStorage.getItem(AI_SUMMARY_CACHE_KEY) || "{}"); } catch (_) { return {}; } }
+    function saveSummaryCache(map) { try { localStorage.setItem(AI_SUMMARY_CACHE_KEY, JSON.stringify(map)); } catch (_) {} }
+
+    async function extractPdfTextFromBlob(blob, maxPages = 15) {
+      if (!blob) return "";
+      try {
+        const pdfjsLib = await import("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.7.76/pdf.min.mjs");
+        pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.7.76/pdf.worker.min.mjs";
+        const buf = await blob.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+        const pages = Math.min(pdf.numPages || 0, maxPages);
+        let out = "";
+        for (let i = 1; i <= pages; i++) {
+          const page = await pdf.getPage(i);
+          const content = await page.getTextContent();
+          out += `\n--- صفحة ${i} ---\n` + content.items.map((it) => it.str || "").join(" ");
+        }
+        return out.trim();
+      } catch (_) {
+        return "";
+      }
+    }
+
+    window.summarizeCourseWithAI = async function (courseId, forceRefresh = false) {
+      const all = await getAllCoursesDB();
+      const course = all.find((x) => String(x.id) === String(courseId));
+      if (!course) return;
+
+      const cache = loadSummaryCache();
+      const cacheKey = `${course.id}_${course.updatedAt || course.createdAt || 0}`;
+      $("aiSummaryTitle").textContent = `✨ تلخيص: ${course.title}`;
+      $("aiSummaryMeta").textContent = yearLabel(course.year);
+      openModal($("aiSummaryModal"));
+
+      if (!forceRefresh && cache[cacheKey]) {
+        $("aiSummaryBody").textContent = cache[cacheKey];
+        $("btnCopyAiSummary").onclick = () => navigator.clipboard?.writeText(cache[cacheKey]);
+        $("btnRegenAiSummary").onclick = () => window.summarizeCourseWithAI(courseId, true);
+        return;
+      }
+
+      $("aiSummaryBody").textContent = "جاري استخراج المحتوى وتلخيصه بالـ AI...";
+      let sourceText = `${course.title}\n${course.desc || ""}`;
+      if (course.fileBlob && course.fileMime === "application/pdf") {
+        const pdfText = await extractPdfTextFromBlob(course.fileBlob, 15);
+        if (pdfText) sourceText += `\n\n${pdfText}`;
+        else sourceText += "\n(ملاحظة: ملف PDF قد يكون عبارة عن صور ممسوحة بدون نص قابل للقراءة.)";
+      }
+
+      try {
+        const res = await fetch(`${SUPABASE_URL}/functions/v1/summarize-course`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_KEY,
+            "Authorization": `Bearer ${SUPABASE_KEY}`,
+          },
+          body: JSON.stringify({ title: course.title, year: yearLabel(course.year), text: sourceText }),
+        });
+        const data = await res.json();
+        const summary = data?.summary || data?.error || "تعذر توليد التلخيص.";
+        if (data?.summary) {
+          cache[cacheKey] = summary;
+          saveSummaryCache(cache);
+        }
+        $("aiSummaryBody").textContent = summary;
+        $("btnCopyAiSummary").onclick = () => navigator.clipboard?.writeText(summary);
+        $("btnRegenAiSummary").onclick = () => window.summarizeCourseWithAI(courseId, true);
+      } catch (err) {
+        $("aiSummaryBody").textContent = `وقع خطأ في الاتصال بخدمة التلخيص: ${err?.message || err}`;
+      }
+    };
+
+    $("btnCloseAiSummaryModal").addEventListener("click", () => closeModal($("aiSummaryModal")));
 
     function loadGradesMap() { try { const p = JSON.parse(localStorage.getItem(GRADES_STORAGE_KEY) || "{}"); return p && typeof p === "object" ? p : {}; } catch (_) { return {}; } }
     function saveGradesMap(map) { try { localStorage.setItem(GRADES_STORAGE_KEY, JSON.stringify(map)); } catch (_) {} }
@@ -1680,7 +1774,6 @@
 
     document.addEventListener("pointerdown", (e) => { if (e.target.closest("button")) SoundFX.tap(); }, { passive: true });
 
-    // اتجاهات السوايب مقلوبة: في RTL السحب لليمين يتقدم (+1) واليسار يرجع (-1)
     (function enableSwipeNav() {
       const stage = $("swipeStage"), hud = $("swipeHud");
       let startX = 0, startY = 0, dx = 0, tracking = false, horizontalLocked = false, rafId = 0;
