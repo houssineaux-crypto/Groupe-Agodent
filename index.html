@@ -1667,7 +1667,7 @@
 
     document.addEventListener("pointerdown", (e) => { if (e.target.closest("button")) SoundFX.tap(); }, { passive: true });
 
-    // عكس السوايب في RTL مع تخفيف الحركة (سحب ناعم + clamp خفيف)
+    // اتجاهات السوايب مقلوبة: في RTL السحب لليمين يتقدم (+1) واليسار يرجع (-1)
     (function enableSwipeNav() {
       const stage = $("swipeStage"), hud = $("swipeHud");
       let startX = 0, startY = 0, dx = 0, tracking = false, horizontalLocked = false, rafId = 0;
@@ -1677,8 +1677,7 @@
         return SWIPE_TABS;
       }
       function resolveSwipeStep(moveX) {
-        // في RTL: السحب نحو اليمين (moveX > 0) يرجع للخلف (-1)، واليسار (moveX < 0) يتقدم (+1)
-        return isRtl() ? (moveX > 0 ? -1 : 1) : (moveX > 0 ? 1 : -1);
+        return isRtl() ? (moveX > 0 ? 1 : -1) : (moveX > 0 ? -1 : 1);
       }
       function getTargetView(step) {
         const tabs = getSwipeTabs(), current = isAdminSession() ? state.adminSection : state.view, idx = tabs.indexOf(current);
@@ -1705,7 +1704,7 @@
         stage.style.transform = `translate3d(${clamped}px, 0, 0)`;
         if (hud && Math.abs(dx) > 24) {
           const dirClass = dx > 0 ? "right" : "left";
-          const arrow = dx > 0 ? "→" : "←";
+          const arrow = dx > 0 ? "←" : "→";
           hud.textContent = `${arrow} ${t()[targetView] || targetView}`;
           hud.className = `swipe-hud show ${dirClass}`;
         } else if (hud) {
