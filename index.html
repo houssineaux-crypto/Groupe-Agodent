@@ -142,7 +142,7 @@
     .live-toast { position: fixed; top: 76px; left: 50%; transform: translateX(-50%); width: min(440px, calc(100vw - 28px)); z-index: 65; background: linear-gradient(135deg, rgba(7, 27, 66, 0.97), rgba(12, 45, 107, 0.96)); color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.28); border-inline-start: 5px solid var(--red); border-radius: 18px; padding: 12px 14px; box-shadow: 0 18px 40px rgba(2, 6, 23, 0.45); display: flex; align-items: center; justify-content: space-between; gap: 10px; animation: toastSlideIn 0.28s ease-out both; }
     .live-toast-btn { width: auto; padding: 6px 11px; font-size: 11px; border-radius: 10px; background: var(--red); color: #fff; flex-shrink: 0; }
 
-    .notif-popover { position: fixed; top: 66px; inset-inline-end: 14px; width: min(395px, calc(100vw - 28px)); max-height: 72vh; overflow-y: auto; background: var(--glass-strong); backdrop-filter: blur(22px); border: 1px solid var(--glass-border); border-radius: 18px; box-shadow: var(--shadow); padding: 12px; z-index: 56; transform-origin: top right; animation: popoverPopFromBell 0.24s var(--ease-fast) both; }
+    .notif-popover { position: fixed; top: 66px; inset-inline-end: 14px; width: min(410px, calc(100vw - 28px)); max-height: 72vh; overflow-y: auto; background: var(--glass-strong); backdrop-filter: blur(22px); border: 1px solid var(--glass-border); border-radius: 18px; box-shadow: var(--shadow); padding: 12px; z-index: 56; transform-origin: top right; animation: popoverPopFromBell 0.24s var(--ease-fast) both; }
     .notif-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
     .notif-actions { display: flex; gap: 6px; align-items: center; }
     .notif-mini-btn { width: auto; padding: 5px 9px; font-size: 11px; border-radius: 9px; }
@@ -153,16 +153,13 @@
     .notif-table th { color: var(--muted); font-size: 11px; background: var(--soft); }
     .notif-table tr.unread { background: rgba(217, 30, 54, 0.12); font-weight: 700; }
 
-    .user-pill { background: var(--pill-bg); border: 1px solid var(--pill-border); color: #fff; padding: 3px 6px 3px 8px; border-radius: 999px; font-size: 11px; display: flex; align-items: center; gap: 6px; max-width: 265px; }
+    .user-pill { background: var(--pill-bg); border: 1px solid var(--pill-border); color: #fff; padding: 3px 6px 3px 8px; border-radius: 999px; font-size: 11px; display: flex; align-items: center; gap: 6px; max-width: 280px; }
     .avatar-mini { width: 24px; height: 24px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.2); display: grid; place-items: center; font-size: 10px; font-weight: 800; overflow: hidden; flex-shrink: 0; }
-    .user-pill-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 150px; font-weight: 700; }
+    .user-pill-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 165px; font-weight: 700; }
     .btn-logout-sm { width: auto; padding: 4px 8px; border-radius: 999px; font-size: 10px; background: rgba(255,255,255,0.22); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
 
     main#swipeStage { width: 100%; max-width: 980px; margin: -8px auto 0; padding: 0 14px; position: relative; touch-action: pan-y pinch-zoom; will-change: transform; transform: translate3d(0, 0, 0); transition: transform 0.14s ease-out; }
     main#swipeStage.dragging { transition: none !important; }
-    .swipe-hud { position: fixed; top: 50%; z-index: 42; padding: 9px 13px; border-radius: 999px; background: var(--glass-strong); border: 1px solid var(--glass-border); box-shadow: var(--shadow); font-size: 12px; font-weight: 800; color: var(--text); pointer-events: none; opacity: 0; transform: translateY(-50%) scale(0.94); }
-    .swipe-hud.show.left { left: 14px; opacity: 1; transform: translateY(-50%) scale(1); }
-    .swipe-hud.show.right { right: 14px; opacity: 1; transform: translateY(-50%) scale(1); }
 
     .portal-anim { animation: portalEnter 0.16s ease-out both; }
     .card { background: var(--glass); backdrop-filter: blur(18px); border: 1px solid var(--glass-border); border-radius: 20px; padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow); }
@@ -290,7 +287,6 @@
 
   <div id="bgPoster" class="bg-poster"></div>
   <div class="bg-poster-overlay"></div>
-  <div id="swipeHud" class="swipe-hud" aria-hidden="true"></div>
 
   <div id="liveToast" class="live-toast hidden" role="status" aria-live="polite">
     <div style="display:flex;align-items:center;gap:10px;min-width:0;">
@@ -565,8 +561,8 @@
         <div class="staff-ranks-grid">
           <button type="button" class="staff-rank-tile active" data-staff-rank="director"><span>👔 مدير / مديرة</span><small>جميع الصلاحيات الكاملة</small></button>
           <button type="button" class="staff-rank-tile" data-staff-rank="deputy"><span>📋 نائب مدير / نائبة مديرة</span><small>جميع الصلاحيات الكاملة</small></button>
-          <button type="button" class="staff-rank-tile" data-staff-rank="secretary"><span>🗂️ سيكيرتير / سيكيرتيرة</span><small>الحسابات، النقط والسجل</small></button>
-          <button type="button" class="staff-rank-tile" data-staff-rank="teacher"><span>🎓 أستاذ / أستاذة</span><small>الدروس والتدريب فقط</small></button>
+          <button type="button" class="staff-rank-tile" data-staff-rank="secretary"><span>🗂️ سيكيرتير / سيكيرتيرة</span><small>الحسابات، النقط، السجل والإعدادات</small></button>
+          <button type="button" class="staff-rank-tile" data-staff-rank="teacher"><span>🎓 أستاذ / أستاذة</span><small>الدروس، التدريب والإعدادات</small></button>
         </div>
       </div>
 
@@ -859,11 +855,12 @@
       teacher:   { label: "أستاذ / أستاذة", codes: [SHARED_TEST_ADMIN_CODE, "AGODENT-PROF-2026"] }
     };
 
+    // الإعدادات متاحة لجميع الرتب الإدارية (بما فيها الأستاذ والسكرتيرة)
     const STAFF_PERMISSIONS = {
       director:  ["home", "courses", "quiz", "grades", "accounts", "settings", "verification", "auditlog"],
       deputy:    ["home", "courses", "quiz", "grades", "accounts", "settings", "verification", "auditlog"],
-      secretary: ["accounts", "grades", "auditlog"],
-      teacher:   ["courses", "quiz"]
+      secretary: ["accounts", "grades", "auditlog", "settings"],
+      teacher:   ["courses", "quiz", "settings"]
     };
 
     const DEFAULT_COURSES = [
@@ -940,7 +937,8 @@
       cardRevealed: false,
       mistakes: [],
       prefs: { swipeEnabled: true, videoQuality: "auto", soundEnabled: true, soundVolume: 100 },
-      realtimeSub: null
+      realtimeSub: null,
+      lastToastMeta: null
     };
 
     const $ = (id) => document.getElementById(id);
@@ -1041,19 +1039,55 @@
     function pushNotif(channel, title, body, requestId = "") {
       const key = channel === "admin" ? KEYS.adminNotifs : KEYS.studentNotifs;
       const list = readJSON(key, []);
-      list.unshift({ id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, title, body, requestId, read: false, at: new Date().toISOString() });
+      const item = { id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, channel, title, body, requestId, read: false, at: new Date().toISOString() };
+      list.unshift(item);
       writeJSON(key, list.slice(0, 100));
       renderNotifs();
-      showToast(title, body);
+      showToast(title, body, item);
     }
 
-    function showToast(title, body) {
+    function showToast(title, body, meta = null) {
       const el = $("liveToast"); if (!el) return;
-      $("liveToastTitle").textContent = title; $("liveToastBody").textContent = body;
+      state.lastToastMeta = meta;
+      $("liveToastTitle").textContent = title;
+      $("liveToastBody").textContent = body;
       el.classList.remove("hidden");
       clearTimeout(state._toastT);
-      state._toastT = setTimeout(() => el.classList.add("hidden"), 4000);
+      state._toastT = setTimeout(() => el.classList.add("hidden"), 6500);
     }
+
+    $("liveToastAction").addEventListener("click", async () => {
+      const meta = state.lastToastMeta;
+      $("liveToast")?.classList.add("hidden");
+      const channel = meta?.channel || (isAdminSession() ? "admin" : "student");
+      const key = channel === "admin" ? KEYS.adminNotifs : KEYS.studentNotifs;
+      if (meta?.id) {
+        const updated = readJSON(key, []).map((n) => n.id === meta.id ? { ...n, read: true } : n);
+        writeJSON(key, updated);
+      }
+      renderNotifs();
+
+      if (isAdminSession()) {
+        if (meta?.requestId) {
+          await syncProfilesFromSupabase();
+          const found = (state.adminProfiles.length ? state.adminProfiles : loadRequests()).find((p) => String(p.id) === String(meta.requestId));
+          if (found) {
+            openStudentProfileModal(found.id);
+            return;
+          }
+        }
+        if (canAccessAdminSection("verification")) {
+          state.adminSection = "verification";
+          persistSession();
+          render();
+        }
+      } else if (isStudentSession()) {
+        state.view = "grades";
+        persistSession();
+        render();
+      }
+      $("notifPopover")?.classList.remove("hidden");
+    });
 
     function renderNotifs() {
       if (!isLoggedIn()) { $("notifBadge").classList.add("hidden"); return; }
@@ -1064,14 +1098,31 @@
       $("notifBadge").classList.toggle("hidden", unread === 0);
       $("btnNotifications").classList.toggle("has-alert", unread > 0);
       $("notifTitleText").textContent = isAdminSession() ? t().notifAdmin : t().notifStudent;
-      $("notifTableBody").innerHTML = list.length ? list.map((n, i) => `<tr class="${n.read ? "" : "unread"}"><td>${i + 1}</td><td><strong>${n.title}</strong><div class="student-meta">${n.body}</div></td><td>${formatNotifTime(n.at || n.createdAt)}</td></tr>`).join("") : `<tr><td colspan="3" style="text-align:center;">${t().noNotifs}</td></tr>`;
+      $("notifTableBody").innerHTML = list.length ? list.map((n, i) => `<tr class="${n.read ? "" : "unread"}" style="cursor:pointer;" onclick="handleNotifRowClick('${n.id}', '${n.requestId || ""}')"><td>${i + 1}</td><td><strong>${n.title}</strong><div class="student-meta">${n.body}</div></td><td>${formatNotifTime(n.at || n.createdAt)}</td></tr>`).join("") : `<tr><td colspan="3" style="text-align:center;">${t().noNotifs}</td></tr>`;
     }
 
-    // Courses
+    window.handleNotifRowClick = async (notifId, requestId) => {
+      const key = isAdminSession() ? KEYS.adminNotifs : KEYS.studentNotifs;
+      writeJSON(key, readJSON(key, []).map((n) => n.id === notifId ? { ...n, read: true } : n));
+      renderNotifs();
+      closeNotifPopover();
+      if (isAdminSession() && requestId) {
+        await syncProfilesFromSupabase();
+        const found = (state.adminProfiles.length ? state.adminProfiles : loadRequests()).find((p) => String(p.id) === String(requestId));
+        if (found) openStudentProfileModal(found.id);
+      }
+    };
+
+    // Courses (إصلاح التعديل والحذف للجميع بما فيهم الدروس الافتراضية)
     function getAllCourses() {
       const custom = readJSON(KEYS.courses, []);
       const map = new Map();
-      [...DEFAULT_COURSES, ...custom].forEach((c) => { if (!state.deletedCourseIds[c.id]) map.set(c.id, c); });
+      DEFAULT_COURSES.forEach((c) => {
+        if (!state.deletedCourseIds[c.id]) map.set(c.id, { ...c });
+      });
+      custom.forEach((c) => {
+        if (!state.deletedCourseIds[c.id]) map.set(c.id, { ...map.get(c.id), ...c });
+      });
       return Array.from(map.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
     }
 
@@ -1137,22 +1188,37 @@
     };
 
     window.toggleFavorite = (id) => { state.favorites = state.favorites.includes(id) ? state.favorites.filter((x) => x !== id) : [...state.favorites, id]; writeJSON(KEYS.favorites, state.favorites); renderCourses(); };
+
     window.editCourse = (id) => {
       const c = getAllCourses().find((x) => x.id === id); if (!c) return;
-      state.editingCourseId = id; $("inpCourseEditId").value = id; $("inpCourseTitle").value = c.title; $("inpCourseYear").value = c.year || "1ere"; $("inpCourseType").value = c.type || "video"; $("inpCourseDuration").value = c.duration || ""; $("inpCourseUrl").value = c.url || ""; $("inpCourseDesc").value = c.desc || "";
-      $("addCourseModalTitleEl").textContent = "تعديل درس"; $("addCourseModal").classList.remove("hidden");
+      state.editingCourseId = id;
+      $("inpCourseEditId").value = id;
+      $("inpCourseTitle").value = c.title || "";
+      $("inpCourseYear").value = c.year || "1ere";
+      $("inpCourseType").value = c.type || "video";
+      $("inpCourseDuration").value = c.duration || "";
+      $("inpCourseUrl").value = c.url || "";
+      $("inpCourseDesc").value = c.desc || "";
+      $("addCourseModalTitleEl").textContent = "تعديل درس";
+      $("addCourseModal").classList.remove("hidden");
     };
+
     window.deleteCourse = (id) => {
-      state.deletedCourseIds[id] = true; writeJSON(KEYS.deletedCourses, state.deletedCourseIds);
+      state.deletedCourseIds[id] = true;
+      writeJSON(KEYS.deletedCourses, state.deletedCourseIds);
       writeJSON(KEYS.courses, readJSON(KEYS.courses, []).filter((x) => x.id !== id));
-      appendAudit("حذف درس", id); renderCourses(); renderStats();
+      appendAudit("حذف درس", id);
+      SoundFX.tap();
+      renderCourses();
+      renderStats();
     };
 
     // Quiz
     function getAllQuizzes() {
       const custom = readJSON(KEYS.quiz, []);
       const map = new Map();
-      [...DEFAULT_QUIZZES, ...custom].forEach((q) => { if (!state.deletedQuizIds[q.id]) map.set(q.id, q); });
+      DEFAULT_QUIZZES.forEach((q) => { if (!state.deletedQuizIds[q.id]) map.set(q.id, { ...q }); });
+      custom.forEach((q) => { if (!state.deletedQuizIds[q.id]) map.set(q.id, { ...map.get(q.id), ...q }); });
       return Array.from(map.values());
     }
     window.switchQuizSubTab = (tab) => { state.quizSubTab = tab; $("subTabQuestions").classList.toggle("active", tab === "questions"); $("subTabFlashcards").classList.toggle("active", tab === "flashcards"); $("subTabMistakes").classList.toggle("active", tab === "mistakes"); renderQuiz(); };
@@ -1397,7 +1463,12 @@
         ["home", "courses", "quiz", "grades", "accounts", "settings"].forEach((s) => $("admin-" + s).classList.toggle("hidden", state.adminSection !== s || !allowed.includes(s)));
         $("adminVerificationSection").classList.toggle("hidden", state.adminSection !== "verification" || !allowed.includes("verification"));
         $("adminAuditLogSection").classList.toggle("hidden", state.adminSection !== "auditlog" || !allowed.includes("auditlog"));
-        document.querySelectorAll(".nav-btn").forEach((b) => { const v = b.dataset.view === "profile" ? "accounts" : b.dataset.view; b.classList.toggle("hidden", !allowed.includes(v)); b.classList.toggle("active", state.adminSection === v); });
+        document.querySelectorAll(".nav-btn").forEach((b) => {
+          const v = b.dataset.view === "profile" ? "accounts" : b.dataset.view;
+          const isAllowed = allowed.includes(v);
+          b.classList.toggle("hidden", !isAllowed && v !== "accounts");
+          b.classList.toggle("active", state.adminSection === v);
+        });
         $("navFifthLabel").textContent = t().accountsTabTitle.replace("👥 ", "");
         renderAdminProfiles(); renderAdminAccountsYear(); renderAudit();
       } else {
@@ -1451,17 +1522,30 @@
 
     $("adminAddCourseForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const editId = $("inpCourseEditId").value;
-      const item = { id: editId || `course-${Date.now()}`, title: $("inpCourseTitle").value.trim(), year: $("inpCourseYear").value, type: $("inpCourseType").value, duration: $("inpCourseDuration").value.trim(), url: $("inpCourseUrl").value.trim(), desc: $("inpCourseDesc").value.trim(), createdAt: Date.now() };
-      const list = readJSON(KEYS.courses, []).filter((x) => x.id !== editId); list.push(item); writeJSON(KEYS.courses, list);
-      delete state.deletedCourseIds[item.id]; writeJSON(KEYS.deletedCourses, state.deletedCourseIds);
+      const editId = $("inpCourseEditId").value || state.editingCourseId;
+      const existing = getAllCourses().find((x) => x.id === editId);
+      const item = {
+        id: editId || `course-${Date.now()}`,
+        title: $("inpCourseTitle").value.trim(),
+        year: $("inpCourseYear").value,
+        type: $("inpCourseType").value,
+        duration: $("inpCourseDuration").value.trim(),
+        url: $("inpCourseUrl").value.trim(),
+        desc: $("inpCourseDesc").value.trim(),
+        createdAt: existing?.createdAt || Date.now()
+      };
+      const list = readJSON(KEYS.courses, []).filter((x) => x.id !== item.id);
+      list.push(item);
+      writeJSON(KEYS.courses, list);
+      delete state.deletedCourseIds[item.id];
+      writeJSON(KEYS.deletedCourses, state.deletedCourseIds);
       appendAudit(editId ? "تعديل درس" : "إضافة درس", item.title);
       state.editingCourseId = ""; $("inpCourseEditId").value = ""; $("adminAddCourseForm").reset(); $("addCourseModal").classList.add("hidden"); SoundFX.success(); renderCourses(); renderStats();
     });
 
     $("adminAddQuizForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const editId = $("inpQuizEditId").value;
+      const editId = $("inpQuizEditId").value || state.editingQuizId;
       const type = $("inpQuizType").value, year = $("inpQuizYear").value, list = readJSON(KEYS.quiz, []).filter((x) => x.id !== editId);
       const id = editId || (type === "mcq" ? `q-${Date.now()}` : `fc-${Date.now()}`);
       let item;
@@ -1536,7 +1620,7 @@
     $("btnMarkAllNotifsRead").addEventListener("click", () => { const k = isAdminSession() ? KEYS.adminNotifs : KEYS.studentNotifs; writeJSON(k, readJSON(k, []).map((x) => ({ ...x, read: true }))); renderNotifs(); });
     $("btnClearAllNotifs").addEventListener("click", () => { writeJSON(isAdminSession() ? KEYS.adminNotifs : KEYS.studentNotifs, []); renderNotifs(); });
     $("btnOpenAddCourseModal").addEventListener("click", () => { state.editingCourseId = ""; $("inpCourseEditId").value = ""; $("adminAddCourseForm").reset(); $("addCourseModalTitleEl").textContent = t().addCourseModalTitle; $("addCourseModal").classList.remove("hidden"); });
-    $("btnRestoreDefaultCourses").addEventListener("click", () => { state.deletedCourseIds = {}; writeJSON(KEYS.deletedCourses, {}); renderCourses(); });
+    $("btnRestoreDefaultCourses").addEventListener("click", () => { state.deletedCourseIds = {}; writeJSON(KEYS.deletedCourses, {}); renderCourses(); renderStats(); });
     $("btnOpenAddQuizModal").addEventListener("click", () => { state.editingQuizId = ""; $("inpQuizEditId").value = ""; $("adminAddQuizForm").reset(); $("addQuizModalTitleEl").textContent = t().addQuizModalTitle; $("inpQuizType").dispatchEvent(new Event("change")); $("addQuizModal").classList.remove("hidden"); });
     $("inpQuizType").addEventListener("change", (e) => { const v = e.target.value; $("mcqBuilderFields").classList.toggle("hidden", v !== "mcq"); $("flashcardBuilderFields").classList.toggle("hidden", v !== "flashcard"); $("genericQuizFields").classList.toggle("hidden", v === "mcq" || v === "flashcard"); });
     $("btnOpenQuickGradeModal").addEventListener("click", () => { $("quickGradeModal").classList.remove("hidden"); });
