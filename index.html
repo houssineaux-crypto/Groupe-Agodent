@@ -612,7 +612,7 @@
         <div class="staff-ranks-grid">
           <button type="button" class="staff-rank-tile active" data-staff-rank="director"><span>👔 مدير / مديرة</span><small>جميع الصلاحيات الكاملة</small></button>
           <button type="button" class="staff-rank-tile" data-staff-rank="deputy"><span>📋 نائب مدير / نائبة مديرة</span><small>جميع الصلاحيات الكاملة</small></button>
-          <button type="button" class="staff-rank-tile" data-staff-rank="secretary"><span>🗂️ سيكيرتير / سيكيرتيرة</span><small>النقط والسجل فقط</small></button>
+          <button type="button" class="staff-rank-tile" data-staff-rank="secretary"><span>🗂️ سيكيرتير / سيكيرتيرة</span><small>الحسابات (تعديل فقط)، النقط والسجل</small></button>
           <button type="button" class="staff-rank-tile" data-staff-rank="teacher"><span>🎓 أستاذ / أستاذة</span><small>الدروس والتدريب فقط</small></button>
         </div>
       </div>
@@ -929,7 +929,7 @@
     const STAFF_PERMISSIONS = {
       director:  ["home", "courses", "quiz", "grades", "announcements", "accounts", "settings", "verification", "auditlog"],
       deputy:    ["home", "courses", "quiz", "grades", "announcements", "accounts", "settings", "verification", "auditlog"],
-      secretary: ["grades", "auditlog"],
+      secretary: ["accounts", "grades", "auditlog"],
       teacher:   ["courses", "quiz"]
     };
 
@@ -942,17 +942,9 @@
       { id: "ref-4", title: "الدرس 4: عضلات الوجه", year: "1ere", type: "image", duration: "09:15", url: "", desc: "مخطط بصري لعضلات المضغ والتعبير الوجهي.", createdAt: 1004 }
     ];
 
-    const DEFAULT_QUESTIONS = [
-      { id: "q1", q: "شنو هي الوظيفة ديال المينا؟", options: ["تحمي السن من التسوس", "تنتج العصب الحسي", "تغذى السن بالدم", "تكون جذور السن"], answer: 0, explain: "المينا هي الطبقة الخارجية الصلبة اللي كتحمي السن." },
-      { id: "q2", q: "شنو كيشكل أغلب كتلة السن الداخلية؟", options: ["المينا", "العاج", "اللب", "اللثة"], answer: 1, explain: "العاج كيشكل الجزء الأكبر تحت المينا." },
-      { id: "q3", q: "فين كيتواجد العصب والأوعية الدموية ديال السن؟", options: ["اللب", "المينا", "التاج", "السطح الإطباقي"], answer: 0, explain: "اللب يحتوي على الأعصاب والأوعية الدموية." }
-    ];
-
-    const FLASHCARDS = [
-      { id: 1, part: "المينا", partKey: "enamel", hint: "الطبقة الخارجية الصلبة", options: ["المينا", "العاج", "اللب"], answer: "المينا" },
-      { id: 2, part: "العاج", partKey: "dentin", hint: "تحت المينا مباشرة", options: ["المينا", "العاج", "اللب"], answer: "العاج" },
-      { id: 3, part: "اللب", partKey: "pulp", hint: "مركز السن والأعصاب", options: ["المينا", "العاج", "اللب"], answer: "اللب" }
-    ];
+    // فضاء التدريب عند الطالب فارغ افتراضياً (يُملأ فقط بما يضيفه الإداري)
+    const DEFAULT_QUESTIONS = [];
+    const FLASHCARDS = [];
 
     const CONTACT_CONFIG = { gmail: "", whatsapp: "", phone: "" };
     const SOCIAL_ACCOUNTS = [{ id: "gmail", icon: "✉️", url: "" }, { id: "facebook", icon: "📘", url: "" }, { id: "instagram", icon: "📸", url: "" }, { id: "youtube", icon: "▶️", url: "" }];
@@ -971,7 +963,7 @@
         studentBioTitle: "دخول الطالب بالبصمة", studentBioSub: "دخول سريع بالبصمة (أو فعّلها من الإعدادات)",
         bioLoginBtn: "👆 دخول بالبصمة", otherAccountBtn: "حساب آخر", adminSavedSub: "اختر الرتبة وأدخل الاسم والرمز (أو سجل حساب رتبة جديد)", adminBioBtn: "👆 دخول الإدارة بالبصمة",
         enableBioBtn: "👆 تفعيل / تعديل البصمة", pendingTitle: "⏳ طلبك قيد القبول من الإدارة", recheckBtn: "فحص هل تم القبول", welcome: "مرحباً",
-        selectedYear: "السنة الدراسية", homeReady: "الفضاء جاهز.", coursesEmpty: "الفضاء جاهز — لا توجد دروس مضافة حالياً.", quizEmpty: "لا توجد تدريبات أو امتحانات مضافة حالياً.",
+        selectedYear: "السنة الدراسية", homeReady: "الفضاء جاهز.", coursesEmpty: "الفضاء جاهز — لا توجد دروس مضافة حالياً.", quizEmpty: "فضاء التدريب فارغ حالياً — لا توجد تدريبات مضافة.",
         home: "الرئيسية", courses: "الدروس", quiz: "التدريب", grades: "النقط", announcements: "الإعلان", profile: "حسابي", accounts: "الحسابات",
         accountsTabTitle: "👥 حسابات الطلبة حسب السنة", year1Students: "تلاميذ السنة الأولى", year2Students: "تلاميذ السنة الثانية", year3Students: "تلاميذ السنة الثالثة",
         addCourseBtn: "+ إضافة درس", editCourseBtn: "✏️ تعديل", editCourseModalTitle: "تعديل الدرس",
@@ -1179,6 +1171,7 @@
     function getAllowedSections(rk = state.user?.staffRank || state.staffRank || "director") { return STAFF_PERMISSIONS[rk] || STAFF_PERMISSIONS.director; }
     function canAccessAdminSection(sec) { if (!isAdminSession()) return false; return getAllowedSections(state.user?.staffRank).includes(sec); }
     function getDefaultAdminSection(rk = state.user?.staffRank || state.staffRank || "director") { const allowed = getAllowedSections(rk); return allowed[0] || "courses"; }
+    function isSecretarySession() { return isAdminSession() && (state.user?.staffRank === "secretary"); }
 
     const SoundFX = (() => {
       let ctx = null, lastTapAt = 0;
@@ -1259,7 +1252,7 @@
     window.openRefPortal = function (kind) {
       const titleEl = $("refPortalTitle"), subEl = $("refPortalSub"), bodyEl = $("refPortalBody"), allCards = getAllFlashcards(), allQs = getAllQuestions();
       if (kind === "videoQuiz") { titleEl.textContent = "من بعد الفيديو كيطلعو الأسئلة"; subEl.textContent = "بوابة ربط الدرس بالأسئلة التفاعلية"; bodyEl.innerHTML = `<div class="empty-box" style="text-align:start;"><strong>الخطوة 1:</strong> شاهد الدرس في تبويب «الدروس».<br><strong>الخطوة 2:</strong> مباشرة بعد إتمام الدرس تفتح أسئلة الاختيار من متعدد.</div><div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;"><button class="navy" type="button" onclick="closeModal($('refPortalModal'));state.view='courses';persistSession();render();">الذهاب إلى الدروس</button><button type="button" onclick="closeModal($('refPortalModal'));state.view='quiz';state.quizSubTab='questions';persistSession();render();">فتح أسئلة الدرس الآن</button></div>`; }
-      else if (kind === "flashcards") { titleEl.textContent = "تصويرة وتطلع سميت الجزء — Anatomie"; subEl.textContent = `طابلو الأجزاء التشريحية (${allCards.length} بطاقة)`; bodyEl.innerHTML = `${renderToothSVG("all")}<table class="ref-table"><thead><tr><th>الجزء</th><th>التلميح</th><th>إجراء</th></tr></thead><tbody>${allCards.map((fc, i) => `<tr><td><strong>${fc.part}</strong></td><td>${fc.hint}</td><td><button class="ghost" style="width:auto;padding:5px 10px;font-size:12px;" type="button" onclick="closeModal($('refPortalModal'));state.view='quiz';state.quizSubTab='flashcards';state.cardIndex=${i};persistSession();render();">تدريب</button></td></tr>`).join("")}</tbody></table>`; }
+      else if (kind === "flashcards") { titleEl.textContent = "تصويرة وتطلع سميت الجزء — Anatomie"; subEl.textContent = `طابلو الأجزاء التشريحية (${allCards.length} بطاقة)`; bodyEl.innerHTML = allCards.length ? `${renderToothSVG("all")}<table class="ref-table"><thead><tr><th>الجزء</th><th>التلميح</th><th>إجراء</th></tr></thead><tbody>${allCards.map((fc, i) => `<tr><td><strong>${fc.part}</strong></td><td>${fc.hint}</td><td><button class="ghost" style="width:auto;padding:5px 10px;font-size:12px;" type="button" onclick="closeModal($('refPortalModal'));state.view='quiz';state.quizSubTab='flashcards';state.cardIndex=${i};persistSession();render();">تدريب</button></td></tr>`).join("")}</tbody></table>` : `<div class="empty-box">${t().quizEmpty}</div>`; }
       else if (kind === "mistakes") { const list = loadMistakes(); titleEl.textContent = "الغلط كيتعاود حتى يتحفظ"; subEl.textContent = `طابلو الأخطاء المسجلة (${list.length})`; bodyEl.innerHTML = list.length ? `<table class="ref-table"><thead><tr><th>السؤال / البطاقة</th><th>التكرار</th><th>الوقت</th></tr></thead><tbody>${list.map((m) => `<tr><td><strong>${m.label}</strong></td><td><span class="badge err">${m.count}×</span></td><td>${m.lastAt || "—"}</td></tr>`).join("")}</tbody></table><div style="display:flex;gap:8px;margin-top:12px;"><button class="navy" type="button" onclick="startRetryMistakes()">إعادة الأسئلة الغالطة دابا</button><button class="ghost" type="button" onclick="saveMistakes([]);openRefPortal('mistakes');">مسح الطابلو</button></div>` : `<div class="empty-box">ما كاينش شي غلط مسجل دابا.</div>`; }
       else { const doneCount = Object.values(state.completedCourses || {}).filter(Boolean).length, grades = (loadGradesMap()[norm(state.user?.nameAr || "")] || []); titleEl.textContent = "النقطة والتقدم ديال الطالب"; subEl.textContent = "طابلو شامل للأداء والدروس"; bodyEl.innerHTML = `<div class="grid-2"><div class="course-card"><div><div class="student-meta">آخر اختبار</div><strong>${state.qScore} / ${allQs.length}</strong></div><span class="badge ok">Quiz</span></div><div class="course-card"><div><div class="student-meta">الدروس المكتملة</div><strong>${doneCount} / ${DEFAULT_COURSES.length}</strong></div><span class="badge">${Math.round((doneCount / DEFAULT_COURSES.length) * 100)}%</span></div></div><table class="ref-table" style="margin-top:8px;"><thead><tr><th>المادة</th><th>النقطة</th><th>التاريخ</th></tr></thead><tbody>${grades.length ? grades.map((g) => `<tr><td>${g.subject}</td><td><span class="badge ok">${g.score}/20</span></td><td>${g.dateStr || ""}</td></tr>`).join("") : `<tr><td colspan="3" style="text-align:center;color:var(--muted);">لا توجد نقط مسجلة</td></tr>`}</tbody></table>`; }
       openModal($("refPortalModal"));
@@ -1267,23 +1260,34 @@
 
     window.startRetryMistakes = function () { const list = loadMistakes(); state.qRetryQueue = list.filter((x) => x.qObj).map((x) => x.qObj); state.qIndex = 0; state.qScore = 0; state.qAnswered = null; closeModal($("refPortalModal")); state.view = "quiz"; state.quizSubTab = "questions"; persistSession(); render(); };
     window.switchQuizSubTab = function (tab) { state.quizSubTab = tab; renderQuizViews(); };
-    window.answerQuizOption = function (optIdx) { const pool = state.qRetryQueue.length ? state.qRetryQueue : getAllQuestions(), item = pool[state.qIndex % pool.length]; if (!item || state.qAnswered !== null) return; state.qAnswered = optIdx; if (optIdx === item.answer) { state.qScore += 1; SoundFX.success(); } else recordMistake({ id: item.id, label: item.q, qObj: item }); renderQuizViews(); renderStatsCards(); };
-    window.nextQuizQuestion = function () { const pool = state.qRetryQueue.length ? state.qRetryQueue : getAllQuestions(); if (state.qIndex + 1 < pool.length) { state.qIndex += 1; state.qAnswered = null; } else { const wrongPool = loadMistakes().filter((x) => x.qObj).map((x) => x.qObj); state.qRetryQueue = wrongPool; state.qIndex = 0; state.qAnswered = null; } renderQuizViews(); };
-    window.answerFlashcard = function (choice) { const cards = getAllFlashcards(), fc = cards[state.cardIndex % cards.length]; state.cardAnswered = choice; state.cardRevealed = true; if (choice === fc.answer) SoundFX.success(); else recordMistake({ id: `fc-${fc.id}`, label: `بطاقة: ${fc.hint || fc.part}` }); renderQuizViews(); renderStatsCards(); };
-    window.stepFlashcard = function (delta) { const cards = getAllFlashcards(); state.cardIndex = (state.cardIndex + delta + cards.length) % cards.length; state.cardAnswered = null; state.cardRevealed = false; renderQuizViews(); };
+    window.answerQuizOption = function (optIdx) { const pool = state.qRetryQueue.length ? state.qRetryQueue : getAllQuestions(); if (!pool.length) return; const item = pool[state.qIndex % pool.length]; if (!item || state.qAnswered !== null) return; state.qAnswered = optIdx; if (optIdx === item.answer) { state.qScore += 1; SoundFX.success(); } else recordMistake({ id: item.id, label: item.q, qObj: item }); renderQuizViews(); renderStatsCards(); };
+    window.nextQuizQuestion = function () { const pool = state.qRetryQueue.length ? state.qRetryQueue : getAllQuestions(); if (!pool.length) return; if (state.qIndex + 1 < pool.length) { state.qIndex += 1; state.qAnswered = null; } else { const wrongPool = loadMistakes().filter((x) => x.qObj).map((x) => x.qObj); state.qRetryQueue = wrongPool; state.qIndex = 0; state.qAnswered = null; } renderQuizViews(); };
+    window.answerFlashcard = function (choice) { const cards = getAllFlashcards(); if (!cards.length) return; const fc = cards[state.cardIndex % cards.length]; state.cardAnswered = choice; state.cardRevealed = true; if (choice === fc.answer) SoundFX.success(); else recordMistake({ id: `fc-${fc.id}`, label: `بطاقة: ${fc.hint || fc.part}` }); renderQuizViews(); renderStatsCards(); };
+    window.stepFlashcard = function (delta) { const cards = getAllFlashcards(); if (!cards.length) return; state.cardIndex = (state.cardIndex + delta + cards.length) % cards.length; state.cardAnswered = null; state.cardRevealed = false; renderQuizViews(); };
 
     function renderQuizViews() {
       const pack = t(), all = loadQuizzes(), filtered = all.filter((q) => !q.year || q.year === state.year);
       $("subTabQuestions").classList.toggle("active", state.quizSubTab === "questions"); $("subTabFlashcards").classList.toggle("active", state.quizSubTab === "flashcards"); $("subTabMistakes").classList.toggle("active", state.quizSubTab === "mistakes");
       if (state.quizSubTab === "flashcards") {
-        const cards = getAllFlashcards(), fc = cards[state.cardIndex % cards.length], pct = Math.round(((state.cardIndex + 1) / cards.length) * 100);
-        $("quizContent").innerHTML = `<div class="flashcard-stage"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><span class="badge">بطاقات الحفظ • Anatomie</span><span class="badge ok">${(state.cardIndex % cards.length) + 1} / ${cards.length}</span></div><div class="ref-bar" style="background:var(--border);"><span style="width:${pct}%;"></span></div>${renderToothSVG(state.cardRevealed ? fc.partKey : "all")}<h3 style="margin:6px 0;">شنو سميت هاد الجزء؟</h3><div class="student-meta" style="margin-bottom:10px;">${fc.hint || ""} ${state.cardRevealed ? `• <strong style="color:var(--ok);">الجواب: ${fc.answer}</strong>` : ""}</div><div class="chips" style="justify-content:center;">${fc.options.map((op) => `<button class="chip ${state.cardAnswered === op ? (op === fc.answer ? "correct" : "wrong") : ""}" type="button" onclick="answerFlashcard('${String(op).replace(/'/g, "\\'")}')">${op}</button>`).join("")}</div><div style="display:flex;gap:8px;margin-top:12px;"><button class="ghost" type="button" onclick="stepFlashcard(-1)">← السابق</button><button class="navy" type="button" onclick="stepFlashcard(1)">التالي →</button></div></div>`;
+        const cards = getAllFlashcards();
+        if (!cards.length) {
+          $("quizContent").innerHTML = `<div class="empty-box">${pack.quizEmpty}</div>`;
+        } else {
+          const fc = cards[state.cardIndex % cards.length], pct = Math.round(((state.cardIndex + 1) / cards.length) * 100);
+          $("quizContent").innerHTML = `<div class="flashcard-stage"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><span class="badge">بطاقات الحفظ • Anatomie</span><span class="badge ok">${(state.cardIndex % cards.length) + 1} / ${cards.length}</span></div><div class="ref-bar" style="background:var(--border);"><span style="width:${pct}%;"></span></div>${renderToothSVG(state.cardRevealed ? fc.partKey : "all")}<h3 style="margin:6px 0;">شنو سميت هاد الجزء؟</h3><div class="student-meta" style="margin-bottom:10px;">${fc.hint || ""} ${state.cardRevealed ? `• <strong style="color:var(--ok);">الجواب: ${fc.answer}</strong>` : ""}</div><div class="chips" style="justify-content:center;">${fc.options.map((op) => `<button class="chip ${state.cardAnswered === op ? (op === fc.answer ? "correct" : "wrong") : ""}" type="button" onclick="answerFlashcard('${String(op).replace(/'/g, "\\'")}')">${op}</button>`).join("")}</div><div style="display:flex;gap:8px;margin-top:12px;"><button class="ghost" type="button" onclick="stepFlashcard(-1)">← السابق</button><button class="navy" type="button" onclick="stepFlashcard(1)">التالي →</button></div></div>`;
+        }
       } else if (state.quizSubTab === "mistakes") {
         const list = loadMistakes();
         $("quizContent").innerHTML = list.length ? `<div class="course-card" style="margin-bottom:10px;"><div><strong>الغلط كيتعاود حتى يتحفظ</strong><div class="student-meta">${list.length} عنصر يحتاج مراجعة</div></div><button class="navy" style="width:auto;" type="button" onclick="startRetryMistakes()">إعادة التدريب</button></div>${list.map((m) => `<div class="student-row"><div><strong>${m.label}</strong><div class="student-meta">${m.lastAt || ""}</div></div><span class="badge err">${m.count}×</span></div>`).join("")}` : `<div class="empty-box">لا توجد أخطاء مسجلة حالياً.</div>`;
       } else {
-        const pool = state.qRetryQueue.length ? state.qRetryQueue : getAllQuestions(), item = pool[state.qIndex % pool.length], pct = Math.round(((state.qIndex + 1) / pool.length) * 100), letters = ["أ", "ب", "ج", "د"];
-        $("quizContent").innerHTML = `<div class="course-card" style="flex-direction:column;align-items:stretch;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><span class="badge">اختيار من متعدد</span><strong>السؤال ${(state.qIndex % pool.length) + 1} من ${pool.length} ${state.qRetryQueue.length ? "• إعادة الغلط" : ""}</strong></div><div class="ref-bar" style="background:var(--border);"><span style="width:${pct}%;"></span></div><h3 style="margin:12px 0 10px;">${item.q}</h3>${item.options.map((opt, idx) => { let extra = "", tag = `<span class="badge">${letters[idx] || idx + 1}</span>`; if (state.qAnswered !== null) { if (idx === item.answer) { extra = "correct"; tag = `<span class="badge ok">✓ صحيح</span>`; } else if (idx === state.qAnswered) { extra = "wrong"; tag = `<span class="badge err">✕ غالط</span>`; } } return `<button class="quiz-option ${extra}" type="button" onclick="answerQuizOption(${idx})"><span>${opt}</span>${tag}</button>`; }).join("")}${state.qAnswered !== null ? `<div class="profile-summary-box">${item.explain || ""}</div>` : ""}<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap;"><button class="navy" style="flex:1;min-width:170px;" type="button" onclick="nextQuizQuestion()">السؤال اللي جاي →</button><span class="badge ok">النقطة: ${state.qScore}/${pool.length}</span></div></div>${filtered.filter((q) => q.type !== "mcq" && q.type !== "flashcard").map((q) => `<div class="course-card"><div><span class="badge">${q.type || "quiz"}</span> <span class="badge">${yearLabel(q.year)}</span><h3 style="margin:6px 0 4px;">${q.title}</h3><p style="margin:0;color:var(--muted);">${q.body || ""}</p></div></div>`).join("")}`;
+        const pool = state.qRetryQueue.length ? state.qRetryQueue : getAllQuestions();
+        const extras = filtered.filter((q) => q.type !== "mcq" && q.type !== "flashcard").map((q) => `<div class="course-card"><div><span class="badge">${q.type || "quiz"}</span> <span class="badge">${yearLabel(q.year)}</span><h3 style="margin:6px 0 4px;">${q.title}</h3><p style="margin:0;color:var(--muted);">${q.body || ""}</p></div></div>`).join("");
+        if (!pool.length) {
+          $("quizContent").innerHTML = `<div class="empty-box">${pack.quizEmpty}</div>${extras}`;
+        } else {
+          const item = pool[state.qIndex % pool.length], pct = Math.round(((state.qIndex + 1) / pool.length) * 100), letters = ["أ", "ب", "ج", "د"];
+          $("quizContent").innerHTML = `<div class="course-card" style="flex-direction:column;align-items:stretch;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><span class="badge">اختيار من متعدد</span><strong>السؤال ${(state.qIndex % pool.length) + 1} من ${pool.length} ${state.qRetryQueue.length ? "• إعادة الغلط" : ""}</strong></div><div class="ref-bar" style="background:var(--border);"><span style="width:${pct}%;"></span></div><h3 style="margin:12px 0 10px;">${item.q}</h3>${item.options.map((opt, idx) => { let extra = "", tag = `<span class="badge">${letters[idx] || idx + 1}</span>`; if (state.qAnswered !== null) { if (idx === item.answer) { extra = "correct"; tag = `<span class="badge ok">✓ صحيح</span>`; } else if (idx === state.qAnswered) { extra = "wrong"; tag = `<span class="badge err">✕ غالط</span>`; } } return `<button class="quiz-option ${extra}" type="button" onclick="answerQuizOption(${idx})"><span>${opt}</span>${tag}</button>`; }).join("")}${state.qAnswered !== null ? `<div class="profile-summary-box">${item.explain || ""}</div>` : ""}<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap;"><button class="navy" style="flex:1;min-width:170px;" type="button" onclick="nextQuizQuestion()">السؤال اللي جاي →</button><span class="badge ok">النقطة: ${state.qScore}/${pool.length}</span></div></div>${extras}`;
+        }
       }
       $("adminQuizList").innerHTML = all.length ? all.map((q) => `<div class="course-card"><div><span class="badge">${q.type || "quiz"}</span> <span class="badge">${yearLabel(q.year)}</span><h3 style="margin:6px 0 4px;">${q.title}</h3><p style="margin:0;color:var(--muted);">${q.body || ""}</p></div><button style="width:auto;padding:7px 12px;font-size:12px;" type="button" onclick="removeQuiz('${q.id}')">${pack.deleteBtn}</button></div>`).join("") : `<div class="empty-box">${pack.quizEmpty}</div>`;
     }
@@ -1598,7 +1602,7 @@
     }
 
     window.setStudentApproval = async function (encodedId, decision) {
-      if (!canAccessAdminSection("verification")) return;
+      if (!canAccessAdminSection("verification") || isSecretarySession()) return;
       const id = decodeURIComponent(encodedId), target = state.adminProfiles.find((p, i) => String(p.id ?? i) === id); if (!target) return;
       const isAccepted = decision === "accepted", studentName = displayStudentName(target);
       if (sb && target.id && !String(target.id).startsWith("local-")) { const { error } = await sb.from("profiles").update({ verified: isAccepted, status: isAccepted ? "accepted" : "rejected", updated_at: new Date().toISOString() }).eq("id", target.id); if (error) return setMsg($("adminMsg"), "تعذر التحديث في السيرفر: " + error.message, "err"); }
@@ -1614,7 +1618,16 @@
       renderAdminList(state.adminProfiles); renderAdminAccountsByYear(); renderStatsCards();
     };
 
-    window.openStudentProfileModal = function (encodedId) { if (!canAccessAdminSection("accounts")) return; const id = decodeURIComponent(encodedId), pool = state.adminProfiles.length ? state.adminProfiles : loadLocalRequests().filter((p) => p.status !== "rejected"), target = pool.find((p, i) => String(p.id ?? i) === id); if (!target) return; const status = (target.verified || state.acceptedIds[id] || target.status === "accepted") ? "accepted" : "pending", category = target.student_category || "عادي", pack = t(); $("editProfileId").value = String(target.id ?? id); $("editNameAr").value = target.full_name_ar || target.full_name || ""; $("editNameFr").value = target.full_name_fr || ""; populateSelects(); $("editYear").value = target.study_year || "1ere"; $("editCategory").value = category; $("editStatus").value = status; $("profileSummaryBox").innerHTML = `<div><strong>${pack.lblNameAr}:</strong> ${target.full_name_ar || "—"}</div><div><strong>${pack.lblNameFr}:</strong> ${target.full_name_fr || "—"}</div><div><strong>${pack.selectedYear}:</strong> ${yearLabel(target.study_year)}</div><div><strong>${pack.lblCategory}:</strong> ${categoryLabel(category)}</div><div><strong>${pack.lblStatus}:</strong> ${status === "accepted" ? pack.statusAccepted : pack.statusPending}</div>`; $("editProfileMsg").className = "status"; renderAdminStudentGrades(target.full_name_ar || target.full_name || ""); openModal($("studentProfileModal")); };
+    window.openStudentProfileModal = function (encodedId) {
+      if (!canAccessAdminSection("accounts")) return;
+      const id = decodeURIComponent(encodedId), pool = state.adminProfiles.length ? state.adminProfiles : loadLocalRequests().filter((p) => p.status !== "rejected"), target = pool.find((p, i) => String(p.id ?? i) === id); if (!target) return;
+      const status = (target.verified || state.acceptedIds[id] || target.status === "accepted") ? "accepted" : "pending", category = target.student_category || "عادي", pack = t();
+      $("editProfileId").value = String(target.id ?? id); $("editNameAr").value = target.full_name_ar || target.full_name || ""; $("editNameFr").value = target.full_name_fr || "";
+      populateSelects(); $("editYear").value = target.study_year || "1ere"; $("editCategory").value = category; $("editStatus").value = status;
+      $("editStatus").disabled = isSecretarySession();
+      $("profileSummaryBox").innerHTML = `<div><strong>${pack.lblNameAr}:</strong> ${target.full_name_ar || "—"}</div><div><strong>${pack.lblNameFr}:</strong> ${target.full_name_fr || "—"}</div><div><strong>${pack.selectedYear}:</strong> ${yearLabel(target.study_year)}</div><div><strong>${pack.lblCategory}:</strong> ${categoryLabel(category)}</div><div><strong>${pack.lblStatus}:</strong> ${status === "accepted" ? pack.statusAccepted : pack.statusPending}</div>`;
+      $("editProfileMsg").className = "status"; renderAdminStudentGrades(target.full_name_ar || target.full_name || ""); openModal($("studentProfileModal"));
+    };
 
     function syncBottomNavForRole() {
       const pack = t(), isAdmin = isAdminSession(), fifthBtn = $("navFifthBtn");
@@ -1859,7 +1872,17 @@
       list.unshift(record); saveQuizzes(list); SoundFX.success(); appendAuditLog("logQuizAdded", record.title); setMsg($("addQuizMsg"), `${t().saveQuizBtn} ✓`, "ok"); renderQuizViews(); renderStatsCards(); setTimeout(() => closeModal($("addQuizModal")), 350);
     });
 
-    $("editStudentProfileForm").addEventListener("submit", async (e) => { e.preventDefault(); if (!canAccessAdminSection("accounts")) return; const id = $("editProfileId").value, nameAr = $("editNameAr").value.trim(), nameFr = $("editNameFr").value.trim(), year = $("editYear").value, category = $("editCategory").value, status = $("editStatus").value; if (status === "rejected") { closeModal($("studentProfileModal")); return window.setStudentApproval(encodeURIComponent(id), "rejected"); } const verified = status === "accepted", allLocal = loadLocalRequests(), idx = allLocal.findIndex((x) => String(x.id) === id); if (idx >= 0) { allLocal[idx] = { ...allLocal[idx], full_name_ar: nameAr, full_name_fr: nameFr, full_name: `${nameAr} (${nameFr})`, study_year: year, student_category: category, verified, status }; saveLocalRequests(allLocal); } state.adminProfiles = state.adminProfiles.map((p, i) => String(p.id ?? i) !== id ? p : { ...p, full_name_ar: nameAr, full_name_fr: nameFr, study_year: year, student_category: category, verified, status }); SoundFX.success(); appendAuditLog("logProfileEdited", nameAr || nameFr); setMsg($("editProfileMsg"), `${t().saveChanges} ✓`, "ok"); renderAdminList(state.adminProfiles); renderAdminAccountsByYear(); });
+    $("editStudentProfileForm").addEventListener("submit", async (e) => {
+      e.preventDefault(); if (!canAccessAdminSection("accounts")) return;
+      const id = $("editProfileId").value, nameAr = $("editNameAr").value.trim(), nameFr = $("editNameFr").value.trim(), year = $("editYear").value, category = $("editCategory").value;
+      const allLocal = loadLocalRequests(), idx = allLocal.findIndex((x) => String(x.id) === id), existing = idx >= 0 ? allLocal[idx] : null;
+      const status = isSecretarySession() ? (existing?.status || (existing?.verified ? "accepted" : "pending")) : $("editStatus").value;
+      if (status === "rejected" && !isSecretarySession()) { closeModal($("studentProfileModal")); return window.setStudentApproval(encodeURIComponent(id), "rejected"); }
+      const verified = status === "accepted";
+      if (idx >= 0) { allLocal[idx] = { ...allLocal[idx], full_name_ar: nameAr, full_name_fr: nameFr, full_name: `${nameAr} (${nameFr})`, study_year: year, student_category: category, verified, status }; saveLocalRequests(allLocal); }
+      state.adminProfiles = state.adminProfiles.map((p, i) => String(p.id ?? i) !== id ? p : { ...p, full_name_ar: nameAr, full_name_fr: nameFr, study_year: year, student_category: category, verified, status });
+      SoundFX.success(); appendAuditLog("logProfileEdited", nameAr || nameFr); setMsg($("editProfileMsg"), `${t().saveChanges} ✓`, "ok"); renderAdminList(state.adminProfiles); renderAdminAccountsByYear();
+    });
     $("addGradeForm").addEventListener("submit", (e) => { e.preventDefault(); if (!canAccessAdminSection("grades")) return; const nameAr = $("editNameAr").value.trim(), subject = $("inpGradeSubject").value.trim(), score = $("inpGradeScore").value; if (!nameAr || !subject) return; const map = loadGradesMap(), k = studentGradeKey(nameAr); if (!Array.isArray(map[k])) map[k] = []; map[k].unshift({ subject, score, dateStr: new Date().toLocaleDateString() }); saveGradesMap(map); $("inpGradeSubject").value = ""; $("inpGradeScore").value = ""; SoundFX.success(); appendAuditLog("logGradeAdded", `${nameAr} (${subject}: ${score})`); renderAdminStudentGrades(nameAr); renderStudentGrades(); renderAdminAllGrades(); });
 
     $("btnNotifications").addEventListener("click", (e) => { if (!isLoggedIn()) return; e.stopPropagation(); animateBellPopOut(); renderNotifications(); $("notifPopover").classList.toggle("hidden"); });
