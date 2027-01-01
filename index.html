@@ -31,9 +31,9 @@
       --warn-bg: rgba(245, 158, 11, 0.2);
       --pill-bg: rgba(255, 255, 255, 0.16);
       --pill-border: rgba(255, 255, 255, 0.28);
-      --bg-img-opacity: 0.45;
-      --bg-img-filter: saturate(1.32) contrast(1.12) brightness(1.03);
-      --bg-overlay: linear-gradient(180deg, rgba(238, 243, 250, 0.42), rgba(238, 243, 250, 0.68));
+      --bg-img-opacity: 0.48;
+      --bg-img-filter: saturate(1.34) contrast(1.14) brightness(1.03);
+      --bg-overlay: linear-gradient(180deg, rgba(238, 243, 250, 0.4), rgba(238, 243, 250, 0.66));
       --ease-fast: cubic-bezier(0.22, 1.18, 0.36, 1);
     }
 
@@ -62,16 +62,15 @@
       --warn-bg: rgba(180, 83, 9, 0.3);
       --pill-bg: rgba(15, 23, 42, 0.58);
       --pill-border: rgba(148, 163, 184, 0.32);
-      --bg-img-opacity: 0.52;
-      --bg-img-filter: saturate(1.3) contrast(1.14) brightness(0.92);
-      --bg-overlay: linear-gradient(180deg, rgba(5, 10, 20, 0.38), rgba(5, 10, 20, 0.65));
+      --bg-img-opacity: 0.55;
+      --bg-img-filter: saturate(1.32) contrast(1.16) brightness(0.94);
+      --bg-overlay: linear-gradient(180deg, rgba(5, 10, 20, 0.36), rgba(5, 10, 20, 0.62));
     }
 
     html, body { max-width: 100%; overflow-x: clip; }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; transition: background-color 0.16s ease-out, color 0.16s ease-out, border-color 0.16s ease-out; }
     body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 104px; position: relative; }
 
-    /* Splash & Transition */
     #entrySplash {
       position: fixed; inset: 0; z-index: 999;
       display: grid; place-items: center;
@@ -82,22 +81,19 @@
     #entrySplash.done { opacity: 0; transform: scale(1.04); visibility: hidden; pointer-events: none; }
     .splash-wrap { text-align: center; padding: 24px; animation: splashPop 0.75s var(--ease-fast) both; }
     .splash-logo-frame {
-      width: 116px; height: 116px; margin: 0 auto 16px; border-radius: 30px; padding: 4px;
+      width: 112px; height: 112px; margin: 0 auto 14px; border-radius: 28px; padding: 4px;
       background: linear-gradient(135deg, #38bdf8, var(--red), #1d4ed8);
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
-      animation: logoAura 2.4s ease-in-out infinite;
-      overflow: hidden;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45); overflow: hidden;
     }
     .splash-logo-inner {
-      width: 100%; height: 100%; border-radius: 26px; background: #fff;
-      display: grid; place-items: center; overflow: hidden; position: relative;
-      color: var(--navy); font-weight: 900; font-size: 28px;
+      width: 100%; height: 100%; border-radius: 24px; background: #fff;
+      display: grid; place-items: center; overflow: hidden; color: var(--navy); font-weight: 900; font-size: 28px;
     }
     .splash-logo-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .splash-title { font-size: 22px; font-weight: 900; letter-spacing: 1px; }
     .splash-sub { font-size: 12.5px; opacity: 0.88; margin-top: 4px; }
     .splash-bar { width: 190px; height: 4px; margin: 16px auto 0; border-radius: 999px; background: rgba(255,255,255,0.18); overflow: hidden; }
-    .splash-bar > span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #38bdf8, #ff758f); animation: splashLoad 1.45s ease forwards; }
+    .splash-bar > span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #38bdf8, #ff758f); animation: splashLoad 1.3s ease forwards; }
     @keyframes splashPop { from { opacity: 0; transform: translateY(14px) scale(0.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
     @keyframes splashLoad { from { width: 0; } to { width: 100%; } }
 
@@ -120,24 +116,16 @@
     .bg-poster-overlay { position: fixed; inset: 0; z-index: -1; background: var(--bg-overlay); pointer-events: none; }
 
     @keyframes brandCharWave { 0%, 100% { transform: translateY(0) scale(1); color: #7dd3fc; } 22% { transform: translateY(-3px) scale(1.1); color: #ff758f; } 48% { transform: translateY(0.7px) scale(0.99); color: #38bdf8; } 72% { transform: translateY(-1.4px) scale(1.05); color: #fda4af; } }
-    @keyframes logoAura { 0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.42); transform: scale(1); } 50% { box-shadow: 0 0 0 8px rgba(255, 117, 143, 0); transform: scale(1.03); } }
     @keyframes bellRingIdle { 0%, 72%, 100% { transform: rotate(0deg); } 76% { transform: rotate(15deg); } 81% { transform: rotate(-13deg); } 86% { transform: rotate(9deg); } 91% { transform: rotate(-6deg); } }
     @keyframes bellAlertBurst { 0%, 100% { transform: rotate(0deg) scale(1); } 20% { transform: rotate(18deg) scale(1.15); } 40% { transform: rotate(-16deg) scale(1.15); } 60% { transform: rotate(12deg) scale(1.08); } 80% { transform: rotate(-8deg) scale(1.04); } }
     @keyframes popoverPopFromBell { from { opacity: 0; transform: translateY(-10px) scale(0.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    @keyframes newAlertPop { 0% { opacity: 0; transform: translateY(-8px) scale(0.96); } 65% { opacity: 1; transform: translateY(0) scale(1.015); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
     @keyframes toastSlideIn { from { opacity: 0; transform: translate(-50%, -16px) scale(0.95); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
     @keyframes portalEnter { from { opacity: 0.55; } to { opacity: 1; } }
 
     .topbar { width: 100%; background: linear-gradient(135deg, rgba(7, 27, 66, 0.93), rgba(12, 45, 107, 0.89)); backdrop-filter: blur(16px); color: #fff; padding: 12px 14px 18px; border-bottom: 3px solid var(--red); border-bottom-left-radius: 22px; border-bottom-right-radius: 22px; position: sticky; top: 0; left: 0; right: 0; z-index: 20; }
     .topbar-inner { max-width: 980px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; min-width: 0; flex: 1 1 auto; }
-    .logo-dot {
-      width: 40px; height: 40px; border-radius: 12px;
-      background: #fff; border: 1.5px solid rgba(125, 211, 252, 0.85);
-      color: var(--navy); display: grid; place-items: center;
-      font-weight: 900; font-size: 13px; flex-shrink: 0; overflow: hidden;
-      position: relative; animation: logoAura 3.8s ease-in-out infinite;
-    }
+    .logo-dot { width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, var(--red), #0c2d6b); border: 1px solid rgba(125, 211, 252, 0.55); color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 13px; flex-shrink: 0; overflow: hidden; }
     .logo-dot img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .brand-title { font-size: 13.5px; line-height: 1.15; white-space: nowrap; letter-spacing: 0.4px; display: inline-flex; direction: ltr; }
     .brand-char { display: inline-block; animation: brandCharWave 6.2s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 0.165s); }
@@ -154,7 +142,7 @@
     .live-toast { position: fixed; top: 76px; left: 50%; transform: translateX(-50%); width: min(440px, calc(100vw - 28px)); z-index: 65; background: linear-gradient(135deg, rgba(7, 27, 66, 0.97), rgba(12, 45, 107, 0.96)); color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.28); border-inline-start: 5px solid var(--red); border-radius: 18px; padding: 12px 14px; box-shadow: 0 18px 40px rgba(2, 6, 23, 0.45); display: flex; align-items: center; justify-content: space-between; gap: 10px; animation: toastSlideIn 0.28s ease-out both; }
     .live-toast-btn { width: auto; padding: 6px 11px; font-size: 11px; border-radius: 10px; background: var(--red); color: #fff; flex-shrink: 0; }
 
-    .notif-popover { position: fixed; top: 66px; inset-inline-end: 14px; width: min(390px, calc(100vw - 28px)); max-height: 72vh; overflow-y: auto; background: var(--glass-strong); backdrop-filter: blur(22px); border: 1px solid var(--glass-border); border-radius: 18px; box-shadow: var(--shadow); padding: 12px; z-index: 56; transform-origin: top right; animation: popoverPopFromBell 0.24s var(--ease-fast) both; }
+    .notif-popover { position: fixed; top: 66px; inset-inline-end: 14px; width: min(395px, calc(100vw - 28px)); max-height: 72vh; overflow-y: auto; background: var(--glass-strong); backdrop-filter: blur(22px); border: 1px solid var(--glass-border); border-radius: 18px; box-shadow: var(--shadow); padding: 12px; z-index: 56; transform-origin: top right; animation: popoverPopFromBell 0.24s var(--ease-fast) both; }
     .notif-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
     .notif-actions { display: flex; gap: 6px; align-items: center; }
     .notif-mini-btn { width: auto; padding: 5px 9px; font-size: 11px; border-radius: 9px; }
@@ -165,9 +153,9 @@
     .notif-table th { color: var(--muted); font-size: 11px; background: var(--soft); }
     .notif-table tr.unread { background: rgba(217, 30, 54, 0.12); font-weight: 700; }
 
-    .user-pill { background: var(--pill-bg); border: 1px solid var(--pill-border); color: #fff; padding: 3px 6px 3px 8px; border-radius: 999px; font-size: 11px; display: flex; align-items: center; gap: 6px; max-width: 260px; }
+    .user-pill { background: var(--pill-bg); border: 1px solid var(--pill-border); color: #fff; padding: 3px 6px 3px 8px; border-radius: 999px; font-size: 11px; display: flex; align-items: center; gap: 6px; max-width: 265px; }
     .avatar-mini { width: 24px; height: 24px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.2); display: grid; place-items: center; font-size: 10px; font-weight: 800; overflow: hidden; flex-shrink: 0; }
-    .user-pill-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 145px; font-weight: 700; }
+    .user-pill-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 150px; font-weight: 700; }
     .btn-logout-sm { width: auto; padding: 4px 8px; border-radius: 999px; font-size: 10px; background: rgba(255,255,255,0.22); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
 
     main#swipeStage { width: 100%; max-width: 980px; margin: -8px auto 0; padding: 0 14px; position: relative; touch-action: pan-y pinch-zoom; will-change: transform; transform: translate3d(0, 0, 0); transition: transform 0.14s ease-out; }
@@ -230,10 +218,6 @@
     .status.warn { background: var(--warn-bg); color: var(--warn); }
     .hidden { display: none !important; }
 
-    .announcement-card { padding: 15px; border-radius: 18px; background: var(--glass-strong); border: 1.5px solid var(--glass-border); border-inline-start: 5px solid var(--navy); margin-bottom: 10px; box-shadow: var(--shadow); animation: newAlertPop 0.28s ease-out both; cursor: pointer; }
-    .announcement-card.urgent { border-inline-start-color: var(--red); }
-    .announcement-card.unread { background: linear-gradient(135deg, rgba(12, 45, 107, 0.08), var(--glass-strong)); }
-
     .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 14px; border-radius: 16px; background: var(--glass-strong); border: 1px solid var(--glass-border); margin-bottom: 10px; flex-wrap: wrap; }
     .toggle-btn { width: auto; min-width: 82px; padding: 8px 14px; border-radius: 999px; font-size: 12px; }
     .volume-control-wrap { width: 100%; display: flex; align-items: center; gap: 10px; margin-top: 8px; }
@@ -278,11 +262,9 @@
     .nav-ico { width: 24px; height: 24px; border-radius: 9px; display: grid; place-items: center; background: var(--badge-bg); border: 1px solid var(--glass-border); }
     .nav-btn.active .nav-ico { background: linear-gradient(135deg, var(--red), #be123c); color: #fff; border-color: transparent; }
     .nav-ico svg { width: 13.5px; height: 13.5px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-    .nav-dot { position: absolute; top: 4px; inset-inline-end: 18%; width: 8px; height: 8px; border-radius: 999px; background: var(--red); }
   </style>
 </head>
 <body>
-  <!-- Splash -->
   <div id="entrySplash" aria-hidden="true">
     <div class="splash-wrap">
       <div class="splash-logo-frame">
@@ -297,7 +279,6 @@
     </div>
   </div>
 
-  <!-- Transition -->
   <div id="filiereTransition" aria-hidden="true">
     <div class="filiere-transition-card" id="filiereTransitionCard">
       <div id="transitionIcon" style="font-size:34px;margin-bottom:8px;">🦷</div>
@@ -447,7 +428,7 @@
         <div><label data-i18n="lblCourseType"></label><select id="inpCourseType"><option value="video">فيديو</option><option value="youtube">يوتيوب</option><option value="pdf">PDF</option><option value="image">صورة</option></select></div>
         <div><label data-i18n="lblCourseDuration"></label><input id="inpCourseDuration" type="text" placeholder="12:30" /></div>
         <div style="grid-column:1/-1;"><label data-i18n="lblCourseUrl"></label><input id="inpCourseUrl" type="url" placeholder="https://..." /></div>
-        <div style="grid-column:1/-1;"><label data-i18n="lblCourseFile"></label><input id="inpCourseFile" type="file" accept="application/pdf,image/*,video/*" /><div id="courseExistingFileNote" class="student-meta hidden" style="margin-top:4px;"></div></div>
+        <div style="grid-column:1/-1;"><label data-i18n="lblCourseFile"></label><input id="inpCourseFile" type="file" accept="application/pdf,image/*,video/*" /></div>
         <div style="grid-column:1/-1;"><label data-i18n="lblCourseDesc"></label><textarea id="inpCourseDesc"></textarea></div>
         <div style="grid-column:1/-1;"><button id="btnSaveCourseSubmit" class="navy" type="submit" data-i18n="saveCourseBtn"></button></div>
       </form>
@@ -488,7 +469,6 @@
         </div>
         <div style="grid-column:1/-1;"><button id="btnSaveQuizSubmit" class="navy" type="submit" data-i18n="saveQuizBtn"></button></div>
       </form>
-      <div id="addQuizMsg" class="status"></div>
     </div>
   </div>
 
@@ -530,7 +510,6 @@
         <div style="grid-column:1/-1;"><label data-i18n="lblStatus"></label><select id="editStatus"></select></div>
         <div style="grid-column:1/-1;"><button class="navy" type="submit" data-i18n="saveChanges"></button></div>
       </form>
-      <div id="editProfileMsg" class="status"></div>
       <div class="grades-box">
         <h3 style="margin:0 0 8px;font-size:15px;" data-i18n="gradesSectionTitle"></h3>
         <form id="addGradeForm" class="grid-2" style="margin-bottom:10px;">
@@ -630,7 +609,6 @@
         <button id="btnRecheck" class="navy" style="width:auto;" type="button" data-i18n="recheckBtn"></button>
         <button id="btnPendingLogout" class="ghost" style="width:auto;" type="button" data-i18n="logout"></button>
       </div>
-      <div id="pendingMsg" class="status"></div>
     </section>
 
     <!-- 4. فضاء الطالب -->
@@ -682,14 +660,6 @@
 
       <div id="view-grades" class="card portal-anim hidden"><h2 style="margin:0 0 10px;" data-i18n="grades"></h2><div id="studentGradesContent"></div></div>
 
-      <div id="view-announcements" class="card portal-anim hidden">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-          <h2 style="margin:0;" data-i18n="announcements"></h2>
-          <button id="btnMarkAnnouncementsRead" class="ghost" style="width:auto;padding:7px 12px;font-size:12px;" type="button">تحديد الكل كمقروء</button>
-        </div>
-        <div id="studentAnnouncementsList"></div>
-      </div>
-
       <div id="view-profile" class="card portal-anim hidden">
         <h2 style="margin:0 0 10px;" data-i18n="profile"></h2>
         <div class="course-card">
@@ -724,9 +694,7 @@
           <div style="flex:1;min-width:200px;">
             <strong>مستوى الصوت</strong>
             <div class="volume-control-wrap">
-              <span>🔈</span>
-              <input id="inpSoundVolume" class="volume-slider" type="range" min="0" max="150" step="5" value="100" />
-              <span>🔊</span>
+              <span>🔈</span><input id="inpSoundVolume" class="volume-slider" type="range" min="0" max="150" step="5" value="100" /><span>🔊</span>
               <span id="lblSoundVolume" class="vol-badge">100%</span>
               <button id="btnTestSound" class="ghost vol-test-btn" type="button">تجربة</button>
             </div>
@@ -785,19 +753,6 @@
         <div id="adminAllGradesList"></div>
       </div>
 
-      <div id="admin-announcements" class="card portal-anim hidden">
-        <h2 style="margin:0 0 10px;">بوابة الإعلان</h2>
-        <form id="adminAnnouncementForm" class="grid-2" style="margin-bottom:14px;">
-          <div><label>عنوان الإعلان</label><input id="inpAnnTitle" type="text" required /></div>
-          <div><label>السنة المستهدفة</label><select id="inpAnnYear"><option value="all">جميع السنوات</option><option value="1ere">السنة الأولى</option><option value="2eme">السنة الثانية</option><option value="3eme">السنة الثالثة</option></select></div>
-          <div><label>الأولوية</label><select id="inpAnnPriority"><option value="normal">عادي</option><option value="urgent">عاجل ⚠️</option></select></div>
-          <div style="grid-column:1/-1;"><label>نص الإعلان</label><textarea id="inpAnnBody" required></textarea></div>
-          <div style="grid-column:1/-1;"><button class="navy" type="submit">📢 نشر الإعلان</button></div>
-        </form>
-        <div id="adminAnnMsg" class="status"></div>
-        <div id="adminAnnouncementsList"></div>
-      </div>
-
       <div id="admin-accounts" class="card portal-anim hidden">
         <h2 style="margin:0 0 8px;" data-i18n="accountsTabTitle"></h2>
         <div class="chips">
@@ -852,7 +807,6 @@
     <button class="nav-btn" data-view="courses" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z"/></svg></span><span data-i18n="courses"></span></button>
     <button class="nav-btn" data-view="quiz" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2h6c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg></span><span data-i18n="quiz"></span></button>
     <button class="nav-btn" data-view="grades" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M12 20V4M20 20v-7"/></svg></span><span data-i18n="grades"></span></button>
-    <button class="nav-btn" data-view="announcements" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M3 11v2a2 2 0 0 0 2 2h2l5 4V5L7 9H5a2 2 0 0 0-2 2z"/></svg></span><span data-i18n="announcements"></span><span id="annNavDot" class="nav-dot hidden"></span></button>
     <button id="navFifthBtn" class="nav-btn" data-view="profile" type="button"><span class="nav-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span id="navFifthLabel" data-i18n="profile"></span></button>
   </nav>
 
@@ -893,8 +847,6 @@
       mistakes: "agodent_mistakes_v1",
       prefs: "agodent_prefs_v1",
       staff: "agodent_staff_accounts_v1",
-      announcements: "agodent_announcements_v1",
-      readAnn: "agodent_read_announcements_v1",
       bioStudent: "agodent_webauthn_student_v1",
       bioAdmin: "agodent_webauthn_admin_v1",
       avatar: "agodent_avatar_v1"
@@ -908,8 +860,8 @@
     };
 
     const STAFF_PERMISSIONS = {
-      director:  ["home", "courses", "quiz", "grades", "announcements", "accounts", "settings", "verification", "auditlog"],
-      deputy:    ["home", "courses", "quiz", "grades", "announcements", "accounts", "settings", "verification", "auditlog"],
+      director:  ["home", "courses", "quiz", "grades", "accounts", "settings", "verification", "auditlog"],
+      deputy:    ["home", "courses", "quiz", "grades", "accounts", "settings", "verification", "auditlog"],
       secretary: ["accounts", "grades", "auditlog"],
       teacher:   ["courses", "quiz"]
     };
@@ -934,7 +886,7 @@
         signup: "حساب جديد", login: "دخول الحساب", studyYear: "السنة الدراسية", lblNameAr: "الاسم الكامل بالعربية",
         lblNameFr: "الاسم الكامل بالفرنسية", lblCode: "الرمز / الكود", lblCategory: "صنف الطالب", lblStatus: "الحالة",
         pendingTitle: "⏳ طلبك قيد القبول من الإدارة", recheckBtn: "فحص القبول", welcome: "مرحباً",
-        home: "الرئيسية", courses: "الدروس", quiz: "التدريب", grades: "النقط", announcements: "الإعلان", profile: "حسابي",
+        home: "الرئيسية", courses: "الدروس", quiz: "التدريب", grades: "النقط", profile: "حسابي",
         accountsTabTitle: "👥 حسابات الطلبة", year1Students: "السنة الأولى", year2Students: "السنة الثانية", year3Students: "السنة الثالثة",
         addCourseBtn: "+ إضافة درس", addCourseModalTitle: "إضافة درس", addCourseModalDesc: "فيديو / يوتيوب / PDF / صورة.",
         lblCourseTitle: "العنوان", lblCourseType: "النوع", lblCourseDuration: "المدة", lblCourseUrl: "الرابط",
@@ -1005,30 +957,28 @@
     function formatNotifTime(val) {
       if (!val) return "—";
       const d = new Date(val);
-      if (Number.isNaN(d.getTime())) return String(val);
-      return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      return Number.isNaN(d.getTime()) ? String(val) : d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     }
-
     function closeNotifPopover() { $("notifPopover")?.classList.add("hidden"); }
 
-    // WebAuthn helpers
-    function b64urlToBuf(b64) {
-      const bin = atob(b64.replace(/-/g, "+").replace(/_/g, "/"));
-      const arr = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-      return arr.buffer;
-    }
-    function bufToB64url(buf) {
-      const arr = new Uint8Array(buf);
-      let s = "";
-      for (let i = 0; i < arr.length; i++) s += String.fromCharCode(arr[i]);
-      return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-    }
+    const readJSON = (k, fb) => { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v ?? fb; } catch (_) { return fb; } };
+    const writeJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
+    const loadRequests = () => readJSON(KEYS.requests, []);
+    const saveRequests = (v) => writeJSON(KEYS.requests, v);
+    const loadAudit = () => readJSON(KEYS.audit, []);
+    const saveAudit = (v) => writeJSON(KEYS.audit, v.slice(0, 200));
+    const loadGradesMap = () => readJSON(KEYS.grades, {});
+    const saveGradesMap = (v) => writeJSON(KEYS.grades, v);
+    const loadStaffAccounts = () => readJSON(KEYS.staff, {});
+    const saveStaffAccounts = (v) => writeJSON(KEYS.staff, v);
+
+    function b64urlToBuf(b64) { const bin = atob(b64.replace(/-/g, "+").replace(/_/g, "/")); const arr = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i); return arr.buffer; }
+    function bufToB64url(buf) { const arr = new Uint8Array(buf); let s = ""; for (let i = 0; i < arr.length; i++) s += String.fromCharCode(arr[i]); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
     function isWebAuthnSupported() { return Boolean(window.PublicKeyCredential && navigator.credentials && window.isSecureContext); }
-    function loadBioRecord(kind) { try { return JSON.parse(localStorage.getItem(kind === "admin" ? KEYS.bioAdmin : KEYS.bioStudent) || "null"); } catch (_) { return null; } }
-    function saveBioRecord(kind, rec) { try { localStorage.setItem(kind === "admin" ? KEYS.bioAdmin : KEYS.bioStudent, JSON.stringify(rec)); } catch (_) {} }
+    function loadBioRecord(kind) { return readJSON(kind === "admin" ? KEYS.bioAdmin : KEYS.bioStudent, null); }
+    function saveBioRecord(kind, rec) { writeJSON(kind === "admin" ? KEYS.bioAdmin : KEYS.bioStudent, rec); }
     async function enrollWebAuthn(kind, labelName) {
-      if (!isWebAuthnSupported()) throw new Error("المتصفح أو الرابط (يجب HTTPS أو localhost) لا يدعم WebAuthn.");
+      if (!isWebAuthnSupported()) throw new Error("WebAuthn يتطلب HTTPS أو localhost.");
       const cred = await navigator.credentials.create({
         publicKey: {
           challenge: crypto.getRandomValues(new Uint8Array(32)),
@@ -1058,14 +1008,12 @@
       return rec;
     }
 
-    // Sound FX
     const SoundFX = (() => {
       let ctx = null;
       function tone(f1, f2, dur, type = "sine", base = 0.14) {
         const vol = Number(state.prefs?.soundVolume ?? 100);
         if (!state.prefs?.soundEnabled || vol <= 0) return;
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return;
+        const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
         if (!ctx) ctx = new AC();
         if (ctx.state === "suspended") ctx.resume().catch(() => {});
         const now = ctx.currentTime, osc = ctx.createOscillator(), g = ctx.createGain();
@@ -1082,22 +1030,6 @@
         success: () => { tone(523.25, 659.25, 0.09, "sine", 0.15); setTimeout(() => tone(659.25, 783.99, 0.13, "sine", 0.14), 75); }
       };
     })();
-
-    // Storage helpers
-    const readJSON = (k, fb) => { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v ?? fb; } catch (_) { return fb; } };
-    const writeJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
-    const loadRequests = () => readJSON(KEYS.requests, []);
-    const saveRequests = (v) => writeJSON(KEYS.requests, v);
-    const loadAudit = () => readJSON(KEYS.audit, []);
-    const saveAudit = (v) => writeJSON(KEYS.audit, v.slice(0, 200));
-    const loadAnnouncements = () => readJSON(KEYS.announcements, []);
-    const saveAnnouncements = (v) => writeJSON(KEYS.announcements, v.slice(0, 100));
-    const loadReadAnn = () => readJSON(KEYS.readAnn, []);
-    const saveReadAnn = (v) => writeJSON(KEYS.readAnn, Array.from(new Set(v)));
-    const loadGradesMap = () => readJSON(KEYS.grades, {});
-    const saveGradesMap = (v) => writeJSON(KEYS.grades, v);
-    const loadStaffAccounts = () => readJSON(KEYS.staff, {});
-    const saveStaffAccounts = (v) => writeJSON(KEYS.staff, v);
 
     function appendAudit(action, target = "") {
       const logs = loadAudit();
@@ -1116,10 +1048,8 @@
     }
 
     function showToast(title, body) {
-      const el = $("liveToast");
-      if (!el) return;
-      $("liveToastTitle").textContent = title;
-      $("liveToastBody").textContent = body;
+      const el = $("liveToast"); if (!el) return;
+      $("liveToastTitle").textContent = title; $("liveToastBody").textContent = body;
       el.classList.remove("hidden");
       clearTimeout(state._toastT);
       state._toastT = setTimeout(() => el.classList.add("hidden"), 4000);
@@ -1210,8 +1140,7 @@
     window.editCourse = (id) => {
       const c = getAllCourses().find((x) => x.id === id); if (!c) return;
       state.editingCourseId = id; $("inpCourseEditId").value = id; $("inpCourseTitle").value = c.title; $("inpCourseYear").value = c.year || "1ere"; $("inpCourseType").value = c.type || "video"; $("inpCourseDuration").value = c.duration || ""; $("inpCourseUrl").value = c.url || ""; $("inpCourseDesc").value = c.desc || "";
-      $("addCourseModalTitleEl").textContent = "تعديل درس";
-      $("addCourseModal").classList.remove("hidden");
+      $("addCourseModalTitleEl").textContent = "تعديل درس"; $("addCourseModal").classList.remove("hidden");
     };
     window.deleteCourse = (id) => {
       state.deletedCourseIds[id] = true; writeJSON(KEYS.deletedCourses, state.deletedCourseIds);
@@ -1219,7 +1148,7 @@
       appendAudit("حذف درس", id); renderCourses(); renderStats();
     };
 
-    // Quiz & Mistakes
+    // Quiz
     function getAllQuizzes() {
       const custom = readJSON(KEYS.quiz, []);
       const map = new Map();
@@ -1228,6 +1157,7 @@
     }
     window.switchQuizSubTab = (tab) => { state.quizSubTab = tab; $("subTabQuestions").classList.toggle("active", tab === "questions"); $("subTabFlashcards").classList.toggle("active", tab === "flashcards"); $("subTabMistakes").classList.toggle("active", tab === "mistakes"); renderQuiz(); };
     window.openQuizTab = (tab) => { state.view = "quiz"; switchQuizSubTab(tab); render(); };
+    window.openStudentView = (v) => { state.view = v; persistSession(); render(); };
 
     function renderQuiz() {
       const box = $("quizContent"); if (!box) return;
@@ -1269,31 +1199,14 @@
     window.removeMistake = (i) => { state.mistakes.splice(i, 1); writeJSON(KEYS.mistakes, state.mistakes); renderQuiz(); renderStats(); };
     window.editQuizItem = (id) => {
       const q = getAllQuizzes().find((x) => x.id === id); if (!q) return;
-      state.editingQuizId = id; $("inpQuizEditId").value = id;
-      $("inpQuizType").value = q.type || "mcq";
-      $("inpQuizYear").value = q.year || "1ere";
+      state.editingQuizId = id; $("inpQuizEditId").value = id; $("inpQuizType").value = q.type || "mcq"; $("inpQuizYear").value = q.year || "1ere";
       $("inpQuizType").dispatchEvent(new Event("change"));
-      if (q.type === "mcq") {
-        $("inpMcqQuestion").value = q.question || "";
-        [0,1,2,3].forEach((i) => { if ($(`inpMcqOpt${i}`)) $(`inpMcqOpt${i}`).value = q.options?.[i] || ""; });
-        $("inpMcqCorrect").value = String(q.correct ?? 0);
-        $("inpMcqExplain").value = q.explain || "";
-      } else if (q.type === "flashcard") {
-        $("inpFcPart").value = q.part || "";
-        $("inpFcHint").value = q.hint || "";
-        $("inpFcOptions").value = (q.options || []).join(", ");
-      } else {
-        $("inpQuizTitle").value = q.title || "";
-        $("inpQuizBody").value = q.body || "";
-      }
-      $("addQuizModalTitleEl").textContent = "تعديل تدريب / تمرين";
-      $("addQuizModal").classList.remove("hidden");
+      if (q.type === "mcq") { $("inpMcqQuestion").value = q.question || ""; [0,1,2,3].forEach((i) => { if ($(`inpMcqOpt${i}`)) $(`inpMcqOpt${i}`).value = q.options?.[i] || ""; }); $("inpMcqCorrect").value = String(q.correct ?? 0); $("inpMcqExplain").value = q.explain || ""; }
+      else if (q.type === "flashcard") { $("inpFcPart").value = q.part || ""; $("inpFcHint").value = q.hint || ""; $("inpFcOptions").value = (q.options || []).join(", "); }
+      else { $("inpQuizTitle").value = q.title || ""; $("inpQuizBody").value = q.body || ""; }
+      $("addQuizModalTitleEl").textContent = "تعديل تدريب / تمرين"; $("addQuizModal").classList.remove("hidden");
     };
-    window.deleteQuizItem = (id) => {
-      state.deletedQuizIds[id] = true; writeJSON(KEYS.deletedQuiz, state.deletedQuizIds);
-      writeJSON(KEYS.quiz, readJSON(KEYS.quiz, []).filter((x) => x.id !== id));
-      appendAudit("حذف تدريب", id); renderQuiz();
-    };
+    window.deleteQuizItem = (id) => { state.deletedQuizIds[id] = true; writeJSON(KEYS.deletedQuiz, state.deletedQuizIds); writeJSON(KEYS.quiz, readJSON(KEYS.quiz, []).filter((x) => x.id !== id)); appendAudit("حذف تدريب", id); renderQuiz(); };
 
     // Grades
     function renderGrades() {
@@ -1308,25 +1221,12 @@
       }
     }
 
-    // Announcements
-    function renderAnnouncements() {
-      const all = loadAnnouncements(), readSet = new Set(loadReadAnn()), visible = all.filter((a) => !a.year || a.year === "all" || a.year === state.year);
-      if ($("studentAnnouncementsList")) $("studentAnnouncementsList").innerHTML = visible.length ? visible.map((a) => `<div class="announcement-card ${a.priority === "urgent" ? "urgent" : ""} ${readSet.has(String(a.id)) ? "" : "unread"}" onclick="markAnnRead('${a.id}')"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;"><strong>${a.title}</strong><span class="badge ${a.priority === "urgent" ? "err" : ""}">${a.priority === "urgent" ? "عاجل ⚠️" : "إعلان"}</span></div><p style="margin:6px 0;">${a.body}</p><div class="student-meta">${a.author} • ${a.dateStr}</div></div>`).join("") : `<div class="empty-box">لا توجد إعلانات.</div>`;
-      if ($("adminAnnouncementsList")) {
-        $("adminAnnouncementsList").innerHTML = all.length ? all.map((a) => `<div class="announcement-card ${a.priority === "urgent" ? "urgent" : ""}"><strong>${a.title}</strong><p style="margin:4px 0;">${a.body}</p><button style="width:auto;padding:6px 10px;font-size:12px;" type="button" onclick="deleteAnn('${a.id}')">حذف</button></div>`).join("") : `<div class="empty-box">لا توجد إعلانات منشورة.</div>`;
-      }
-      const unread = visible.filter((a) => !readSet.has(String(a.id))).length;
-      $("annNavDot").classList.toggle("hidden", !isStudentSession() || unread === 0);
-    }
-    window.markAnnRead = (id) => { saveReadAnn([...loadReadAnn(), String(id)]); renderAnnouncements(); };
-    window.deleteAnn = (id) => { saveAnnouncements(loadAnnouncements().filter((x) => x.id !== id)); renderAnnouncements(); renderStats(); };
-
-    // Admin Verification & Accounts + Supabase sync
+    // Supabase sync + Admin
     async function syncProfilesFromSupabase() {
       let rows = loadRequests();
       if (sb) {
         try {
-          const { data, error } = await sb.from("student_profiles").select("*").order("created_at", { ascending: false });
+          const { data, error } = await sb.from("profiles").select("*").order("created_at", { ascending: false });
           if (!error && Array.isArray(data)) {
             const byId = new Map(rows.map((r) => [String(r.id), r]));
             data.forEach((d) => byId.set(String(d.id), { ...byId.get(String(d.id)), ...d }));
@@ -1336,6 +1236,8 @@
         } catch (_) {}
       }
       state.adminProfiles = rows;
+      const dl = $("studentsDatalist");
+      if (dl) dl.innerHTML = Array.from(new Set(rows.map((r) => r.full_name_ar).filter(Boolean))).map((n) => `<option value="${n}"></option>`).join("");
       renderAdminProfiles(); renderAdminAccountsYear(); renderStats();
     }
 
@@ -1355,7 +1257,7 @@
     window.setProfileStatus = async (id, verified, status) => {
       const rows = loadRequests().map((r) => String(r.id) === String(id) ? { ...r, verified, status } : r);
       saveRequests(rows);
-      if (sb) { try { await sb.from("student_profiles").update({ verified, status }).eq("id", id); } catch (_) {} }
+      if (sb && !String(id).startsWith("local-")) { try { await sb.from("profiles").update({ verified, status }).eq("id", id); } catch (_) {} }
       const target = rows.find((r) => String(r.id) === String(id));
       appendAudit(verified ? "قبول طالب" : "رفض طالب", target?.full_name_ar || id);
       pushNotif("student", verified ? "تم قبول حسابك ✓" : "تم رفض الطلب", target?.full_name_ar || "", id);
@@ -1389,11 +1291,10 @@
       if ($("studentHomeStats")) $("studentHomeStats").innerHTML = `<div class="stat-box"><div class="student-meta">الدروس المكتملة</div><div class="stat-num">${done}/${getAllCourses().length}</div></div><div class="stat-box"><div class="student-meta">الأخطاء</div><div class="stat-num">${state.mistakes.length}</div></div><div class="stat-box"><div class="student-meta">المفضلة</div><div class="stat-num">${state.favorites.length}</div></div>`;
       if ($("adminHomeStats")) {
         const reqs = loadRequests();
-        $("adminHomeStats").innerHTML = `<div class="stat-box"><div class="student-meta">الطلبة</div><div class="stat-num">${reqs.length}</div></div><div class="stat-box"><div class="student-meta">الدروس</div><div class="stat-num">${getAllCourses().length}</div></div><div class="stat-box"><div class="student-meta">الإعلانات</div><div class="stat-num">${loadAnnouncements().length}</div></div>`;
+        $("adminHomeStats").innerHTML = `<div class="stat-box"><div class="student-meta">الطلبة</div><div class="stat-num">${reqs.length}</div></div><div class="stat-box"><div class="student-meta">الدروس</div><div class="stat-num">${getAllCourses().length}</div></div><div class="stat-box"><div class="student-meta">السجل</div><div class="stat-num">${loadAudit().length}</div></div>`;
       }
     }
 
-    // Filieres & UI sync
     function renderFilieres() {
       $("filieresGrid").innerHTML = AGODENT_FILIERES.map((f) => `<button type="button" class="filiere-tile" style="--f-accent:${f.color}" onclick="selectFiliere('${f.id}')"><div class="filiere-top"><span class="filiere-ico">${f.icon}</span><span class="badge">${f.level}</span></div><div class="filiere-ar">${f.ar}</div><div class="filiere-fr">${f.fr}</div><p class="filiere-desc">${f.desc}</p></button>`).join("");
     }
@@ -1405,7 +1306,7 @@
       $("filiereTransitionCard").style.setProperty("--ft-color", f.color);
       $("transitionIcon").textContent = f.icon; $("transitionTitleAr").textContent = f.ar; $("transitionTitleFr").textContent = f.fr;
       ov.classList.add("active");
-      setTimeout(() => { ov.classList.remove("active"); state.step = "auth"; persistSession(); render(); }, 600);
+      setTimeout(() => { ov.classList.remove("active"); state.step = "auth"; persistSession(); render(); }, 550);
     };
 
     function syncFiliereBanner() {
@@ -1493,7 +1394,7 @@
         if (!allowed.includes(state.adminSection)) state.adminSection = allowed[0];
         $("pillName").textContent = `${state.user.name} • ${staffRankLabel(rk)}`;
         $("adminHomeName").textContent = state.user.name; $("adminRankBadgeText").textContent = staffRankLabel(rk); $("adminRankChip").textContent = staffRankLabel(rk);
-        ["home", "courses", "quiz", "grades", "announcements", "accounts", "settings"].forEach((s) => $("admin-" + s).classList.toggle("hidden", state.adminSection !== s || !allowed.includes(s)));
+        ["home", "courses", "quiz", "grades", "accounts", "settings"].forEach((s) => $("admin-" + s).classList.toggle("hidden", state.adminSection !== s || !allowed.includes(s)));
         $("adminVerificationSection").classList.toggle("hidden", state.adminSection !== "verification" || !allowed.includes("verification"));
         $("adminAuditLogSection").classList.toggle("hidden", state.adminSection !== "auditlog" || !allowed.includes("auditlog"));
         document.querySelectorAll(".nav-btn").forEach((b) => { const v = b.dataset.view === "profile" ? "accounts" : b.dataset.view; b.classList.toggle("hidden", !allowed.includes(v)); b.classList.toggle("active", state.adminSection === v); });
@@ -1502,12 +1403,12 @@
       } else {
         $("pillName").textContent = state.user.nameAr; $("homeName").textContent = state.user.nameAr; $("homeYearLabel").textContent = yearLabel(state.year);
         $("profileNameAr").textContent = state.user.nameAr; $("profileNameFr").textContent = state.user.nameFr || ""; $("profileMetaLine").textContent = `${state.selectedFiliere?.ar || ""} • ${yearLabel(state.year)}`;
-        ["home", "courses", "quiz", "grades", "announcements", "profile", "settings", "favorites"].forEach((v) => $("view-" + v).classList.toggle("hidden", state.view !== v));
+        ["home", "courses", "quiz", "grades", "profile", "settings", "favorites"].forEach((v) => $("view-" + v).classList.toggle("hidden", state.view !== v));
         document.querySelectorAll(".nav-btn").forEach((b) => { b.classList.remove("hidden"); b.classList.toggle("active", state.view === b.dataset.view); });
         $("navFifthLabel").textContent = t().profile;
       }
 
-      syncPrefsUI(); renderCourses(); renderQuiz(); renderGrades(); renderAnnouncements(); renderNotifs(); renderStats();
+      syncPrefsUI(); renderCourses(); renderQuiz(); renderGrades(); renderNotifs(); renderStats();
     }
 
     // Events
@@ -1529,7 +1430,7 @@
       }
       if (state.mode === "login") {
         let match = loadRequests().find((r) => norm(r.full_name_ar) === norm(nameAr));
-        if (sb && !match) { try { const { data } = await sb.from("student_profiles").select("*").ilike("full_name_ar", nameAr).limit(1); if (data?.[0]) match = data[0]; } catch (_) {} }
+        if (sb && !match) { try { const { data } = await sb.from("profiles").select("*").ilike("full_name_ar", nameAr).limit(1); if (data?.[0]) match = data[0]; } catch (_) {} }
         if (match && (match.verified || match.status === "accepted")) {
           state.year = match.study_year || "1ere"; state.user = { nameAr: match.full_name_ar, nameFr: match.full_name_fr || "", year: state.year, role: "student" };
           persistSession(); SoundFX.success(); render(); return;
@@ -1538,7 +1439,7 @@
       }
       const req = { id: `local-${Date.now()}`, full_name_ar: nameAr, full_name_fr: nameFr, study_year: year, filiere: state.selectedFiliere?.id, filiere_label: state.selectedFiliere?.ar, verified: false, status: "pending" };
       const rows = loadRequests(); rows.unshift(req); saveRequests(rows);
-      if (sb) { try { await sb.from("student_profiles").insert([req]); } catch (_) {} }
+      if (sb) { try { await sb.from("profiles").insert([req]); } catch (_) {} }
       pushNotif("admin", "طلب تسجيل جديد", `${nameAr} • ${state.selectedFiliere?.ar || ""}`, req.id);
       state.pending = { nameAr, nameFr, year }; persistSession(); render();
     });
@@ -1573,20 +1474,12 @@
       state.editingQuizId = ""; $("inpQuizEditId").value = ""; $("adminAddQuizForm").reset(); $("addQuizModal").classList.add("hidden"); SoundFX.success(); renderQuiz();
     });
 
-    $("adminAnnouncementForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const ann = { id: `ann-${Date.now()}`, title: $("inpAnnTitle").value.trim(), year: $("inpAnnYear").value, priority: $("inpAnnPriority").value, body: $("inpAnnBody").value.trim(), author: state.user?.name || "الإدارة", dateStr: new Date().toLocaleString([], { dateStyle: "short", timeStyle: "short" }) };
-      const list = loadAnnouncements(); list.unshift(ann); saveAnnouncements(list);
-      pushNotif("student", ann.priority === "urgent" ? "إعلان عاجل ⚠️" : "إعلان جديد 📢", ann.title);
-      appendAudit("نشر إعلان", ann.title); $("adminAnnouncementForm").reset(); renderAnnouncements(); renderStats();
-    });
-
     $("editStudentProfileForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const id = $("editProfileId").value, status = $("editStatus").value, verified = status === "accepted";
       const rows = loadRequests().map((r) => String(r.id) === String(id) ? { ...r, full_name_ar: $("editNameAr").value.trim(), full_name_fr: $("editNameFr").value.trim(), study_year: $("editYear").value, category: $("editCategory").value, status, verified } : r);
       saveRequests(rows);
-      if (sb) { try { await sb.from("student_profiles").update({ full_name_ar: $("editNameAr").value.trim(), full_name_fr: $("editNameFr").value.trim(), study_year: $("editYear").value, category: $("editCategory").value, status, verified }).eq("id", id); } catch (_) {} }
+      if (sb && !String(id).startsWith("local-")) { try { await sb.from("profiles").update({ full_name_ar: $("editNameAr").value.trim(), full_name_fr: $("editNameFr").value.trim(), study_year: $("editYear").value, category: $("editCategory").value, status, verified }).eq("id", id); } catch (_) {} }
       $("studentProfileModal").classList.add("hidden"); await syncProfilesFromSupabase();
     });
 
@@ -1602,14 +1495,7 @@
     ["selVideoQuality", "selAdminVideoQuality"].forEach((id) => $(id).addEventListener("change", (e) => { state.prefs.videoQuality = e.target.value; writeJSON(KEYS.prefs, state.prefs); }));
     ["btnClearLocalCache", "btnAdminClearLocalCache"].forEach((id) => $(id).addEventListener("click", () => { state.deletedCourseIds = {}; state.deletedQuizIds = {}; writeJSON(KEYS.deletedCourses, {}); writeJSON(KEYS.deletedQuiz, {}); renderCourses(); renderQuiz(); alert("تم تفريغ الكاش المؤقت ✓"); }));
 
-    function handleLogoutToAuth() {
-      state.user = null;
-      state.pending = null;
-      state.step = "auth";
-      closeNotifPopover();
-      persistSession();
-      render();
-    }
+    function handleLogoutToAuth() { state.user = null; state.pending = null; state.step = "auth"; closeNotifPopover(); persistSession(); render(); }
     $("btnLogout").addEventListener("click", handleLogoutToAuth);
     $("btnPendingLogout").addEventListener("click", handleLogoutToAuth);
 
@@ -1642,24 +1528,13 @@
 
     document.querySelectorAll("[data-select-lang]").forEach((b) => b.addEventListener("click", () => { applyLang(b.dataset.selectLang); $("langModal").classList.add("hidden"); render(); }));
 
-    $("btnNotifications").addEventListener("click", (e) => {
-      e.stopPropagation();
-      const pop = $("notifPopover");
-      const willOpen = pop.classList.contains("hidden");
-      if (willOpen) renderNotifs();
-      pop.classList.toggle("hidden", !willOpen);
-    });
+    $("btnNotifications").addEventListener("click", (e) => { e.stopPropagation(); const pop = $("notifPopover"); const willOpen = pop.classList.contains("hidden"); if (willOpen) renderNotifs(); pop.classList.toggle("hidden", !willOpen); });
     $("btnCloseNotifPopover").addEventListener("click", (e) => { e.stopPropagation(); closeNotifPopover(); });
     $("notifPopover").addEventListener("click", (e) => e.stopPropagation());
-    document.addEventListener("click", (e) => {
-      const pop = $("notifPopover"), bell = $("btnNotifications");
-      if (!pop || pop.classList.contains("hidden")) return;
-      if (!pop.contains(e.target) && !bell?.contains(e.target)) closeNotifPopover();
-    });
+    document.addEventListener("click", (e) => { const pop = $("notifPopover"), bell = $("btnNotifications"); if (pop && !pop.classList.contains("hidden") && !pop.contains(e.target) && !bell?.contains(e.target)) closeNotifPopover(); });
 
     $("btnMarkAllNotifsRead").addEventListener("click", () => { const k = isAdminSession() ? KEYS.adminNotifs : KEYS.studentNotifs; writeJSON(k, readJSON(k, []).map((x) => ({ ...x, read: true }))); renderNotifs(); });
     $("btnClearAllNotifs").addEventListener("click", () => { writeJSON(isAdminSession() ? KEYS.adminNotifs : KEYS.studentNotifs, []); renderNotifs(); });
-    $("btnMarkAnnouncementsRead").addEventListener("click", () => { saveReadAnn(loadAnnouncements().map((a) => String(a.id))); renderAnnouncements(); });
     $("btnOpenAddCourseModal").addEventListener("click", () => { state.editingCourseId = ""; $("inpCourseEditId").value = ""; $("adminAddCourseForm").reset(); $("addCourseModalTitleEl").textContent = t().addCourseModalTitle; $("addCourseModal").classList.remove("hidden"); });
     $("btnRestoreDefaultCourses").addEventListener("click", () => { state.deletedCourseIds = {}; writeJSON(KEYS.deletedCourses, {}); renderCourses(); });
     $("btnOpenAddQuizModal").addEventListener("click", () => { state.editingQuizId = ""; $("inpQuizEditId").value = ""; $("adminAddQuizForm").reset(); $("addQuizModalTitleEl").textContent = t().addQuizModalTitle; $("inpQuizType").dispatchEvent(new Event("change")); $("addQuizModal").classList.remove("hidden"); });
@@ -1683,7 +1558,7 @@
       if (!state.prefs.swipeEnabled || !isLoggedIn()) return;
       const dx = e.changedTouches[0].clientX - touchStartX, dy = e.changedTouches[0].clientY - touchStartY;
       if (Math.abs(dx) < 75 || Math.abs(dy) > 65) return;
-      const tabs = isAdminSession() ? getAllowedSections() : ["home", "courses", "quiz", "grades", "announcements", "profile"];
+      const tabs = isAdminSession() ? getAllowedSections() : ["home", "courses", "quiz", "grades", "profile"];
       const cur = isAdminSession() ? state.adminSection : state.view, idx = tabs.indexOf(cur), next = dx < 0 ? tabs[idx + 1] : tabs[idx - 1];
       if (!next) return;
       SoundFX.swipe(dx); if (isAdminSession()) state.adminSection = next; else state.view = next; persistSession(); render();
@@ -1717,8 +1592,8 @@
       applyLang(localStorage.getItem("agodent_lang") || "ar");
       render();
       syncProfilesFromSupabase();
-      if (sb) { try { state.realtimeSub = sb.channel("agodent_live").on("postgres_changes", { event: "*", schema: "public", table: "student_profiles" }, () => syncProfilesFromSupabase()).subscribe(); } catch (_) {} }
-      setTimeout(() => $("entrySplash")?.classList.add("done"), 1400);
+      if (sb) { try { state.realtimeSub = sb.channel("agodent_live").on("postgres_changes", { event: "*", schema: "public", table: "profiles" }, () => syncProfilesFromSupabase()).subscribe(); } catch (_) {} }
+      setTimeout(() => $("entrySplash")?.classList.add("done"), 1300);
     })();
   </script>
 </body>
