@@ -611,9 +611,9 @@
         </div>
         <div class="staff-ranks-grid">
           <button type="button" class="staff-rank-tile active" data-staff-rank="director"><span>👔 مدير / مديرة</span><small>جميع الصلاحيات الكاملة</small></button>
-          <button type="button" class="staff-rank-tile" data-staff-rank="deputy"><span>📋 نائب مدير / نائبة مديرة</span><small>دروس، إعلان، تمارين، نقط وحسابات</small></button>
-          <button type="button" class="staff-rank-tile" data-staff-rank="secretary"><span>🗂️ سيكيرتير / سيكيرتيرة</span><small>نقط، دروس، إعلان، تمارين وحسابات</small></button>
-          <button type="button" class="staff-rank-tile" data-staff-rank="teacher"><span>🎓 أستاذ / أستاذة</span><small>دروس، إعلان، تمارين، نقط وإعدادات</small></button>
+          <button type="button" class="staff-rank-tile" data-staff-rank="deputy"><span>📋 نائب مدير / نائبة مديرة</span><small>جميع الصلاحيات الكاملة</small></button>
+          <button type="button" class="staff-rank-tile" data-staff-rank="secretary"><span>🗂️ سيكيرتير / سيكيرتيرة</span><small>النقط والسجل فقط</small></button>
+          <button type="button" class="staff-rank-tile" data-staff-rank="teacher"><span>🎓 أستاذ / أستاذة</span><small>الدروس والتدريب فقط</small></button>
         </div>
       </div>
 
@@ -920,17 +920,17 @@
     const READ_ANNOUNCEMENTS_KEY = "agodent_read_announcements_v1";
 
     const STAFF_RANKS = {
-      director: { label: "مدير / مديرة", codes: ["AGODENT-DIR-2026", "AGODENT-ADMIN-2026"] },
-      deputy: { label: "نائب مدير / نائبة مديرة", codes: ["AGODENT-DEP-2026", "AGODENT-ADMIN-2026"] },
+      director:  { label: "مدير / مديرة", codes: ["AGODENT-DIR-2026", "AGODENT-ADMIN-2026"] },
+      deputy:    { label: "نائب مدير / نائبة مديرة", codes: ["AGODENT-DEP-2026", "AGODENT-ADMIN-2026"] },
       secretary: { label: "سيكيرتير / سيكيرتيرة", codes: ["AGODENT-SEC-2026", "AGODENT-ADMIN-2026"] },
-      teacher: { label: "أستاذ / أستاذة", codes: ["AGODENT-PROF-2026", "AGODENT-ADMIN-2026"] }
+      teacher:   { label: "أستاذ / أستاذة", codes: ["AGODENT-PROF-2026", "AGODENT-ADMIN-2026"] }
     };
 
     const STAFF_PERMISSIONS = {
       director:  ["home", "courses", "quiz", "grades", "announcements", "accounts", "settings", "verification", "auditlog"],
       deputy:    ["home", "courses", "quiz", "grades", "announcements", "accounts", "settings", "verification", "auditlog"],
-      secretary: ["home", "courses", "quiz", "grades", "announcements", "accounts", "settings"],
-      teacher:   ["home", "courses", "quiz", "grades", "announcements", "settings"]
+      secretary: ["grades", "auditlog"],
+      teacher:   ["courses", "quiz"]
     };
 
     const SWIPE_TABS = ["home", "courses", "quiz", "grades", "announcements", "profile"];
@@ -1178,7 +1178,7 @@
     function saveSeenProfileIds(ids) { try { localStorage.setItem(SEEN_PROFILES_KEY, JSON.stringify(Array.from(new Set(ids)).slice(0, 400))); } catch (_) {} }
     function getAllowedSections(rk = state.user?.staffRank || state.staffRank || "director") { return STAFF_PERMISSIONS[rk] || STAFF_PERMISSIONS.director; }
     function canAccessAdminSection(sec) { if (!isAdminSession()) return false; return getAllowedSections(state.user?.staffRank).includes(sec); }
-    function getDefaultAdminSection(rk = state.user?.staffRank || state.staffRank || "director") { const allowed = getAllowedSections(rk); return allowed[0] || "home"; }
+    function getDefaultAdminSection(rk = state.user?.staffRank || state.staffRank || "director") { const allowed = getAllowedSections(rk); return allowed[0] || "courses"; }
 
     const SoundFX = (() => {
       let ctx = null, lastTapAt = 0;
@@ -1412,7 +1412,7 @@
       $("btnNotifications").classList.toggle("hidden", !loggedIn); if (!loggedIn) $("notifPopover").classList.add("hidden");
       $("drawerVerificationItem").classList.toggle("hidden", !(admin && canAccessAdminSection("verification")));
       $("drawerAuditLogItem").classList.toggle("hidden", !(admin && canAccessAdminSection("auditlog")));
-      $("drawerSettingsItem").classList.toggle("hidden", false);
+      $("drawerSettingsItem").classList.toggle("hidden", admin && !canAccessAdminSection("settings"));
       $("drawerFavoritesItem").classList.toggle("hidden", !student);
       $("drawerCmdItem").classList.toggle("hidden", !student);
     }
@@ -1450,14 +1450,14 @@
           if (payload.eventType === "INSERT" && row.id && !row.verified && row.status !== "rejected") {
             const name = displayStudentName(row);
             const added = pushNotification("admin", "طلب تسجيل جديد بانتظار القبول", `${name} • ${yearLabel(row.study_year)}`, String(row.id), { silentLog: true });
-            if (added && isAdminSession()) { SoundFX.success(); showLiveToast("إشعار جديد", `تسجيل طالب جديد: ${name}`, () => { state.adminSection = "verification"; persistSession(); render(); loadAdminRequests(false); }); }
+            if (added && isAdminSession() && canAccessAdminSection("verification")) { SoundFX.success(); showLiveToast("إشعار جديد", `تسجيل طالب جديد: ${name}`, () => { state.adminSection = "verification"; persistSession(); render(); loadAdminRequests(false); }); }
           }
           if (isAdminSession() && canAccessAdminSection("verification")) loadAdminRequests(true);
         }).subscribe();
       } catch (_) {}
     }
 
-    function startAdminPolling() { if (state.pollTimer) clearInterval(state.pollTimer); subscribeRealtimeProfiles(); state.pollTimer = setInterval(() => { if (isAdminSession() && document.visibilityState === "visible") loadAdminRequests(true); }, 6000); }
+    function startAdminPolling() { if (state.pollTimer) clearInterval(state.pollTimer); subscribeRealtimeProfiles(); state.pollTimer = setInterval(() => { if (isAdminSession() && document.visibilityState === "visible" && canAccessAdminSection("verification")) loadAdminRequests(true); }, 6000); }
     function applyPoster() { $("bgPoster").style.setProperty("--bg-poster-url", `url("${encodeURI(BG_IMAGE_URL)}")`); }
     function setMsg(el, text, type = "ok") { el.textContent = text; el.className = `status show ${type}`; }
     function applyTheme(theme) { const next = theme === "dark" ? "dark" : "light"; state.theme = next; document.documentElement.setAttribute("data-theme", next); $("iconMoon").classList.toggle("hidden", next === "dark"); $("iconSun").classList.toggle("hidden", next !== "dark"); try { localStorage.setItem("agodent_theme", next); } catch (_) {} }
@@ -1590,7 +1590,7 @@
               return { ...remote, code: remote.access_code || remote.code || "", student_category: remote.student_category || "عادي", status: remote.status || (remote.verified ? "accepted" : "pending") };
             });
             saveSeenProfileIds(seenIds); saveLocalRequests(mapped); rows = mapped.filter((p) => p.status !== "rejected");
-            if (newlyArrivedCount > 0 && isAdminSession()) { SoundFX.success(); showLiveToast(formatNewNotifLabel(newlyArrivedCount), "وصل طلب تسجيل جديد بانتظار القبول", () => { state.adminSection = "verification"; persistSession(); render(); loadAdminRequests(false); }); }
+            if (newlyArrivedCount > 0 && isAdminSession() && canAccessAdminSection("verification")) { SoundFX.success(); showLiveToast(formatNewNotifLabel(newlyArrivedCount), "وصل طلب تسجيل جديد بانتظار القبول", () => { state.adminSection = "verification"; persistSession(); render(); loadAdminRequests(false); }); }
           }
         } catch (_) {}
       }
@@ -1624,7 +1624,7 @@
       syncAnnouncementBadge();
     }
 
-    function openSettingsTab() { closeDrawer(); if (!isLoggedIn()) { state.role = "student"; persistSession(); render(); setMsg($("authMsg"), "سجل الدخول أولاً باش تفتح إعدادات الحساب، أو غيّر اللغة والمظهر من القائمة.", "warn"); return; } if (isAdminSession()) state.adminSection = "settings"; else state.view = "settings"; persistSession(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    function openSettingsTab() { closeDrawer(); if (!isLoggedIn()) { state.role = "student"; persistSession(); render(); setMsg($("authMsg"), "سجل الدخول أولاً باش تفتح إعدادات الحساب، أو غيّر اللغة والمظهر من القائمة.", "warn"); return; } if (isAdminSession()) { if (!canAccessAdminSection("settings")) return; state.adminSection = "settings"; } else state.view = "settings"; persistSession(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
 
     function resetSwipeStageVisual() {
       const stage = $("swipeStage"), hud = $("swipeHud");
@@ -1673,7 +1673,7 @@
       let startX = 0, startY = 0, dx = 0, tracking = false, horizontalLocked = false, rafId = 0;
       const isRtl = () => document.documentElement.dir === "rtl";
       function getSwipeTabs() {
-        if (isAdminSession()) return ["home", "courses", "quiz", "grades", "announcements", "accounts"].filter((k) => canAccessAdminSection(k));
+        if (isAdminSession()) return ["home", "courses", "quiz", "grades", "announcements", "accounts", "auditlog"].filter((k) => canAccessAdminSection(k));
         return SWIPE_TABS;
       }
       function resolveSwipeStep(moveX) {
@@ -1705,7 +1705,8 @@
         if (hud && Math.abs(dx) > 24) {
           const dirClass = dx > 0 ? "right" : "left";
           const arrow = dx > 0 ? "←" : "→";
-          hud.textContent = `${arrow} ${t()[targetView] || targetView}`;
+          const label = targetView === "auditlog" ? t().drawerAuditLog : (t()[targetView] || targetView);
+          hud.textContent = `${arrow} ${label}`;
           hud.className = `swipe-hud show ${dirClass}`;
         } else if (hud) {
           hud.className = "swipe-hud";
