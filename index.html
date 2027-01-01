@@ -86,8 +86,13 @@
       background: linear-gradient(135deg, #38bdf8, var(--red), #1d4ed8);
       box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
       animation: logoAura 2.4s ease-in-out infinite;
+      overflow: hidden;
     }
-    .splash-logo-frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 26px; background: #fff; display: block; }
+    .splash-logo-inner {
+      width: 100%; height: 100%; border-radius: 26px; background: #fff;
+      display: grid; place-items: center; overflow: hidden; position: relative;
+    }
+    .splash-logo-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .splash-title { font-size: 22px; font-weight: 900; letter-spacing: 1px; }
     .splash-sub { font-size: 12.5px; opacity: 0.88; margin-top: 4px; }
     .splash-bar { width: 190px; height: 4px; margin: 16px auto 0; border-radius: 999px; background: rgba(255,255,255,0.18); overflow: hidden; }
@@ -125,8 +130,14 @@
     .topbar { width: 100%; background: linear-gradient(135deg, rgba(7, 27, 66, 0.93), rgba(12, 45, 107, 0.89)); backdrop-filter: blur(16px); color: #fff; padding: 12px 14px 18px; border-bottom: 3px solid var(--red); border-bottom-left-radius: 22px; border-bottom-right-radius: 22px; position: sticky; top: 0; left: 0; right: 0; z-index: 20; }
     .topbar-inner { max-width: 980px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; min-width: 0; flex: 1 1 auto; }
-    .logo-dot { width: 38px; height: 38px; border-radius: 12px; background: #fff; border: 1.5px solid rgba(125, 211, 252, 0.75); color: var(--navy); display: grid; place-items: center; font-weight: 900; font-size: 13px; flex-shrink: 0; overflow: hidden; animation: logoAura 3.8s ease-in-out infinite; }
-    .logo-dot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .logo-dot {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: #fff; border: 1.5px solid rgba(125, 211, 252, 0.85);
+      color: var(--navy); display: grid; place-items: center;
+      font-weight: 900; font-size: 13px; flex-shrink: 0; overflow: hidden;
+      position: relative; animation: logoAura 3.8s ease-in-out infinite;
+    }
+    .logo-dot img, .logo-dot svg { width: 100%; height: 100%; object-fit: cover; display: block; }
     .brand-title { font-size: 13.5px; line-height: 1.15; white-space: nowrap; letter-spacing: 0.4px; display: inline-flex; direction: ltr; }
     .brand-char { display: inline-block; animation: brandCharWave 6.2s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 0.165s); }
     .brand-char.space { width: 0.34em; }
@@ -144,8 +155,9 @@
 
     .notif-popover { position: fixed; top: 66px; inset-inline-end: 14px; width: min(390px, calc(100vw - 28px)); max-height: 72vh; overflow-y: auto; background: var(--glass-strong); backdrop-filter: blur(22px); border: 1px solid var(--glass-border); border-radius: 18px; box-shadow: var(--shadow); padding: 12px; z-index: 56; transform-origin: top right; animation: popoverPopFromBell 0.24s var(--ease-fast) both; }
     .notif-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
-    .notif-actions { display: flex; gap: 6px; }
+    .notif-actions { display: flex; gap: 6px; align-items: center; }
     .notif-mini-btn { width: auto; padding: 5px 9px; font-size: 11px; border-radius: 9px; }
+    .notif-close-btn { width: 30px; height: 30px; padding: 0; border-radius: 9px; display: grid; place-items: center; font-size: 13px; background: var(--red); color: #fff; }
     .notif-table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); background: var(--empty-bg); }
     .notif-table { width: 100%; border-collapse: collapse; font-size: 12px; }
     .notif-table th, .notif-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: start; vertical-align: top; }
@@ -259,7 +271,6 @@
     .grades-box { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border); }
     .hub-list { display: grid; gap: 10px; margin-top: 14px; }
     .hub-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 14px; border-radius: 16px; background: var(--soft); border: 1px solid var(--glass-border); text-decoration: none; color: var(--text); }
-    .hub-card.disabled { opacity: 0.65; pointer-events: none; }
     .bottom-nav { position: fixed; bottom: 10px; left: 12px; right: 12px; max-width: 980px; margin: 0 auto; background: var(--glass-strong); backdrop-filter: blur(18px); border: 1px solid var(--glass-border); border-radius: 20px; box-shadow: var(--shadow); display: flex; justify-content: space-around; padding: 6px; z-index: 30; }
     .nav-btn { flex: 1; background: transparent; color: var(--muted); border-radius: 14px; padding: 8px 4px; font-size: 10.5px; display: flex; flex-direction: column; align-items: center; gap: 3px; border: 1px solid transparent; position: relative; }
     .nav-btn.active { color: var(--text); background: var(--soft); border-color: var(--glass-border); font-weight: 800; }
@@ -274,7 +285,14 @@
   <div id="entrySplash" aria-hidden="true">
     <div class="splash-wrap">
       <div class="splash-logo-frame">
-        <img src="./200985.jpg" alt="GROUPE AGODENT" onerror="this.style.display='none';this.parentNode.innerHTML='<div style=&quot;width:100%;height:100%;border-radius:26px;background:#fff;color:#0c2d6b;display:grid;place-items:center;font-weight:900;font-size:28px;&quot;>GA</div>';" />
+        <div class="splash-logo-inner">
+          <img src="./200985.jpg" alt="GROUPE AGODENT" onerror="this.remove();" />
+          <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#0c2d6b"/>
+            <path d="M20 18c0-4 5-6 12-6s12 2 12 6c0 6-3 10-4 16-1 6-2 16-5 16-2 0-3-8-5-8s-3 8-5 8c-3 0-4-10-5-16-1-6-4-10-4-16Z" fill="#fff"/>
+            <circle cx="50" cy="14" r="5" fill="#d91e36"/>
+          </svg>
+        </div>
       </div>
       <div class="splash-title">GROUPE AGODENT</div>
       <div class="splash-sub">المعهد التقني للعلوم شبه الطبية</div>
@@ -310,8 +328,13 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <div class="logo-dot">
-          <img src="./200985.jpg" alt="GA" onerror="this.remove();this.parentNode.textContent='GA';" />
+        <div class="logo-dot" title="GROUPE AGODENT">
+          <img src="./200985.jpg" alt="GA" onerror="this.remove();" />
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#0c2d6b"/>
+            <path d="M20 18c0-4 5-6 12-6s12 2 12 6c0 6-3 10-4 16-1 6-2 16-5 16-2 0-3-8-5-8s-3 8-5 8c-3 0-4-10-5-16-1-6-4-10-4-16Z" fill="#fff"/>
+            <circle cx="50" cy="14" r="5" fill="#d91e36"/>
+          </svg>
         </div>
         <div style="min-width:0;">
           <div id="brandWaveTitle" class="brand-title" aria-label="GROUPE AGODENT"></div>
@@ -345,6 +368,7 @@
       <div class="notif-actions">
         <button id="btnMarkAllNotifsRead" class="ghost notif-mini-btn" type="button" data-i18n="markAllRead"></button>
         <button id="btnClearAllNotifs" class="ghost notif-mini-btn" type="button" data-i18n="clearAll"></button>
+        <button id="btnCloseNotifPopover" class="notif-close-btn" type="button" aria-label="إغلاق الإشعارات">✕</button>
       </div>
     </div>
     <div class="notif-table-wrap">
@@ -956,7 +980,6 @@
       favorites: [],
       completedCourses: {},
       deletedCourseIds: {},
-      customCourses: [],
       adminProfiles: [],
       activeCourseId: "",
       editingCourseId: "",
@@ -967,8 +990,7 @@
       cardRevealed: false,
       mistakes: [],
       prefs: { swipeEnabled: true, videoQuality: "auto", soundEnabled: true, soundVolume: 100 },
-      realtimeSub: null,
-      pollTimer: null
+      realtimeSub: null
     };
 
     const $ = (id) => document.getElementById(id);
@@ -981,6 +1003,15 @@
     const staffRankLabel = (rk) => STAFF_RANKS[rk]?.label || STAFF_RANKS.director.label;
     const getAllowedSections = (rk = state.user?.staffRank || state.staffRank) => STAFF_PERMISSIONS[rk] || STAFF_PERMISSIONS.director;
     const canAccessAdminSection = (sec) => isAdminSession() && getAllowedSections(state.user?.staffRank).includes(sec);
+
+    function formatNotifTime(val) {
+      if (!val) return "—";
+      const d = new Date(val);
+      if (Number.isNaN(d.getTime())) return String(val);
+      return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function closeNotifPopover() { $("notifPopover")?.classList.add("hidden"); }
 
     // WebAuthn helpers
     function b64urlToBuf(b64) {
@@ -995,24 +1026,16 @@
       for (let i = 0; i < arr.length; i++) s += String.fromCharCode(arr[i]);
       return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
     }
-    function isWebAuthnSupported() {
-      return Boolean(window.PublicKeyCredential && navigator.credentials && window.isSecureContext);
-    }
-    function loadBioRecord(kind) {
-      try { return JSON.parse(localStorage.getItem(kind === "admin" ? KEYS.bioAdmin : KEYS.bioStudent) || "null"); } catch (_) { return null; }
-    }
-    function saveBioRecord(kind, rec) {
-      try { localStorage.setItem(kind === "admin" ? KEYS.bioAdmin : KEYS.bioStudent, JSON.stringify(rec)); } catch (_) {}
-    }
+    function isWebAuthnSupported() { return Boolean(window.PublicKeyCredential && navigator.credentials && window.isSecureContext); }
+    function loadBioRecord(kind) { try { return JSON.parse(localStorage.getItem(kind === "admin" ? KEYS.bioAdmin : KEYS.bioStudent) || "null"); } catch (_) { return null; } }
+    function saveBioRecord(kind, rec) { try { localStorage.setItem(kind === "admin" ? KEYS.bioAdmin : KEYS.bioStudent, JSON.stringify(rec)); } catch (_) {} }
     async function enrollWebAuthn(kind, labelName) {
       if (!isWebAuthnSupported()) throw new Error("المتصفح أو الرابط (يجب HTTPS أو localhost) لا يدعم WebAuthn.");
-      const challenge = crypto.getRandomValues(new Uint8Array(32));
-      const userId = crypto.getRandomValues(new Uint8Array(16));
       const cred = await navigator.credentials.create({
         publicKey: {
-          challenge,
+          challenge: crypto.getRandomValues(new Uint8Array(32)),
           rp: { name: "GROUPE AGODENT" },
-          user: { id: userId, name: labelName || kind, displayName: labelName || kind },
+          user: { id: crypto.getRandomValues(new Uint8Array(16)), name: labelName || kind, displayName: labelName || kind },
           pubKeyCredParams: [{ alg: -7, type: "public-key" }, { alg: -257, type: "public-key" }],
           authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required" },
           timeout: 60000
@@ -1026,10 +1049,9 @@
       const rec = loadBioRecord(kind);
       if (!rec?.id) throw new Error("لا توجد بصمة مسجلة على هذا الجهاز.");
       if (!isWebAuthnSupported()) throw new Error("WebAuthn غير متاح في هذا السياق.");
-      const challenge = crypto.getRandomValues(new Uint8Array(32));
       await navigator.credentials.get({
         publicKey: {
-          challenge,
+          challenge: crypto.getRandomValues(new Uint8Array(32)),
           allowCredentials: [{ id: b64urlToBuf(rec.id), type: "public-key" }],
           userVerification: "required",
           timeout: 60000
@@ -1049,14 +1071,12 @@
         if (!ctx) ctx = new AC();
         if (ctx.state === "suspended") ctx.resume().catch(() => {});
         const now = ctx.currentTime, osc = ctx.createOscillator(), g = ctx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(f1, now);
+        osc.type = type; osc.frequency.setValueAtTime(f1, now);
         if (f2 !== f1) osc.frequency.exponentialRampToValueAtTime(Math.max(40, f2), now + dur);
         g.gain.setValueAtTime(0.0001, now);
         g.gain.exponentialRampToValueAtTime(Math.min(0.45, base * (vol / 100)), now + 0.012);
         g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-        osc.connect(g); g.connect(ctx.destination);
-        osc.start(now); osc.stop(now + dur + 0.02);
+        osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + dur + 0.02);
       }
       return {
         tap: () => tone(640, 420, 0.055, "triangle", 0.13),
@@ -1083,7 +1103,7 @@
 
     function appendAudit(action, target = "") {
       const logs = loadAudit();
-      logs.unshift({ id: Date.now(), action, target, actor: state.user?.name || "System", rank: state.user?.staffRank || "", time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) });
+      logs.unshift({ id: Date.now(), action, target, actor: state.user?.name || "System", rank: state.user?.staffRank || "", time: formatNotifTime(new Date().toISOString()) });
       saveAudit(logs);
       renderAudit();
     }
@@ -1116,16 +1136,14 @@
       $("notifBadge").classList.toggle("hidden", unread === 0);
       $("btnNotifications").classList.toggle("has-alert", unread > 0);
       $("notifTitleText").textContent = isAdminSession() ? t().notifAdmin : t().notifStudent;
-      $("notifTableBody").innerHTML = list.length ? list.map((n, i) => `<tr class="${n.read ? "" : "unread"}"><td>${i + 1}</td><td><strong>${n.title}</strong><div class="student-meta">${n.body}</div></td><td>${new Date(n.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</td></tr>`).join("") : `<tr><td colspan="3" style="text-align:center;">${t().noNotifs}</td></tr>`;
+      $("notifTableBody").innerHTML = list.length ? list.map((n, i) => `<tr class="${n.read ? "" : "unread"}"><td>${i + 1}</td><td><strong>${n.title}</strong><div class="student-meta">${n.body}</div></td><td>${formatNotifTime(n.at || n.createdAt)}</td></tr>`).join("") : `<tr><td colspan="3" style="text-align:center;">${t().noNotifs}</td></tr>`;
     }
 
     // Courses
     function getAllCourses() {
       const custom = readJSON(KEYS.courses, []);
       const map = new Map();
-      [...DEFAULT_COURSES, ...custom].forEach((c) => {
-        if (!state.deletedCourseIds[c.id]) map.set(c.id, c);
-      });
+      [...DEFAULT_COURSES, ...custom].forEach((c) => { if (!state.deletedCourseIds[c.id]) map.set(c.id, c); });
       return Array.from(map.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
     }
 
@@ -1133,16 +1151,10 @@
       const courses = getAllCourses().filter((c) => state.courseFilterYear === "all" || c.year === state.courseFilterYear);
       if ($("coursesContent")) {
         $("coursesContent").innerHTML = courses.length ? courses.map((c) => {
-          const isFav = state.favorites.includes(c.id);
-          const isDone = Boolean(state.completedCourses[c.id]);
+          const isFav = state.favorites.includes(c.id), isDone = Boolean(state.completedCourses[c.id]);
           return `<div class="course-card">
             <div style="min-width:220px;flex:1;">
-              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-                <strong>${c.title}</strong>
-                <span class="badge">${c.type}</span>
-                <span class="badge">${yearLabel(c.year)}</span>
-                ${isDone ? '<span class="badge ok">مكتمل ✓</span>' : ''}
-              </div>
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;"><strong>${c.title}</strong><span class="badge">${c.type}</span><span class="badge">${yearLabel(c.year)}</span>${isDone ? '<span class="badge ok">مكتمل ✓</span>' : ''}</div>
               <div class="student-meta">${c.desc || ""} ${c.duration ? "• " + c.duration : ""}</div>
             </div>
             <div class="course-actions">
@@ -1153,15 +1165,13 @@
           </div>`;
         }).join("") : `<div class="empty-box">لا توجد دروس.</div>`;
       }
-
       if ($("adminCoursesList")) {
         const canEdit = canAccessAdminSection("courses");
         $("adminCoursesList").innerHTML = getAllCourses().map((c) => `<div class="course-card">
           <div><strong>${c.title}</strong><div class="student-meta">${c.type} • ${yearLabel(c.year)}</div></div>
           <div class="course-actions">
             <button class="ghost" style="width:auto;padding:7px 11px;font-size:12px;" type="button" onclick="openCoursePreview('${c.id}')">معاينة</button>
-            ${canEdit ? `<button class="navy" style="width:auto;padding:7px 11px;font-size:12px;" type="button" onclick="editCourse('${c.id}')">تعديل</button>
-            <button style="width:auto;padding:7px 11px;font-size:12px;" type="button" onclick="deleteCourse('${c.id}')">حذف</button>` : ""}
+            ${canEdit ? `<button class="navy" style="width:auto;padding:7px 11px;font-size:12px;" type="button" onclick="editCourse('${c.id}')">تعديل</button><button style="width:auto;padding:7px 11px;font-size:12px;" type="button" onclick="deleteCourse('${c.id}')">حذف</button>` : ""}
           </div>
         </div>`).join("");
       }
@@ -1173,8 +1183,7 @@
     }
 
     window.openCoursePreview = (id) => {
-      const c = getAllCourses().find((x) => x.id === id);
-      if (!c) return;
+      const c = getAllCourses().find((x) => x.id === id); if (!c) return;
       state.activeCourseId = id;
       $("coursePreviewTitle").textContent = c.title;
       $("coursePreviewMeta").textContent = `${c.type.toUpperCase()} • ${yearLabel(c.year)} ${c.duration ? "• " + c.duration : ""}`;
@@ -1183,113 +1192,56 @@
       if (c.type === "youtube" && c.url) {
         const m = c.url.match(/(?:v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
         stage.innerHTML = m ? `<iframe src="https://www.youtube.com/embed/${m[1]}" allowfullscreen></iframe>` : `<a href="${c.url}" target="_blank" style="color:#fff;">فتح الرابط</a>`;
-      } else if (c.type === "image" && c.url) {
-        stage.innerHTML = `<img src="${c.url}" alt="${c.title}" />`;
-      } else if (c.url) {
-        stage.innerHTML = `<iframe src="${c.url}"></iframe>`;
-      } else {
-        stage.innerHTML = `<div style="color:#fff;padding:24px;text-align:center;">درس تطبيقي داخلي • ${c.title}</div>`;
-      }
+      } else if (c.type === "image" && c.url) stage.innerHTML = `<img src="${c.url}" alt="${c.title}" />`;
+      else if (c.url) stage.innerHTML = `<iframe src="${c.url}"></iframe>`;
+      else stage.innerHTML = `<div style="color:#fff;padding:24px;text-align:center;">درس تطبيقي داخلي • ${c.title}</div>`;
       $("coursePreviewModal").classList.remove("hidden");
     };
 
     window.openCourseAISummary = (id) => {
-      const c = getAllCourses().find((x) => x.id === id);
-      if (!c) return;
+      const c = getAllCourses().find((x) => x.id === id); if (!c) return;
       state.activeCourseId = id;
       $("aiSummaryTitle").textContent = `✨ تلخيص: ${c.title}`;
       $("aiSummaryMeta").textContent = `${yearLabel(c.year)} • ${c.type}`;
-      $("aiSummaryBody").textContent =
-        `• المحور الرئيسي: ${c.title}\n` +
-        `• الملخص: ${c.desc || "شرح المفاهيم الأساسية والتطبيق العملي في المختبر."}\n` +
-        `• نقاط المراجعة: ركّز على المصطلحات التشريحية، التسلسل العملي، والربط مع أسئلة MCQ.`;
+      $("aiSummaryBody").textContent = `• المحور الرئيسي: ${c.title}\n• الملخص: ${c.desc || "شرح المفاهيم الأساسية والتطبيق العملي في المختبر."}\n• نقاط المراجعة: ركّز على المصطلحات التشريحية، التسلسل العملي، والربط مع أسئلة MCQ.`;
       $("aiSummaryModal").classList.remove("hidden");
     };
 
-    window.toggleFavorite = (id) => {
-      if (state.favorites.includes(id)) state.favorites = state.favorites.filter((x) => x !== id);
-      else state.favorites.push(id);
-      writeJSON(KEYS.favorites, state.favorites);
-      renderCourses();
-    };
-
+    window.toggleFavorite = (id) => { state.favorites = state.favorites.includes(id) ? state.favorites.filter((x) => x !== id) : [...state.favorites, id]; writeJSON(KEYS.favorites, state.favorites); renderCourses(); };
     window.editCourse = (id) => {
       if (!canAccessAdminSection("courses")) return alert("رتبتك لا تملك صلاحية تعديل الدروس.");
-      const c = getAllCourses().find((x) => x.id === id);
-      if (!c) return;
-      state.editingCourseId = id;
-      $("inpCourseEditId").value = id;
-      $("inpCourseTitle").value = c.title;
-      $("inpCourseYear").value = c.year || "1ere";
-      $("inpCourseType").value = c.type || "video";
-      $("inpCourseDuration").value = c.duration || "";
-      $("inpCourseUrl").value = c.url || "";
-      $("inpCourseDesc").value = c.desc || "";
+      const c = getAllCourses().find((x) => x.id === id); if (!c) return;
+      state.editingCourseId = id; $("inpCourseEditId").value = id; $("inpCourseTitle").value = c.title; $("inpCourseYear").value = c.year || "1ere"; $("inpCourseType").value = c.type || "video"; $("inpCourseDuration").value = c.duration || ""; $("inpCourseUrl").value = c.url || ""; $("inpCourseDesc").value = c.desc || "";
       $("addCourseModal").classList.remove("hidden");
     };
-
     window.deleteCourse = (id) => {
       if (!canAccessAdminSection("courses")) return alert("رتبتك لا تملك صلاحية حذف الدروس.");
-      state.deletedCourseIds[id] = true;
-      writeJSON(KEYS.deletedCourses, state.deletedCourseIds);
-      const custom = readJSON(KEYS.courses, []).filter((x) => x.id !== id);
-      writeJSON(KEYS.courses, custom);
-      appendAudit("حذف درس", id);
-      renderCourses();
-      renderStats();
+      state.deletedCourseIds[id] = true; writeJSON(KEYS.deletedCourses, state.deletedCourseIds);
+      writeJSON(KEYS.courses, readJSON(KEYS.courses, []).filter((x) => x.id !== id));
+      appendAudit("حذف درس", id); renderCourses(); renderStats();
     };
 
     // Quiz & Mistakes
-    function getAllQuizzes() {
-      const custom = readJSON(KEYS.quiz, []);
-      return [...DEFAULT_QUIZZES, ...custom];
-    }
-    window.switchQuizSubTab = (tab) => {
-      state.quizSubTab = tab;
-      $("subTabQuestions").classList.toggle("active", tab === "questions");
-      $("subTabFlashcards").classList.toggle("active", tab === "flashcards");
-      $("subTabMistakes").classList.toggle("active", tab === "mistakes");
-      renderQuiz();
-    };
+    function getAllQuizzes() { return [...DEFAULT_QUIZZES, ...readJSON(KEYS.quiz, [])]; }
+    window.switchQuizSubTab = (tab) => { state.quizSubTab = tab; $("subTabQuestions").classList.toggle("active", tab === "questions"); $("subTabFlashcards").classList.toggle("active", tab === "flashcards"); $("subTabMistakes").classList.toggle("active", tab === "mistakes"); renderQuiz(); };
     window.openQuizTab = (tab) => { state.view = "quiz"; switchQuizSubTab(tab); render(); };
 
     function renderQuiz() {
-      const box = $("quizContent");
-      if (!box) return;
+      const box = $("quizContent"); if (!box) return;
       const all = getAllQuizzes();
       if (state.quizSubTab === "questions") {
         const mcqs = all.filter((q) => q.type === "mcq");
         if (!mcqs.length) { box.innerHTML = `<div class="empty-box">لا توجد أسئلة MCQ.</div>`; return; }
         const q = mcqs[state.qIndex % mcqs.length];
-        box.innerHTML = `<div class="course-card" style="display:block;">
-          <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span class="badge">سؤال ${(state.qIndex % mcqs.length) + 1} / ${mcqs.length}</span><span class="badge">${yearLabel(q.year)}</span></div>
-          <h3 style="margin:0 0 12px;">${q.question}</h3>
-          ${(q.options || []).map((opt, idx) => {
-            let cls = "quiz-option";
-            if (state.qAnswered !== null) {
-              if (idx === q.correct) cls += " correct";
-              else if (idx === state.qAnswered) cls += " wrong";
-            }
-            return `<button class="${cls}" type="button" onclick="answerMCQ(${idx})"><span>${opt}</span><span>${state.qAnswered !== null && idx === q.correct ? "✓" : ""}</span></button>`;
-          }).join("")}
-          ${state.qAnswered !== null ? `<div class="profile-summary-box">${q.explain || ""}</div><button class="navy" style="margin-top:10px;" type="button" onclick="nextMCQ()">السؤال التالي ←</button>` : ""}
-        </div>`;
+        box.innerHTML = `<div class="course-card" style="display:block;"><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span class="badge">سؤال ${(state.qIndex % mcqs.length) + 1} / ${mcqs.length}</span><span class="badge">${yearLabel(q.year)}</span></div><h3 style="margin:0 0 12px;">${q.question}</h3>${(q.options || []).map((opt, idx) => `<button class="quiz-option ${state.qAnswered !== null ? (idx === q.correct ? "correct" : idx === state.qAnswered ? "wrong" : "") : ""}" type="button" onclick="answerMCQ(${idx})"><span>${opt}</span><span>${state.qAnswered !== null && idx === q.correct ? "✓" : ""}</span></button>`).join("")}${state.qAnswered !== null ? `<div class="profile-summary-box">${q.explain || ""}</div><button class="navy" style="margin-top:10px;" type="button" onclick="nextMCQ()">السؤال التالي ←</button>` : ""}</div>`;
       } else if (state.quizSubTab === "flashcards") {
         const cards = all.filter((q) => q.type === "flashcard");
         if (!cards.length) { box.innerHTML = `<div class="empty-box">لا توجد بطاقات حفظ.</div>`; return; }
         const c = cards[state.cardIndex % cards.length];
-        box.innerHTML = `<div class="flashcard-stage">
-          <span class="badge">تلميح: ${c.hint || "بطاقة تشريحية"}</span>
-          <h3 style="margin:12px 0;">${state.cardRevealed ? c.part : "اضغط لإظهار الجواب"}</h3>
-          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
-            <button class="navy" style="width:auto;" type="button" onclick="state.cardRevealed=!state.cardRevealed;renderQuiz();">${state.cardRevealed ? "إخفاء" : "إظهار"}</button>
-            <button class="ghost" style="width:auto;" type="button" onclick="state.cardIndex=(state.cardIndex+1)%${cards.length};state.cardRevealed=false;renderQuiz();">البطاقة التالية</button>
-          </div>
-        </div>`;
+        box.innerHTML = `<div class="flashcard-stage"><span class="badge">تلميح: ${c.hint || "بطاقة تشريحية"}</span><h3 style="margin:12px 0;">${state.cardRevealed ? c.part : "اضغط لإظهار الجواب"}</h3><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;"><button class="navy" style="width:auto;" type="button" onclick="state.cardRevealed=!state.cardRevealed;renderQuiz();">${state.cardRevealed ? "إخفاء" : "إظهار"}</button><button class="ghost" style="width:auto;" type="button" onclick="state.cardIndex=(state.cardIndex+1)%${cards.length};state.cardRevealed=false;renderQuiz();">البطاقة التالية</button></div></div>`;
       } else {
         box.innerHTML = state.mistakes.length ? state.mistakes.map((m, i) => `<div class="course-card"><div><strong>${m.question}</strong><div class="student-meta">إجابتك: ${m.chosen} • الصحيح: ${m.correct}</div></div><button class="ghost" style="width:auto;padding:6px 10px;font-size:12px;" type="button" onclick="removeMistake(${i})">تم الحفظ ✓</button></div>`).join("") : `<div class="empty-box">لا توجد أخطاء مسجلة 🎉</div>`;
       }
-
       if ($("adminQuizList")) {
         const canEdit = canAccessAdminSection("quiz");
         $("adminQuizList").innerHTML = all.map((q) => `<div class="course-card"><div><strong>${q.question || q.part || q.title}</strong><div class="student-meta">${q.type} • ${yearLabel(q.year)}</div></div>${canEdit ? `<button style="width:auto;padding:6px 10px;font-size:12px;" type="button" onclick="deleteQuizItem('${q.id}')">حذف</button>` : ""}</div>`).join("");
@@ -1301,22 +1253,13 @@
       const mcqs = getAllQuizzes().filter((q) => q.type === "mcq");
       const q = mcqs[state.qIndex % mcqs.length];
       state.qAnswered = idx;
-      if (idx === q.correct) { SoundFX.success(); }
-      else {
-        SoundFX.tap();
-        state.mistakes.unshift({ question: q.question, chosen: q.options[idx], correct: q.options[q.correct] });
-        writeJSON(KEYS.mistakes, state.mistakes.slice(0, 50));
-      }
-      renderQuiz();
-      renderStats();
+      if (idx === q.correct) SoundFX.success();
+      else { SoundFX.tap(); state.mistakes.unshift({ question: q.question, chosen: q.options[idx], correct: q.options[q.correct] }); writeJSON(KEYS.mistakes, state.mistakes.slice(0, 50)); }
+      renderQuiz(); renderStats();
     };
     window.nextMCQ = () => { state.qIndex++; state.qAnswered = null; renderQuiz(); };
     window.removeMistake = (i) => { state.mistakes.splice(i, 1); writeJSON(KEYS.mistakes, state.mistakes); renderQuiz(); renderStats(); };
-    window.deleteQuizItem = (id) => {
-      if (!canAccessAdminSection("quiz")) return alert("رتبتك لا تملك صلاحية حذف التدريبات.");
-      writeJSON(KEYS.quiz, readJSON(KEYS.quiz, []).filter((x) => x.id !== id));
-      renderQuiz();
-    };
+    window.deleteQuizItem = (id) => { if (!canAccessAdminSection("quiz")) return alert("رتبتك لا تملك صلاحية حذف التدريبات."); writeJSON(KEYS.quiz, readJSON(KEYS.quiz, []).filter((x) => x.id !== id)); renderQuiz(); };
 
     // Grades
     function renderGrades() {
@@ -1333,12 +1276,8 @@
 
     // Announcements
     function renderAnnouncements() {
-      const all = loadAnnouncements();
-      const readSet = new Set(loadReadAnn());
-      const visible = all.filter((a) => !a.year || a.year === "all" || a.year === state.year);
-      if ($("studentAnnouncementsList")) {
-        $("studentAnnouncementsList").innerHTML = visible.length ? visible.map((a) => `<div class="announcement-card ${a.priority === "urgent" ? "urgent" : ""} ${readSet.has(String(a.id)) ? "" : "unread"}" onclick="markAnnRead('${a.id}')"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;"><strong>${a.title}</strong><span class="badge ${a.priority === "urgent" ? "err" : ""}">${a.priority === "urgent" ? "عاجل ⚠️" : "إعلان"}</span></div><p style="margin:6px 0;">${a.body}</p><div class="student-meta">${a.author} • ${a.dateStr}</div></div>`).join("") : `<div class="empty-box">لا توجد إعلانات.</div>`;
-      }
+      const all = loadAnnouncements(), readSet = new Set(loadReadAnn()), visible = all.filter((a) => !a.year || a.year === "all" || a.year === state.year);
+      if ($("studentAnnouncementsList")) $("studentAnnouncementsList").innerHTML = visible.length ? visible.map((a) => `<div class="announcement-card ${a.priority === "urgent" ? "urgent" : ""} ${readSet.has(String(a.id)) ? "" : "unread"}" onclick="markAnnRead('${a.id}')"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;"><strong>${a.title}</strong><span class="badge ${a.priority === "urgent" ? "err" : ""}">${a.priority === "urgent" ? "عاجل ⚠️" : "إعلان"}</span></div><p style="margin:6px 0;">${a.body}</p><div class="student-meta">${a.author} • ${a.dateStr}</div></div>`).join("") : `<div class="empty-box">لا توجد إعلانات.</div>`;
       if ($("adminAnnouncementsList")) {
         const canAnn = canAccessAdminSection("announcements");
         $("adminAnnouncementsList").innerHTML = all.length ? all.map((a) => `<div class="announcement-card ${a.priority === "urgent" ? "urgent" : ""}"><strong>${a.title}</strong><p style="margin:4px 0;">${a.body}</p>${canAnn ? `<button style="width:auto;padding:6px 10px;font-size:12px;" type="button" onclick="deleteAnn('${a.id}')">حذف</button>` : ""}</div>`).join("") : `<div class="empty-box">لا توجد إعلانات منشورة.</div>`;
@@ -1346,7 +1285,7 @@
       const unread = visible.filter((a) => !readSet.has(String(a.id))).length;
       $("annNavDot").classList.toggle("hidden", !isStudentSession() || unread === 0);
     }
-    window.markAnnRead = (id) => { const r = loadReadAnn(); r.push(String(id)); saveReadAnn(r); renderAnnouncements(); };
+    window.markAnnRead = (id) => { saveReadAnn([...loadReadAnn(), String(id)]); renderAnnouncements(); };
     window.deleteAnn = (id) => { if (!canAccessAdminSection("announcements")) return; saveAnnouncements(loadAnnouncements().filter((x) => x.id !== id)); renderAnnouncements(); renderStats(); };
 
     // Admin Verification & Accounts + Supabase sync
@@ -1364,9 +1303,7 @@
         } catch (_) {}
       }
       state.adminProfiles = rows;
-      renderAdminProfiles();
-      renderAdminAccountsYear();
-      renderStats();
+      renderAdminProfiles(); renderAdminAccountsYear(); renderStats();
     }
 
     function renderAdminProfiles() {
@@ -1374,20 +1311,7 @@
       const canVerify = canAccessAdminSection("verification");
       const rows = state.adminProfiles.length ? state.adminProfiles : loadRequests();
       $("pendingVerifyBadge").textContent = String(rows.filter((r) => !r.verified && r.status !== "rejected").length);
-      $("adminList").innerHTML = rows.length ? rows.map((p) => `<div class="student-row">
-        <div>
-          <strong>${p.full_name_ar || p.full_name_fr || "—"}</strong>
-          <div class="student-meta">${p.full_name_fr || ""} • ${yearLabel(p.study_year)} • ${p.filiere_label || p.filiere || ""}</div>
-        </div>
-        <div class="course-actions">
-          <span class="badge ${p.verified ? "ok" : p.status === "rejected" ? "err" : "warn"}">${p.verified ? "مقبول ✓" : p.status === "rejected" ? "رفوض ✕" : "قيد الانتظار"}</span>
-          ${canVerify ? `
-            <button class="navy" style="width:auto;padding:6px 10px;font-size:12px;" type="button" onclick="setProfileStatus('${p.id}', true, 'accepted')">قبول</button>
-            <button class="ghost" style="width:auto;padding:6px 10px;font-size:12px;" type="button" onclick="setProfileStatus('${p.id}', false, 'rejected')">رفض</button>
-            <button class="ghost" style="width:auto;padding:6px 10px;font-size:12px;" type="button" onclick="openStudentProfileModal('${p.id}')">ملف</button>
-          ` : ""}
-        </div>
-      </div>`).join("") : `<div class="empty-box">لا توجد طلبات.</div>`;
+      $("adminList").innerHTML = rows.length ? rows.map((p) => `<div class="student-row"><div><strong>${p.full_name_ar || p.full_name_fr || "—"}</strong><div class="student-meta">${p.full_name_fr || ""} • ${yearLabel(p.study_year)} • ${p.filiere_label || p.filiere || ""}</div></div><div class="course-actions"><span class="badge ${p.verified ? "ok" : p.status === "rejected" ? "err" : "warn"}">${p.verified ? "مقبول ✓" : p.status === "rejected" ? "رفوض ✕" : "قيد الانتظار"}</span>${canVerify ? `<button class="navy" style="width:auto;padding:6px 10px;font-size:12px;" type="button" onclick="setProfileStatus('${p.id}', true, 'accepted')">قبول</button><button class="ghost" style="width:auto;padding:6px 10px;font-size:12px;" type="button" onclick="setProfileStatus('${p.id}', false, 'rejected')">رفض</button><button class="ghost" style="width:auto;padding:6px 10px;font-size:12px;" type="button" onclick="openStudentProfileModal('${p.id}')">ملف</button>` : ""}</div></div>`).join("") : `<div class="empty-box">لا توجد طلبات.</div>`;
     }
 
     function renderAdminAccountsYear() {
@@ -1411,12 +1335,7 @@
       if (!canAccessAdminSection("accounts") && !canAccessAdminSection("verification")) return alert("لا تملك صلاحية فتح ملف الطالب.");
       const p = (state.adminProfiles.length ? state.adminProfiles : loadRequests()).find((x) => String(x.id) === String(id));
       if (!p) return;
-      $("editProfileId").value = p.id;
-      $("editNameAr").value = p.full_name_ar || "";
-      $("editNameFr").value = p.full_name_fr || "";
-      $("editYear").value = p.study_year || "1ere";
-      $("editCategory").value = p.category || "عادي";
-      $("editStatus").value = p.verified ? "accepted" : (p.status || "pending");
+      $("editProfileId").value = p.id; $("editNameAr").value = p.full_name_ar || ""; $("editNameFr").value = p.full_name_fr || ""; $("editYear").value = p.study_year || "1ere"; $("editCategory").value = p.category || "عادي"; $("editStatus").value = p.verified ? "accepted" : (p.status || "pending");
       $("profileSummaryBox").textContent = `الشعبة: ${p.filiere_label || state.selectedFiliere?.ar || ""} • الحالة: ${p.verified ? "مقبول" : "قيد الانتظار"}`;
       renderModalGrades(p.full_name_ar);
       $("studentProfileModal").classList.remove("hidden");
@@ -1426,14 +1345,7 @@
       const list = loadGradesMap()[norm(studentName)] || [];
       $("adminStudentGradesList").innerHTML = list.length ? list.map((g, i) => `<div class="course-card"><span>${g.subject}: <strong>${g.score}/20</strong></span><button style="width:auto;padding:5px 9px;font-size:11px;" type="button" onclick="deleteStudentGrade('${studentName}', ${i})">حذف</button></div>`).join("") : `<div class="student-meta">لا توجد نقط.</div>`;
     }
-    window.deleteStudentGrade = (studentName, idx) => {
-      if (!canAccessAdminSection("grades")) return;
-      const map = loadGradesMap(), k = norm(studentName);
-      map[k] = (map[k] || []).filter((_, i) => i !== idx);
-      saveGradesMap(map);
-      renderModalGrades(studentName);
-      renderGrades();
-    };
+    window.deleteStudentGrade = (studentName, idx) => { if (!canAccessAdminSection("grades")) return; const map = loadGradesMap(), k = norm(studentName); map[k] = (map[k] || []).filter((_, i) => i !== idx); saveGradesMap(map); renderModalGrades(studentName); renderGrades(); };
 
     function renderAudit() {
       if (!$("auditLogList")) return;
@@ -1458,43 +1370,31 @@
 
     window.selectFiliere = (id) => {
       const f = AGODENT_FILIERES.find((x) => x.id === id) || AGODENT_FILIERES[0];
-      state.selectedFiliere = f;
-      writeJSON(SELECTED_FILIERE_KEY, f);
+      state.selectedFiliere = f; writeJSON(SELECTED_FILIERE_KEY, f);
       const ov = $("filiereTransition");
       $("filiereTransitionCard").style.setProperty("--ft-color", f.color);
-      $("transitionIcon").textContent = f.icon;
-      $("transitionTitleAr").textContent = f.ar;
-      $("transitionTitleFr").textContent = f.fr;
+      $("transitionIcon").textContent = f.icon; $("transitionTitleAr").textContent = f.ar; $("transitionTitleFr").textContent = f.fr;
       ov.classList.add("active");
       setTimeout(() => { ov.classList.remove("active"); state.step = "auth"; persistSession(); render(); }, 600);
     };
 
     function syncFiliereBanner() {
       const f = state.selectedFiliere || AGODENT_FILIERES[0];
-      $("selectedFiliereIcon").textContent = f.icon;
-      $("selectedFiliereNameAr").textContent = f.ar;
-      $("selectedFiliereMeta").textContent = `${f.fr} • ${f.level}`;
-      $("homeFiliereBadge").textContent = `${f.icon} ${f.fr}`;
+      $("selectedFiliereIcon").textContent = f.icon; $("selectedFiliereNameAr").textContent = f.ar; $("selectedFiliereMeta").textContent = `${f.fr} • ${f.level}`; $("homeFiliereBadge").textContent = `${f.icon} ${f.fr}`;
     }
 
     function syncAuthUI() {
       const pack = t(), isAdmin = state.role === "admin", rk = state.staffRank;
-      $("roleStudent").classList.toggle("active", !isAdmin);
-      $("roleAdmin").classList.toggle("active", isAdmin);
-      $("studentModeChips").classList.toggle("hidden", isAdmin);
-      $("staffRanksPanel").classList.toggle("hidden", !isAdmin);
+      $("roleStudent").classList.toggle("active", !isAdmin); $("roleAdmin").classList.toggle("active", isAdmin);
+      $("studentModeChips").classList.toggle("hidden", isAdmin); $("staffRanksPanel").classList.toggle("hidden", !isAdmin);
       document.querySelectorAll("[data-staff-rank]").forEach((b) => b.classList.toggle("active", b.dataset.staffRank === rk));
-      $("staffTabLogin").classList.toggle("active", state.staffMode === "login");
-      $("staffTabSignup").classList.toggle("active", state.staffMode === "signup");
-
+      $("staffTabLogin").classList.toggle("active", state.staffMode === "login"); $("staffTabSignup").classList.toggle("active", state.staffMode === "signup");
       const bioS = loadBioRecord("student");
       $("returningStudentBioBox").classList.toggle("hidden", isAdmin);
       if (bioS) { $("returningStudentName").textContent = `البصمة: ${bioS.label}`; $("btnSwitchNewAccount").classList.remove("hidden"); }
-
       const bioA = loadBioRecord("admin");
       $("returningAdminBox").classList.toggle("hidden", !isAdmin || !bioA);
       if (bioA) $("returningAdminName").textContent = `بصمة الإدارة: ${bioA.label} (${staffRankLabel(bioA.staffRank || "director")})`;
-
       if (isAdmin) {
         $("fieldNameFr").classList.add("hidden"); $("fieldYear").classList.add("hidden"); $("inpNameFr").required = false;
         $("authHeading").textContent = state.staffMode === "signup" ? `تسجيل حساب: ${staffRankLabel(rk)}` : `دخول: ${staffRankLabel(rk)}`;
@@ -1503,8 +1403,7 @@
         const isSignup = state.mode === "signup";
         $("tabSignup").classList.toggle("active", isSignup); $("tabLogin").classList.toggle("active", !isSignup);
         $("fieldNameFr").classList.toggle("hidden", !isSignup); $("fieldYear").classList.toggle("hidden", !isSignup); $("inpNameFr").required = isSignup;
-        $("authHeading").textContent = isSignup ? pack.signup : pack.login;
-        $("btnAuthSubmit").textContent = isSignup ? pack.signup : pack.login;
+        $("authHeading").textContent = isSignup ? pack.signup : pack.login; $("btnAuthSubmit").textContent = isSignup ? pack.signup : pack.login;
       }
     }
 
@@ -1518,43 +1417,30 @@
       const bS = loadBioRecord("student"), bA = loadBioRecord("admin");
       if ($("studentBioStatusText")) $("studentBioStatusText").textContent = bS ? `مفعلة لـ ${bS.label}` : "غير مفعلة على هذا الجهاز";
       if ($("adminBioStatusText")) $("adminBioStatusText").textContent = bA ? `مفعلة لـ ${bA.label}` : "غير مفعلة على هذا الجهاز";
-      const av = state.avatar ? `<img src="${state.avatar}" alt="Avatar" />` : "GA";
-      ["settingsAvatarPreview", "profileAvatarBox", "pillAvatar"].forEach((id) => { if ($(id)) $(id).innerHTML = av; });
     }
 
     function applyLang(lang) {
       state.lang = ["ar", "fr", "de", "en"].includes(lang) ? lang : "ar";
       const pack = I18N[state.lang];
-      document.documentElement.lang = state.lang;
-      document.documentElement.dir = pack.dir;
+      document.documentElement.lang = state.lang; document.documentElement.dir = pack.dir;
       $("langBadge").textContent = pack.badge;
       document.querySelectorAll("[data-i18n]").forEach((el) => { if (pack[el.dataset.i18n]) el.textContent = pack[el.dataset.i18n]; });
       const fill = (sel, map, cur) => { if (!sel) return; sel.innerHTML = Object.entries(map).map(([k, v]) => `<option value="${k}">${v}</option>`).join(""); if (cur && map[cur]) sel.value = cur; };
-      fill($("inpYear"), pack.years, state.year);
-      fill($("inpCourseYear"), pack.years, "1ere");
-      fill($("inpQuizYear"), pack.years, "1ere");
-      fill($("editYear"), pack.years, "1ere");
-      fill($("editCategory"), pack.categories, "عادي");
-      fill($("editStatus"), { accepted: "مقبول ✓", pending: "قيد الانتظار ⏳", rejected: "رفوض ✕" }, "pending");
+      fill($("inpYear"), pack.years, state.year); fill($("inpCourseYear"), pack.years, "1ere"); fill($("inpQuizYear"), pack.years, "1ere"); fill($("editYear"), pack.years, "1ere"); fill($("editCategory"), pack.categories, "عادي"); fill($("editStatus"), { accepted: "مقبول ✓", pending: "قيد الانتظار ⏳", rejected: "رفوض ✕" }, "pending");
       try { localStorage.setItem("agodent_lang", state.lang); } catch (_) {}
     }
 
     function applyTheme(th) {
-      state.theme = th === "dark" ? "dark" : "light";
-      document.documentElement.setAttribute("data-theme", state.theme);
-      $("iconMoon").classList.toggle("hidden", state.theme === "dark");
-      $("iconSun").classList.toggle("hidden", state.theme !== "dark");
+      state.theme = th === "dark" ? "dark" : "light"; document.documentElement.setAttribute("data-theme", state.theme);
+      $("iconMoon").classList.toggle("hidden", state.theme === "dark"); $("iconSun").classList.toggle("hidden", state.theme !== "dark");
       try { localStorage.setItem("agodent_theme", state.theme); } catch (_) {}
     }
 
-    function persistSession() {
-      writeJSON(KEYS.session, { step: state.step, selectedFiliere: state.selectedFiliere, user: state.user, pending: state.pending, year: state.year, view: state.view, adminSection: state.adminSection, staffRank: state.staffRank });
-    }
+    function persistSession() { writeJSON(KEYS.session, { step: state.step, selectedFiliere: state.selectedFiliere, user: state.user, pending: state.pending, year: state.year, view: state.view, adminSection: state.adminSection, staffRank: state.staffRank }); }
 
     function render() {
       syncFiliereBanner();
-      const authed = Boolean(state.user);
-      const hasPending = Boolean(state.pending) && !authed;
+      const authed = Boolean(state.user), hasPending = Boolean(state.pending) && !authed;
       $("filiereGate").classList.toggle("hidden", authed || hasPending || state.step !== "filieres");
       $("authCard").classList.toggle("hidden", authed || hasPending || state.step === "filieres");
       $("pendingCard").classList.toggle("hidden", !hasPending);
@@ -1567,195 +1453,94 @@
       $("drawerCmdItem").classList.toggle("hidden", !authed);
       $("drawerVerificationItem").classList.toggle("hidden", !canAccessAdminSection("verification"));
       $("drawerAuditLogItem").classList.toggle("hidden", !canAccessAdminSection("auditlog"));
+      if (!authed) closeNotifPopover();
 
       if (hasPending) { $("pillName").textContent = state.pending.nameAr; $("pendingText").textContent = `الطلب باسم ${state.pending.nameAr} (${yearLabel(state.pending.year)}) بانتظار موافقة الإدارة.`; return; }
       if (!authed) { syncAuthUI(); return; }
 
       if (isAdminSession()) {
-        const rk = state.user.staffRank || "director";
-        const allowed = getAllowedSections(rk);
+        const rk = state.user.staffRank || "director", allowed = getAllowedSections(rk);
         if (!allowed.includes(state.adminSection)) state.adminSection = allowed[0];
         $("pillName").textContent = `${state.user.name} • ${staffRankLabel(rk)}`;
-        $("adminHomeName").textContent = state.user.name;
-        $("adminRankBadgeText").textContent = staffRankLabel(rk);
-        $("adminRankChip").textContent = staffRankLabel(rk);
+        $("adminHomeName").textContent = state.user.name; $("adminRankBadgeText").textContent = staffRankLabel(rk); $("adminRankChip").textContent = staffRankLabel(rk);
         ["home", "courses", "quiz", "grades", "announcements", "accounts", "settings"].forEach((s) => $("admin-" + s).classList.toggle("hidden", state.adminSection !== s || !allowed.includes(s)));
         $("adminVerificationSection").classList.toggle("hidden", state.adminSection !== "verification" || !allowed.includes("verification"));
         $("adminAuditLogSection").classList.toggle("hidden", state.adminSection !== "auditlog" || !allowed.includes("auditlog"));
-        document.querySelectorAll(".nav-btn").forEach((b) => {
-          const v = b.dataset.view === "profile" ? "accounts" : b.dataset.view;
-          b.classList.toggle("hidden", !allowed.includes(v));
-          b.classList.toggle("active", state.adminSection === v);
-        });
+        document.querySelectorAll(".nav-btn").forEach((b) => { const v = b.dataset.view === "profile" ? "accounts" : b.dataset.view; b.classList.toggle("hidden", !allowed.includes(v)); b.classList.toggle("active", state.adminSection === v); });
         $("navFifthLabel").textContent = t().accountsTabTitle.replace("👥 ", "");
         renderAdminProfiles(); renderAdminAccountsYear(); renderAudit();
       } else {
-        $("pillName").textContent = state.user.nameAr;
-        $("homeName").textContent = state.user.nameAr;
-        $("homeYearLabel").textContent = yearLabel(state.year);
-        $("profileNameAr").textContent = state.user.nameAr;
-        $("profileNameFr").textContent = state.user.nameFr || "";
-        $("profileMetaLine").textContent = `${state.selectedFiliere?.ar || ""} • ${yearLabel(state.year)}`;
+        $("pillName").textContent = state.user.nameAr; $("homeName").textContent = state.user.nameAr; $("homeYearLabel").textContent = yearLabel(state.year);
+        $("profileNameAr").textContent = state.user.nameAr; $("profileNameFr").textContent = state.user.nameFr || ""; $("profileMetaLine").textContent = `${state.selectedFiliere?.ar || ""} • ${yearLabel(state.year)}`;
         ["home", "courses", "quiz", "grades", "announcements", "profile", "settings", "favorites"].forEach((v) => $("view-" + v).classList.toggle("hidden", state.view !== v));
         document.querySelectorAll(".nav-btn").forEach((b) => { b.classList.remove("hidden"); b.classList.toggle("active", state.view === b.dataset.view); });
         $("navFifthLabel").textContent = t().profile;
       }
 
-      syncPrefsUI();
-      renderCourses();
-      renderQuiz();
-      renderGrades();
-      renderAnnouncements();
-      renderNotifs();
-      renderStats();
+      syncPrefsUI(); renderCourses(); renderQuiz(); renderGrades(); renderAnnouncements(); renderNotifs(); renderStats();
     }
 
     // Events
     $("authForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const nameAr = $("inpNameAr").value.trim(), nameFr = $("inpNameFr").value.trim(), code = $("inpCode").value.trim(), year = $("inpYear").value || "1ere";
-      const msg = $("authMsg");
+      const nameAr = $("inpNameAr").value.trim(), nameFr = $("inpNameFr").value.trim(), code = $("inpCode").value.trim(), year = $("inpYear").value || "1ere", msg = $("authMsg");
       if (state.role === "admin") {
-        const rk = state.staffRank, cfg = STAFF_RANKS[rk];
-        const staffMap = loadStaffAccounts();
+        const rk = state.staffRank, cfg = STAFF_RANKS[rk], staffMap = loadStaffAccounts();
         if (state.staffMode === "signup") {
-          staffMap[rk] = { name: nameAr || cfg.label, code };
-          saveStaffAccounts(staffMap);
-          state.user = { name: nameAr || cfg.label, role: "admin", staffRank: rk };
-          state.adminSection = getAllowedSections(rk)[0];
+          staffMap[rk] = { name: nameAr || cfg.label, code }; saveStaffAccounts(staffMap);
+          state.user = { name: nameAr || cfg.label, role: "admin", staffRank: rk }; state.adminSection = getAllowedSections(rk)[0];
           persistSession(); SoundFX.success(); appendAudit("تسجيل حساب رتبة", state.user.name); render(); return;
         }
         const saved = staffMap[rk];
-        const valid = cfg.codes.includes(code) || (saved && saved.code === code);
-        if (!valid) { msg.textContent = "الرمز غير صحيح لهذه الرتبة."; msg.className = "status show err"; return; }
-        state.user = { name: nameAr || saved?.name || cfg.label, role: "admin", staffRank: rk };
-        state.adminSection = getAllowedSections(rk)[0];
-        persistSession(); SoundFX.success(); appendAudit("دخول إداري", state.user.name);
-        await syncProfilesFromSupabase();
-        render(); return;
+        if (!cfg.codes.includes(code) && !(saved && saved.code === code)) { msg.textContent = "الرمز غير صحيح لهذه الرتبة."; msg.className = "status show err"; return; }
+        state.user = { name: nameAr || saved?.name || cfg.label, role: "admin", staffRank: rk }; state.adminSection = getAllowedSections(rk)[0];
+        persistSession(); SoundFX.success(); appendAudit("دخول إداري", state.user.name); await syncProfilesFromSupabase(); render(); return;
       }
-
       if (state.mode === "login") {
         let match = loadRequests().find((r) => norm(r.full_name_ar) === norm(nameAr));
-        if (sb && !match) {
-          try { const { data } = await sb.from("student_profiles").select("*").ilike("full_name_ar", nameAr).limit(1); if (data?.[0]) match = data[0]; } catch (_) {}
-        }
+        if (sb && !match) { try { const { data } = await sb.from("student_profiles").select("*").ilike("full_name_ar", nameAr).limit(1); if (data?.[0]) match = data[0]; } catch (_) {} }
         if (match && (match.verified || match.status === "accepted")) {
-          state.year = match.study_year || "1ere";
-          state.user = { nameAr: match.full_name_ar, nameFr: match.full_name_fr || "", year: state.year, role: "student" };
+          state.year = match.study_year || "1ere"; state.user = { nameAr: match.full_name_ar, nameFr: match.full_name_fr || "", year: state.year, role: "student" };
           persistSession(); SoundFX.success(); render(); return;
         }
-        state.pending = { nameAr, nameFr: match?.full_name_fr || "", year: match?.study_year || "1ere" };
-        persistSession(); render(); return;
+        state.pending = { nameAr, nameFr: match?.full_name_fr || "", year: match?.study_year || "1ere" }; persistSession(); render(); return;
       }
-
       const req = { id: `local-${Date.now()}`, full_name_ar: nameAr, full_name_fr: nameFr, study_year: year, filiere: state.selectedFiliere?.id, filiere_label: state.selectedFiliere?.ar, verified: false, status: "pending" };
       const rows = loadRequests(); rows.unshift(req); saveRequests(rows);
       if (sb) { try { await sb.from("student_profiles").insert([req]); } catch (_) {} }
       pushNotif("admin", "طلب تسجيل جديد", `${nameAr} • ${state.selectedFiliere?.ar || ""}`, req.id);
-      state.pending = { nameAr, nameFr, year };
-      persistSession(); render();
+      state.pending = { nameAr, nameFr, year }; persistSession(); render();
     });
 
-    $("btnEnrollBio").addEventListener("click", async () => {
-      try {
-        const rec = await enrollWebAuthn("student", state.user?.nameAr || "Student");
-        $("settingsMsg").textContent = `تم تفعيل البصمة بنجاح (${rec.label}) ✓`;
-        $("settingsMsg").className = "status show ok";
-        syncPrefsUI();
-      } catch (err) {
-        $("settingsMsg").textContent = err.message || "تعذر تفعيل البصمة.";
-        $("settingsMsg").className = "status show err";
-      }
-    });
-
-    $("btnReturningBio").addEventListener("click", async () => {
-      try {
-        const rec = await verifyWebAuthn("student");
-        state.user = { nameAr: rec.label, nameFr: "", year: state.year, role: "student" };
-        persistSession(); SoundFX.success(); render();
-      } catch (err) {
-        $("authMsg").textContent = err.message || "فشل التحقق بالبصمة.";
-        $("authMsg").className = "status show err";
-      }
-    });
-
-    $("btnAdminEnrollBio").addEventListener("click", async () => {
-      try {
-        const rec = await enrollWebAuthn("admin", state.user?.name || "Admin");
-        $("adminSettingsMsg").textContent = `تم تفعيل بصمة الإدارة (${rec.label}) ✓`;
-        $("adminSettingsMsg").className = "status show ok";
-        syncPrefsUI();
-      } catch (err) {
-        $("adminSettingsMsg").textContent = err.message || "تعذر تفعيل البصمة.";
-        $("adminSettingsMsg").className = "status show err";
-      }
-    });
-
-    $("btnReturningAdminBio").addEventListener("click", async () => {
-      try {
-        const rec = await verifyWebAuthn("admin");
-        const rk = rec.staffRank || state.staffRank || "director";
-        state.user = { name: rec.label, role: "admin", staffRank: rk };
-        state.adminSection = getAllowedSections(rk)[0];
-        persistSession(); SoundFX.success(); render();
-      } catch (err) {
-        $("authMsg").textContent = err.message || "فشل التحقق بالبصمة.";
-        $("authMsg").className = "status show err";
-      }
-    });
+    $("btnEnrollBio").addEventListener("click", async () => { try { const rec = await enrollWebAuthn("student", state.user?.nameAr || "Student"); $("settingsMsg").textContent = `تم تفعيل البصمة (${rec.label}) ✓`; $("settingsMsg").className = "status show ok"; syncPrefsUI(); } catch (err) { $("settingsMsg").textContent = err.message; $("settingsMsg").className = "status show err"; } });
+    $("btnReturningBio").addEventListener("click", async () => { try { const rec = await verifyWebAuthn("student"); state.user = { nameAr: rec.label, nameFr: "", year: state.year, role: "student" }; persistSession(); SoundFX.success(); render(); } catch (err) { $("authMsg").textContent = err.message; $("authMsg").className = "status show err"; } });
+    $("btnAdminEnrollBio").addEventListener("click", async () => { try { const rec = await enrollWebAuthn("admin", state.user?.name || "Admin"); $("adminSettingsMsg").textContent = `تم تفعيل بصمة الإدارة (${rec.label}) ✓`; $("adminSettingsMsg").className = "status show ok"; syncPrefsUI(); } catch (err) { $("adminSettingsMsg").textContent = err.message; $("adminSettingsMsg").className = "status show err"; } });
+    $("btnReturningAdminBio").addEventListener("click", async () => { try { const rec = await verifyWebAuthn("admin"); const rk = rec.staffRank || state.staffRank || "director"; state.user = { name: rec.label, role: "admin", staffRank: rk }; state.adminSection = getAllowedSections(rk)[0]; persistSession(); SoundFX.success(); render(); } catch (err) { $("authMsg").textContent = err.message; $("authMsg").className = "status show err"; } });
 
     $("adminAddCourseForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (!canAccessAdminSection("courses")) return;
+      e.preventDefault(); if (!canAccessAdminSection("courses")) return;
       const editId = $("inpCourseEditId").value;
-      const item = {
-        id: editId || `course-${Date.now()}`,
-        title: $("inpCourseTitle").value.trim(),
-        year: $("inpCourseYear").value,
-        type: $("inpCourseType").value,
-        duration: $("inpCourseDuration").value.trim(),
-        url: $("inpCourseUrl").value.trim(),
-        desc: $("inpCourseDesc").value.trim(),
-        createdAt: Date.now()
-      };
-      const list = readJSON(KEYS.courses, []).filter((x) => x.id !== editId);
-      list.push(item);
-      writeJSON(KEYS.courses, list);
-      delete state.deletedCourseIds[item.id];
-      writeJSON(KEYS.deletedCourses, state.deletedCourseIds);
+      const item = { id: editId || `course-${Date.now()}`, title: $("inpCourseTitle").value.trim(), year: $("inpCourseYear").value, type: $("inpCourseType").value, duration: $("inpCourseDuration").value.trim(), url: $("inpCourseUrl").value.trim(), desc: $("inpCourseDesc").value.trim(), createdAt: Date.now() };
+      const list = readJSON(KEYS.courses, []).filter((x) => x.id !== editId); list.push(item); writeJSON(KEYS.courses, list);
+      delete state.deletedCourseIds[item.id]; writeJSON(KEYS.deletedCourses, state.deletedCourseIds);
       appendAudit(editId ? "تعديل درس" : "إضافة درس", item.title);
-      $("inpCourseEditId").value = "";
-      $("adminAddCourseForm").reset();
-      $("addCourseModal").classList.add("hidden");
-      SoundFX.success(); renderCourses(); renderStats();
+      $("inpCourseEditId").value = ""; $("adminAddCourseForm").reset(); $("addCourseModal").classList.add("hidden"); SoundFX.success(); renderCourses(); renderStats();
     });
 
     $("adminAddQuizForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (!canAccessAdminSection("quiz")) return;
-      const type = $("inpQuizType").value, year = $("inpQuizYear").value;
-      const list = readJSON(KEYS.quiz, []);
-      if (type === "mcq") {
-        list.push({ id: `q-${Date.now()}`, type, year, question: $("inpMcqQuestion").value.trim(), options: [0,1,2,3].map((i) => $(`inpMcqOpt${i}`).value.trim()), correct: Number($("inpMcqCorrect").value), explain: $("inpMcqExplain").value.trim() });
-      } else {
-        list.push({ id: `fc-${Date.now()}`, type: "flashcard", year, part: $("inpFcPart").value.trim(), hint: $("inpFcHint").value.trim(), options: $("inpFcOptions").value.split(",").map((s) => s.trim()).filter(Boolean) });
-      }
-      writeJSON(KEYS.quiz, list);
-      $("adminAddQuizForm").reset();
-      $("addQuizModal").classList.add("hidden");
-      SoundFX.success(); renderQuiz();
+      e.preventDefault(); if (!canAccessAdminSection("quiz")) return;
+      const type = $("inpQuizType").value, year = $("inpQuizYear").value, list = readJSON(KEYS.quiz, []);
+      if (type === "mcq") list.push({ id: `q-${Date.now()}`, type, year, question: $("inpMcqQuestion").value.trim(), options: [0,1,2,3].map((i) => $(`inpMcqOpt${i}`).value.trim()), correct: Number($("inpMcqCorrect").value), explain: $("inpMcqExplain").value.trim() });
+      else list.push({ id: `fc-${Date.now()}`, type: "flashcard", year, part: $("inpFcPart").value.trim(), hint: $("inpFcHint").value.trim(), options: $("inpFcOptions").value.split(",").map((s) => s.trim()).filter(Boolean) });
+      writeJSON(KEYS.quiz, list); $("adminAddQuizForm").reset(); $("addQuizModal").classList.add("hidden"); SoundFX.success(); renderQuiz();
     });
 
     $("adminAnnouncementForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (!canAccessAdminSection("announcements")) return;
+      e.preventDefault(); if (!canAccessAdminSection("announcements")) return;
       const ann = { id: `ann-${Date.now()}`, title: $("inpAnnTitle").value.trim(), year: $("inpAnnYear").value, priority: $("inpAnnPriority").value, body: $("inpAnnBody").value.trim(), author: state.user?.name || "الإدارة", dateStr: new Date().toLocaleString([], { dateStyle: "short", timeStyle: "short" }) };
       const list = loadAnnouncements(); list.unshift(ann); saveAnnouncements(list);
       pushNotif("student", ann.priority === "urgent" ? "إعلان عاجل ⚠️" : "إعلان جديد 📢", ann.title);
-      appendAudit("نشر إعلان", ann.title);
-      $("adminAnnouncementForm").reset();
-      renderAnnouncements(); renderStats();
+      appendAudit("نشر إعلان", ann.title); $("adminAnnouncementForm").reset(); renderAnnouncements(); renderStats();
     });
 
     $("editStudentProfileForm").addEventListener("submit", async (e) => {
@@ -1764,37 +1549,13 @@
       const rows = loadRequests().map((r) => String(r.id) === String(id) ? { ...r, full_name_ar: $("editNameAr").value.trim(), full_name_fr: $("editNameFr").value.trim(), study_year: $("editYear").value, category: $("editCategory").value, status, verified } : r);
       saveRequests(rows);
       if (sb) { try { await sb.from("student_profiles").update({ full_name_ar: $("editNameAr").value.trim(), full_name_fr: $("editNameFr").value.trim(), study_year: $("editYear").value, category: $("editCategory").value, status, verified }).eq("id", id); } catch (_) {} }
-      $("studentProfileModal").classList.add("hidden");
-      await syncProfilesFromSupabase();
+      $("studentProfileModal").classList.add("hidden"); await syncProfilesFromSupabase();
     });
 
-    $("addGradeForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (!canAccessAdminSection("grades")) return;
-      const name = $("editNameAr").value.trim(), map = loadGradesMap(), k = norm(name);
-      map[k] = map[k] || [];
-      map[k].push({ subject: $("inpGradeSubject").value.trim(), score: Number($("inpGradeScore").value) });
-      saveGradesMap(map);
-      $("inpGradeSubject").value = ""; $("inpGradeScore").value = "";
-      renderModalGrades(name); renderGrades();
-    });
+    $("addGradeForm").addEventListener("submit", (e) => { e.preventDefault(); if (!canAccessAdminSection("grades")) return; const name = $("editNameAr").value.trim(), map = loadGradesMap(), k = norm(name); map[k] = map[k] || []; map[k].push({ subject: $("inpGradeSubject").value.trim(), score: Number($("inpGradeScore").value) }); saveGradesMap(map); $("inpGradeSubject").value = ""; $("inpGradeScore").value = ""; renderModalGrades(name); renderGrades(); });
+    $("quickGradeForm").addEventListener("submit", (e) => { e.preventDefault(); if (!canAccessAdminSection("grades")) return; const name = $("inpQuickGradeStudent").value.trim(), map = loadGradesMap(), k = norm(name); map[k] = map[k] || []; map[k].push({ subject: $("inpQuickGradeSubject").value.trim(), score: Number($("inpQuickGradeScore").value) }); saveGradesMap(map); $("quickGradeModal").classList.add("hidden"); renderGrades(); });
 
-    $("quickGradeForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (!canAccessAdminSection("grades")) return;
-      const name = $("inpQuickGradeStudent").value.trim(), map = loadGradesMap(), k = norm(name);
-      map[k] = map[k] || [];
-      map[k].push({ subject: $("inpQuickGradeSubject").value.trim(), score: Number($("inpQuickGradeScore").value) });
-      saveGradesMap(map);
-      $("quickGradeModal").classList.add("hidden");
-      renderGrades();
-    });
-
-    // Prefs & Avatar
-    $("inpAvatarFile").addEventListener("change", (e) => {
-      const f = e.target.files?.[0]; if (!f) return;
-      const r = new FileReader(); r.onload = () => { state.avatar = String(r.result); try { localStorage.setItem(KEYS.avatar, state.avatar); } catch (_) {} syncPrefsUI(); }; r.readAsDataURL(f);
-    });
+    $("inpAvatarFile").addEventListener("change", (e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { state.avatar = String(r.result); try { localStorage.setItem(KEYS.avatar, state.avatar); } catch (_) {} syncPrefsUI(); }; r.readAsDataURL(f); });
     $("btnRemoveAvatar").addEventListener("click", () => { state.avatar = ""; localStorage.removeItem(KEYS.avatar); syncPrefsUI(); });
     ["inpSoundVolume", "inpAdminSoundVolume"].forEach((id) => $(id).addEventListener("input", (e) => { state.prefs.soundVolume = Number(e.target.value); writeJSON(KEYS.prefs, state.prefs); syncPrefsUI(); }));
     ["btnTestSound", "btnAdminTestSound"].forEach((id) => $(id).addEventListener("click", () => SoundFX.success()));
@@ -1803,7 +1564,18 @@
     ["selVideoQuality", "selAdminVideoQuality"].forEach((id) => $(id).addEventListener("change", (e) => { state.prefs.videoQuality = e.target.value; writeJSON(KEYS.prefs, state.prefs); }));
     ["btnClearLocalCache", "btnAdminClearLocalCache"].forEach((id) => $(id).addEventListener("click", () => { state.deletedCourseIds = {}; writeJSON(KEYS.deletedCourses, {}); renderCourses(); alert("تم تفريغ الكاش المؤقت ✓"); }));
 
-    // Navigation & Modals
+    // خروج يرجع إلى التسجيل (auth) مع إبقاء زر تغيير الشعبة
+    function handleLogoutToAuth() {
+      state.user = null;
+      state.pending = null;
+      state.step = "auth";
+      closeNotifPopover();
+      persistSession();
+      render();
+    }
+    $("btnLogout").addEventListener("click", handleLogoutToAuth);
+    $("btnPendingLogout").addEventListener("click", handleLogoutToAuth);
+
     $("btnChangeFiliere").addEventListener("click", () => { state.step = "filieres"; persistSession(); render(); });
     $("roleStudent").addEventListener("click", () => { state.role = "student"; syncAuthUI(); });
     $("roleAdmin").addEventListener("click", () => { state.role = "admin"; syncAuthUI(); });
@@ -1814,24 +1586,15 @@
     document.querySelectorAll("[data-staff-rank]").forEach((b) => b.addEventListener("click", () => { state.staffRank = b.dataset.staffRank; syncAuthUI(); }));
     document.querySelectorAll("[data-course-year]").forEach((b) => b.addEventListener("click", () => { document.querySelectorAll("[data-course-year]").forEach((x) => x.classList.remove("active")); b.classList.add("active"); state.courseFilterYear = b.dataset.courseYear; renderCourses(); }));
     document.querySelectorAll("[data-year-filter]").forEach((b) => b.addEventListener("click", () => { document.querySelectorAll("[data-year-filter]").forEach((x) => x.classList.remove("active")); b.classList.add("active"); state.adminAccountsYear = b.dataset.yearFilter; renderAdminAccountsYear(); }));
-    document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => {
-      SoundFX.tap();
-      const v = b.dataset.view;
-      if (isAdminSession()) state.adminSection = v === "profile" ? "accounts" : v;
-      else state.view = v;
-      persistSession(); render();
-    }));
+    document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => { SoundFX.tap(); const v = b.dataset.view; if (isAdminSession()) state.adminSection = v === "profile" ? "accounts" : v; else state.view = v; persistSession(); render(); }));
 
-    $("btnLogout").addEventListener("click", () => { state.user = null; state.pending = null; state.step = "filieres"; persistSession(); render(); });
-    $("btnPendingLogout").addEventListener("click", () => { state.user = null; state.pending = null; state.step = "filieres"; persistSession(); render(); });
     $("btnRecheck").addEventListener("click", async () => { await syncProfilesFromSupabase(); const m = loadRequests().find((r) => norm(r.full_name_ar) === norm(state.pending?.nameAr)); if (m?.verified) { state.user = { nameAr: m.full_name_ar, nameFr: m.full_name_fr || "", year: m.study_year || "1ere", role: "student" }; state.pending = null; persistSession(); render(); } });
     $("btnTheme").addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
-    $("btnMenu").addEventListener("click", () => { $("drawerBackdrop").classList.remove("hidden"); $("sideDrawer").classList.add("open"); });
+    $("btnMenu").addEventListener("click", () => { closeNotifPopover(); $("drawerBackdrop").classList.remove("hidden"); $("sideDrawer").classList.add("open"); });
     $("btnCloseDrawer").addEventListener("click", () => { $("sideDrawer").classList.remove("open"); $("drawerBackdrop").classList.add("hidden"); });
     $("drawerBackdrop").addEventListener("click", () => { $("sideDrawer").classList.remove("open"); $("drawerBackdrop").classList.add("hidden"); });
     document.querySelectorAll("[data-drawer-action]").forEach((btn) => btn.addEventListener("click", () => {
-      const act = btn.dataset.drawerAction;
-      $("sideDrawer").classList.remove("open"); $("drawerBackdrop").classList.add("hidden");
+      const act = btn.dataset.drawerAction; $("sideDrawer").classList.remove("open"); $("drawerBackdrop").classList.add("hidden");
       if (act === "lang") $("langModal").classList.remove("hidden");
       else if (act === "cmd") { $("cmdModal").classList.remove("hidden"); $("cmdInput").focus(); }
       else if (act === "contact") { $("contactHubList").innerHTML = `<a class="hub-card" href="mailto:contact@agodent.ma"><span>✉️ contact@agodent.ma</span><span>›</span></a>`; $("contactModal").classList.remove("hidden"); }
@@ -1841,7 +1604,23 @@
     }));
 
     document.querySelectorAll("[data-select-lang]").forEach((b) => b.addEventListener("click", () => { applyLang(b.dataset.selectLang); $("langModal").classList.add("hidden"); render(); }));
-    $("btnNotifications").addEventListener("click", () => { renderNotifs(); $("notifPopover").classList.toggle("hidden"); });
+
+    // إشعارات: فتح/إغلاق بالجرس + زر X + نقرة خارج الطابلو
+    $("btnNotifications").addEventListener("click", (e) => {
+      e.stopPropagation();
+      const pop = $("notifPopover");
+      const willOpen = pop.classList.contains("hidden");
+      if (willOpen) renderNotifs();
+      pop.classList.toggle("hidden", !willOpen);
+    });
+    $("btnCloseNotifPopover").addEventListener("click", (e) => { e.stopPropagation(); closeNotifPopover(); });
+    $("notifPopover").addEventListener("click", (e) => e.stopPropagation());
+    document.addEventListener("click", (e) => {
+      const pop = $("notifPopover"), bell = $("btnNotifications");
+      if (!pop || pop.classList.contains("hidden")) return;
+      if (!pop.contains(e.target) && !bell?.contains(e.target)) closeNotifPopover();
+    });
+
     $("btnMarkAllNotifsRead").addEventListener("click", () => { const k = isAdminSession() ? KEYS.adminNotifs : KEYS.studentNotifs; writeJSON(k, readJSON(k, []).map((x) => ({ ...x, read: true }))); renderNotifs(); });
     $("btnClearAllNotifs").addEventListener("click", () => { writeJSON(isAdminSession() ? KEYS.adminNotifs : KEYS.studentNotifs, []); renderNotifs(); });
     $("btnMarkAnnouncementsRead").addEventListener("click", () => { saveReadAnn(loadAnnouncements().map((a) => String(a.id))); renderAnnouncements(); });
@@ -1862,7 +1641,6 @@
       $(id)?.addEventListener("click", () => $(id).closest(".modal-backdrop, .cmd-modal")?.classList.add("hidden"));
     });
 
-    // Swipe navigation
     let touchStartX = 0, touchStartY = 0;
     $("swipeStage").addEventListener("touchstart", (e) => { if (!state.prefs.swipeEnabled || !isLoggedIn()) return; touchStartX = e.touches[0].clientX; touchStartY = e.touches[0].clientY; }, { passive: true });
     $("swipeStage").addEventListener("touchend", (e) => {
@@ -1870,22 +1648,17 @@
       const dx = e.changedTouches[0].clientX - touchStartX, dy = e.changedTouches[0].clientY - touchStartY;
       if (Math.abs(dx) < 75 || Math.abs(dy) > 65) return;
       const tabs = isAdminSession() ? getAllowedSections() : ["home", "courses", "quiz", "grades", "announcements", "profile"];
-      const cur = isAdminSession() ? state.adminSection : state.view;
-      const idx = tabs.indexOf(cur);
-      const next = dx < 0 ? tabs[idx + 1] : tabs[idx - 1];
+      const cur = isAdminSession() ? state.adminSection : state.view, idx = tabs.indexOf(cur), next = dx < 0 ? tabs[idx + 1] : tabs[idx - 1];
       if (!next) return;
-      SoundFX.swipe(dx);
-      if (isAdminSession()) state.adminSection = next; else state.view = next;
-      persistSession(); render();
+      SoundFX.swipe(dx); if (isAdminSession()) state.adminSection = next; else state.view = next; persistSession(); render();
     }, { passive: true });
 
-    // Ctrl+K Command Palette
     document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeNotifPopover();
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k" && isLoggedIn()) { e.preventDefault(); $("cmdModal").classList.remove("hidden"); $("cmdInput").focus(); }
     });
     $("cmdInput").addEventListener("input", (e) => {
-      const q = norm(e.target.value);
-      const items = getAllCourses().filter((c) => norm(c.title).includes(q));
+      const q = norm(e.target.value), items = getAllCourses().filter((c) => norm(c.title).includes(q));
       $("cmdResults").innerHTML = items.map((c) => `<button class="drawer-item" type="button" onclick="openCoursePreview('${c.id}');$('cmdModal').classList.add('hidden');"><span>${c.title}</span><span class="badge">${c.type}</span></button>`).join("");
     });
 
@@ -1907,11 +1680,7 @@
       applyLang(localStorage.getItem("agodent_lang") || "ar");
       render();
       syncProfilesFromSupabase();
-      if (sb) {
-        try {
-          state.realtimeSub = sb.channel("agodent_live").on("postgres_changes", { event: "*", schema: "public", table: "student_profiles" }, () => syncProfilesFromSupabase()).subscribe();
-        } catch (_) {}
-      }
+      if (sb) { try { state.realtimeSub = sb.channel("agodent_live").on("postgres_changes", { event: "*", schema: "public", table: "student_profiles" }, () => syncProfilesFromSupabase()).subscribe(); } catch (_) {} }
       setTimeout(() => $("entrySplash")?.classList.add("done"), 1400);
     })();
   </script>
