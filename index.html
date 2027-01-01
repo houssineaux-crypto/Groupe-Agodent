@@ -72,8 +72,9 @@
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; transition: background-color 0.18s ease-out, color 0.18s ease-out, border-color 0.18s ease-out; }
     body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 98px; position: relative; }
 
-    #entrySplash { position: fixed; inset: 0; z-index: 999; display: grid; place-items: center; background: radial-gradient(circle at 50% 35%, #163b7a, #071b42 65%, #040c1d); color: #fff; transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease; }
+    #entrySplash { position: fixed; inset: 0; z-index: 999; display: grid; place-items: center; background: radial-gradient(circle at 50% 35%, #163b7a, #071b42 65%, #040c1d); color: #fff; cursor: pointer; transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease; }
     #entrySplash.done { opacity: 0; transform: scale(1.04); visibility: hidden; pointer-events: none; }
+    #entrySplash.hidden-hard { display: none !important; }
     .splash-wrap { text-align: center; padding: 24px; animation: splashPop 0.75s var(--ease-fast) both; }
     .splash-logo-frame { width: 116px; height: 116px; margin: 0 auto 16px; border-radius: 30px; padding: 4px; background: linear-gradient(135deg, #38bdf8, var(--red), #1d4ed8); box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45); animation: logoAura 2.4s ease-in-out infinite; overflow: hidden; }
     .splash-logo-inner { width: 100%; height: 100%; border-radius: 26px; background: #fff; display: grid; place-items: center; overflow: hidden; position: relative; color: var(--navy); font-weight: 900; font-size: 28px; }
@@ -81,7 +82,7 @@
     .splash-title { font-size: 22px; font-weight: 900; letter-spacing: 1px; }
     .splash-sub { font-size: 12.5px; opacity: 0.88; margin-top: 4px; }
     .splash-bar { width: 190px; height: 4px; margin: 16px auto 0; border-radius: 999px; background: rgba(255,255,255,0.18); overflow: hidden; }
-    .splash-bar > span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #38bdf8, #ff758f); animation: splashLoad 1.45s ease forwards; }
+    .splash-bar > span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #38bdf8, #ff758f); animation: splashLoad 1.1s ease forwards; }
     @keyframes splashPop { from { opacity: 0; transform: translateY(14px) scale(0.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
     @keyframes splashLoad { from { width: 0; } to { width: 100%; } }
 
@@ -288,7 +289,7 @@
   </style>
 </head>
 <body>
-  <div id="entrySplash" aria-hidden="true">
+  <div id="entrySplash" aria-hidden="true" onclick="window.dismissSplash && window.dismissSplash(true)">
     <div class="splash-wrap">
       <div class="splash-logo-frame">
         <div class="splash-logo-inner">
@@ -961,6 +962,26 @@
 
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     const safeJsonParse = (raw, fallback) => { try { const v = JSON.parse(raw); return v ?? fallback; } catch (_) { return fallback; } };
+
+    let splashDismissed = false;
+    function dismissSplash(immediate = false) {
+      if (splashDismissed && !immediate) return;
+      splashDismissed = true;
+      const sp = document.getElementById("entrySplash");
+      if (!sp) return;
+      sp.classList.add("done");
+      sp.style.pointerEvents = "none";
+      if (immediate) {
+        sp.classList.add("hidden-hard");
+      } else {
+        setTimeout(() => sp.classList.add("hidden-hard"), 380);
+      }
+    }
+    window.dismissSplash = dismissSplash;
+
+    // Fail-safe: لا يمكن لشاشة البداية أن تبقى معلقة أكثر من 2.2 ثانية
+    setTimeout(() => dismissSplash(false), 2200);
+    window.addEventListener("load", () => setTimeout(() => dismissSplash(false), 600), { once: true });
 
     let sb = null;
     try { if (window.supabase?.createClient) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch (_) {}
@@ -2201,7 +2222,6 @@
       window.addEventListener("resize", resetVisual);
     })();
 
-    // Quick Search (Ctrl+K)
     function renderCmdResults(query = "") {
       const q = norm(query);
       const items = [
@@ -2380,161 +2400,142 @@
       if (state.role === "admin") {
         const rk = state.staffRank || "director", rkCfg = STAFF_RANKS[rk] || STAFF_RANKS.director, staffMap = loadStaffAccounts();
         if (state.staffMode === "signup") {
-          if (code.length < 4) return setMsg($("authMsg"), "الرمز خاصو يكون 4 أحرف أو أرقام على الأقل.", "warn");
-          staffMap[rk] = { name: nameAr || rkCfg.label, code, staffRank: rk, updatedAt: new Date().toISOString() }; saveStaffAccounts(staffMap);
-          const adminAcc = { name: nameAr || rkCfg.label, role: "admin", staffRank: rk }; state.adminAccount = adminAcc;
-          try { localStorage.setItem(KEYS.adminAcc, JSON.stringify(adminAcc)); } catch (_) {}
-          state.user = adminAcc; state.adminSection = getDefaultAdminSection(rk); state.pending = null; persistSession();
-          SoundFX.success(); appendAuditLog("logAdminLogin", state.user.name); render(); await loadAdminRequests(true); triggerEntryAlertForCurrentUser(); return;
+          if (!nameAr || code.length < 4) return setMsg($("authMsg"), "أدخل الاسم والرمز (4 أحرف على الأقل).", "warn");
+          staffMap[rk] = { name: nameAr, code, staffRank: rk, createdAt: new Date().toISOString() }; saveStaffAccounts(staffMap);
+          state.adminAccount = { name: nameAr, staffRank: rk }; try { localStorage.setItem(KEYS.adminAcc, JSON.stringify(state.adminAccount)); } catch (_) {}
+          state.user = { name: nameAr, role: "admin", staffRank: rk }; state.adminSection = getDefaultAdminSection(rk); state.pending = null;
+          persistSession(); SoundFX.success(); appendAuditLog("logAdminLogin", nameAr); render(); await loadAdminRequests(true); triggerEntryAlertForCurrentUser(); return;
         }
-        const registered = staffMap[rk], isValid = (registered && registered.code === code) || rkCfg.codes.includes(code);
-        if (!isValid) return setMsg($("authMsg"), "الرمز غير صحيح لرتبة " + rkCfg.label, "err");
-        const adminAcc = { name: nameAr || registered?.name || rkCfg.label, role: "admin", staffRank: rk }; state.adminAccount = adminAcc;
-        try { localStorage.setItem(KEYS.adminAcc, JSON.stringify(adminAcc)); } catch (_) {}
-        state.user = adminAcc; state.adminSection = getDefaultAdminSection(rk); state.pending = null; persistSession();
-        SoundFX.success(); appendAuditLog("logAdminLogin", state.user.name); render(); await loadAdminRequests(true); triggerEntryAlertForCurrentUser(); return;
+        const savedStaff = staffMap[rk], validSavedCode = savedStaff && code === savedStaff.code, validDefaultCode = rkCfg.codes.includes(code);
+        if (!validSavedCode && !validDefaultCode) return setMsg($("authMsg"), `الرمز غير صحيح لرتبة ${rkCfg.label}.`, "err");
+        const adminName = nameAr || savedStaff?.name || rkCfg.label;
+        state.adminAccount = { name: adminName, staffRank: rk }; try { localStorage.setItem(KEYS.adminAcc, JSON.stringify(state.adminAccount)); } catch (_) {}
+        state.user = { name: adminName, role: "admin", staffRank: rk }; state.adminSection = getDefaultAdminSection(rk); state.pending = null;
+        persistSession(); SoundFX.success(); appendAuditLog("logAdminLogin", adminName); render(); await loadAdminRequests(true); triggerEntryAlertForCurrentUser(); return;
       }
+
       if (state.mode === "signup") {
-        if (!nameAr || !nameFr) return setMsg($("authMsg"), "يرجى إدخال الاسم بالعربية والفرنسية.", "warn");
-        const acc = { nameAr, nameFr, code, year, category: "عادي", verified: false }; state.account = acc;
+        const acc = { nameAr, nameFr, code, year, category: "عادي", verified: false };
+        state.account = acc; state.year = year; state.category = "عادي"; state.pending = acc; state.user = null;
         try { localStorage.setItem(KEYS.account, JSON.stringify(acc)); } catch (_) {}
-        await notifyAdminRequest(acc); state.pending = acc; state.user = null; persistSession(); render(); return;
+        await notifyAdminRequest(acc); persistSession(); SoundFX.success(); render();
+        return;
       }
-      const localFound = loadLocalRequests().find((x) => norm(x.full_name_ar) === norm(nameAr));
-      if (localFound && (localFound.verified || localFound.status === "accepted")) {
-        const acc = { nameAr: localFound.full_name_ar || nameAr, nameFr: localFound.full_name_fr || state.account?.nameFr || "", code, year: localFound.study_year || "1ere", category: localFound.student_category || "عادي", verified: true };
-        state.account = acc; try { localStorage.setItem(KEYS.account, JSON.stringify(acc)); } catch (_) {}
-        state.user = { ...acc, role: "student" }; state.pending = null; state.year = acc.year; state.category = acc.category; persistSession();
-        SoundFX.success(); render(); triggerEntryAlertForCurrentUser(); return;
-      }
-      if (sb) {
-        try {
-          const { data } = await sb.from("profiles").select("*").ilike("full_name_ar", nameAr).maybeSingle();
-          if (data && (data.verified || data.status === "accepted")) {
-            const acc = { nameAr: data.full_name_ar || nameAr, nameFr: data.full_name_fr || "", code, year: data.study_year || "1ere", category: data.student_category || "عادي", verified: true };
-            state.account = acc; try { localStorage.setItem(KEYS.account, JSON.stringify(acc)); } catch (_) {}
-            state.user = { ...acc, role: "student" }; state.pending = null; state.year = acc.year; state.category = acc.category; persistSession();
-            SoundFX.success(); render(); triggerEntryAlertForCurrentUser(); return;
-          }
-        } catch (_) {}
-      }
-      setMsg($("authMsg"), "الحساب غير موجود أو لم يتم قبوله بعد من الإدارة.", "warn");
+
+      const localList = loadLocalRequests(), found = localList.find((x) => norm(x.full_name_ar) === norm(nameAr));
+      if (!found) return setMsg($("authMsg"), "هذا الحساب غير موجود — أنشئ حساباً جديداً أولاً.", "warn");
+      if (found.code && code && found.code !== code) return setMsg($("authMsg"), "الرمز غير صحيح.", "err");
+      const acc = { nameAr: found.full_name_ar || nameAr, nameFr: found.full_name_fr || "", code: found.code || code, year: found.study_year || "1ere", category: found.student_category || "عادي", verified: Boolean(found.verified) };
+      state.account = acc; try { localStorage.setItem(KEYS.account, JSON.stringify(acc)); } catch (_) {}
+      if (!acc.verified) { state.pending = acc; state.user = null; persistSession(); return render(); }
+      state.user = { ...acc, role: "student" }; state.pending = null; state.year = acc.year; state.category = acc.category;
+      persistSession(); SoundFX.success(); render(); triggerEntryAlertForCurrentUser();
     });
 
+    function logoutNow() {
+      if (isAdminSession()) appendAuditLog("logAdminLogout", state.user?.name || "Admin");
+      state.user = null; state.pending = null; state.view = "home"; state.step = "auth";
+      $("notifPopover").classList.add("hidden"); $("liveToast").classList.add("hidden");
+      try { localStorage.removeItem(KEYS.session); } catch (_) {}
+      render();
+    }
+
+    $("btnLogout").addEventListener("click", logoutNow);
+    $("btnPendingLogout").addEventListener("click", logoutNow);
+    $("btnRecheck").addEventListener("click", async () => {
+      const nameAr = state.pending?.nameAr || state.account?.nameAr || "", localFound = loadLocalRequests().find((x) => norm(x.full_name_ar) === norm(nameAr));
+      if (localFound && (localFound.verified || localFound.status === "accepted")) {
+        const acc = { nameAr: localFound.full_name_ar || nameAr, nameFr: localFound.full_name_fr || state.pending?.nameFr || "", code: localFound.code || "", year: localFound.study_year || "1ere", category: localFound.student_category || "عادي", verified: true };
+        state.account = acc; state.user = { ...acc, role: "student" }; state.pending = null; state.year = acc.year; state.category = acc.category;
+        try { localStorage.setItem(KEYS.account, JSON.stringify(acc)); } catch (_) {}
+        persistSession(); SoundFX.success(); render(); triggerEntryAlertForCurrentUser(); return;
+      }
+      setMsg($("pendingMsg"), `${t().statusPending} — لا يزال بانتظار قبول الإدارة.`, "warn");
+    });
+
+    $("btnEnrollBio").addEventListener("click", () => enrollPasskey(state.user?.nameFr || state.user?.nameAr || "Student", "student").then((mode) => { SoundFX.success(); setMsg($("settingsMsg"), mode === "passkey" ? "تم تفعيل البصمة ✓" : "تم حفظ البصمة المحلية ✓", "ok"); }).catch(() => setMsg($("settingsMsg"), "تم إلغاء البصمة", "warn")));
+    $("btnReturningBio").addEventListener("click", () => loginWithPasskey("student"));
+    $("btnReturningAdminBio").addEventListener("click", () => loginWithPasskey("admin"));
+    $("btnSwitchNewAccount").addEventListener("click", () => { state.mode = "signup"; $("inpNameAr").value = ""; $("inpNameFr").value = ""; $("inpCode").value = ""; $("authMsg").className = "status"; syncAuthUI(); });
     $("roleStudent").addEventListener("click", () => { state.role = "student"; $("authMsg").className = "status"; syncAuthUI(); });
     $("roleAdmin").addEventListener("click", () => { state.role = "admin"; $("authMsg").className = "status"; syncAuthUI(); });
     $("tabSignup").addEventListener("click", () => { state.mode = "signup"; $("authMsg").className = "status"; syncAuthUI(); });
     $("tabLogin").addEventListener("click", () => { state.mode = "login"; $("authMsg").className = "status"; syncAuthUI(); });
-    $("btnReturningBio").addEventListener("click", () => loginWithPasskey("student"));
-    $("btnReturningAdminBio").addEventListener("click", () => loginWithPasskey("admin"));
-    $("btnSwitchNewAccount").addEventListener("click", () => {
-      state.account = null; state.passkeyId = ""; state.user = null; state.pending = null; state.mode = "signup";
-      try { localStorage.removeItem(KEYS.account); localStorage.removeItem(KEYS.studentPasskey); } catch (_) {}
-      persistSession(); $("authMsg").className = "status"; syncAuthUI(); render();
-    });
-    $("btnEnrollBio").addEventListener("click", () => enrollPasskey(state.user?.nameFr || state.user?.nameAr || "Student", "student").then((mode) => { SoundFX.success(); setMsg($("settingsMsg"), mode === "passkey" ? "تم تفعيل البصمة ✓" : "تم حفظ البصمة المحلية ✓", "ok"); }).catch(() => setMsg($("settingsMsg"), "تم إلغاء البصمة", "warn")));
-    $("btnRecheck").addEventListener("click", async () => {
-      const nameAr = state.pending?.nameAr || state.account?.nameAr || "", localFound = loadLocalRequests().find((x) => norm(x.full_name_ar) === norm(nameAr));
-      if (localFound && (localFound.verified || localFound.status === "accepted")) {
-        const acc = { ...(state.pending || state.account), verified: true, year: localFound.study_year || "1ere" };
-        state.account = acc; try { localStorage.setItem(KEYS.account, JSON.stringify(acc)); } catch (_) {}
-        state.user = { ...acc, role: "student" }; state.pending = null; state.year = acc.year; persistSession(); SoundFX.success(); render(); return;
-      }
-      setMsg($("pendingMsg"), t().statusPending, "warn");
-    });
-
-    function logoutNow() {
-      revokeBlobUrls();
-      if (state.user?.role === "admin") appendAuditLog("logAdminLogout", state.user.name || "Admin");
-      if (state.pollTimer) { clearInterval(state.pollTimer); state.pollTimer = null; }
-      state.user = null; state.pending = null; state.step = "auth"; $("notifPopover").classList.add("hidden");
-      persistSession(); render();
-    }
-    $("btnLogout").addEventListener("click", logoutNow);
-    $("btnPendingLogout").addEventListener("click", logoutNow);
-
-    document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => {
-      const v = b.dataset.view;
-      if (isAdminSession()) { if (!canAccessAdminSection(v)) return; state.adminSection = v; } else state.view = v;
-      persistSession(); render();
-    }));
-    document.querySelectorAll("[data-course-year]").forEach((b) => b.addEventListener("click", () => {
-      state.courseFilterYear = b.dataset.courseYear;
-      document.querySelectorAll("[data-course-year]").forEach((x) => x.classList.toggle("active", x === b));
-      renderCoursesViews();
-    }));
-    document.querySelectorAll("[data-year-filter]").forEach((b) => b.addEventListener("click", () => { if (!canAccessAdminSection("accounts")) return; state.adminAccountsYear = b.dataset.yearFilter; renderAdminAccountsByYear(); }));
-    $("btnRefreshProfiles").addEventListener("click", () => { if (!canAccessAdminSection("verification")) return; loadAdminRequests(false); });
+    $("btnTheme").addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
     $("btnMenu").addEventListener("click", openDrawer);
     $("btnCloseDrawer").addEventListener("click", closeDrawer);
     $("drawerBackdrop").addEventListener("click", closeDrawer);
 
-    document.querySelectorAll("[data-drawer-action]").forEach((btn) => btn.addEventListener("click", () => {
+    document.querySelectorAll(".drawer-item[data-drawer-action]").forEach((btn) => btn.addEventListener("click", () => {
       const act = btn.dataset.drawerAction; closeDrawer();
-      if (act === "settings") return openSettingsTab();
-      if (act === "lang") return openModal($("langModal"));
-      if (act === "contact") { renderHubModals(); return openModal($("contactModal")); }
-      if (act === "accounts") { renderHubModals(); return openModal($("accountsModal")); }
-      if (!isLoggedIn()) return;
-      if (act === "favorites") { state.view = "favorites"; persistSession(); render(); }
-      if (act === "cmd") { $("cmdInput").value = ""; renderCmdResults(""); openModal($("cmdModal")); $("cmdInput").focus(); }
-      if (act === "verification" && canAccessAdminSection("verification")) { state.adminSection = "verification"; persistSession(); render(); loadAdminRequests(false); }
-      if (act === "auditlog" && canAccessAdminSection("auditlog")) { state.adminSection = "auditlog"; persistSession(); render(); }
+      if (act === "settings") openSettingsTab();
+      else if (act === "lang") openModal($("langModal"));
+      else if (act === "contact") { renderHubModals(); openModal($("contactModal")); }
+      else if (act === "accounts") { renderHubModals(); openModal($("accountsModal")); }
+      else if (act === "cmd") { renderCmdResults(""); openModal($("cmdModal")); }
+      else if (act === "favorites" && isStudentSession()) { state.view = "favorites"; persistSession(); render(); }
+      else if (act === "verification" && canAccessAdminSection("verification")) { state.adminSection = "verification"; persistSession(); render(); loadAdminRequests(false); }
+      else if (act === "auditlog" && canAccessAdminSection("auditlog")) { state.adminSection = "auditlog"; persistSession(); render(); renderAuditLog(); }
     }));
 
-    document.querySelectorAll("[data-select-lang]").forEach((btn) => btn.addEventListener("click", () => { applyLang(btn.dataset.selectLang); closeModal($("langModal")); render(); }));
+    document.querySelectorAll("[data-select-lang]").forEach((b) => b.addEventListener("click", () => { applyLang(b.dataset.selectLang); closeModal($("langModal")); render(); }));
     $("btnCloseLangModal").addEventListener("click", () => closeModal($("langModal")));
     $("btnCloseCmd").addEventListener("click", () => closeModal($("cmdModal")));
-    $("btnTheme").addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
+    $("btnRefreshProfiles").addEventListener("click", () => loadAdminRequests(false));
+    document.querySelectorAll("[data-year-filter]").forEach((b) => b.addEventListener("click", () => { state.adminAccountsYear = b.dataset.yearFilter; renderAdminAccountsByYear(); }));
+    document.querySelectorAll("[data-course-year]").forEach((b) => b.addEventListener("click", () => { state.courseFilterYear = b.dataset.courseYear; document.querySelectorAll("[data-course-year]").forEach((x) => x.classList.toggle("active", x === b)); renderCoursesViews(); }));
+    document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => {
+      const v = b.dataset.view;
+      if (isAdminSession()) { if (!canAccessAdminSection(v)) return; state.adminSection = v; } else state.view = v;
+      persistSession(); render(); window.scrollTo({ top: 0, behavior: "smooth" });
+    }));
+
     $("inpAvatarFile").addEventListener("change", (e) => {
       const f = e.target.files?.[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = () => { state.avatar = String(r.result || ""); try { localStorage.setItem(KEYS.avatar, state.avatar); } catch (_) {} syncAvatarPreviews(); setMsg($("settingsMsg"), "✓", "ok"); };
+      const r = new FileReader(); r.onload = () => { state.avatar = String(r.result || ""); try { localStorage.setItem(KEYS.avatar, state.avatar); } catch (_) {} syncAvatarPreviews(); };
       r.readAsDataURL(f);
     });
     $("btnRemoveAvatar").addEventListener("click", () => { state.avatar = ""; try { localStorage.removeItem(KEYS.avatar); } catch (_) {} syncAvatarPreviews(); });
-    $("btnAddSampleFav").addEventListener("click", () => {
-      state.favorites.unshift({ title: `${state.selectedFiliere?.ar || "Anatomie"} — ${yearLabel(state.year)}`, date: new Date().toLocaleDateString() });
-      try { localStorage.setItem(KEYS.favorites, JSON.stringify(state.favorites)); } catch (_) {}
-      $("favCountBadge").textContent = String(state.favorites.length);
-      $("favoritesList").innerHTML = state.favorites.map((x) => `<div class="course-card"><strong>${esc(x.title)}</strong><span class="badge">${esc(x.date)}</span></div>`).join("");
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k" && isStudentSession()) { e.preventDefault(); $("cmdInput").value = ""; renderCmdResults(""); openModal($("cmdModal")); $("cmdInput").focus(); }
-      if (e.key === "Escape") { closeDrawer(); $("notifPopover").classList.add("hidden"); ["langModal", "cmdModal", "studentProfileModal", "addCourseModal", "addQuizModal", "quickGradeModal", "contactModal", "accountsModal", "summaryModal", "refPortalModal", "aiSummaryModal"].forEach((id) => closeModal($(id))); }
-    });
+    $("btnAddSampleFav").addEventListener("click", () => { state.favorites.unshift(new Date().toLocaleTimeString()); try { localStorage.setItem(KEYS.favorites, JSON.stringify(state.favorites)); } catch (_) {} render(); });
 
     (function init() {
-      buildBrandWave(); applyPoster(); renderFilieres();
       try {
-        const savedF = safeJsonParse(localStorage.getItem(KEYS.filiere), null);
-        if (savedF?.id) state.selectedFiliere = AGODENT_FILIERES.find((x) => x.id === savedF.id) || savedF;
+        buildBrandWave(); applyPoster(); renderFilieres();
+        applyTheme(localStorage.getItem("agodent_theme") || "light");
         state.prefs = { ...state.prefs, ...safeJsonParse(localStorage.getItem(KEYS.prefs), {}) };
         state.avatar = localStorage.getItem(KEYS.avatar) || "";
-        state.favorites = safeJsonParse(localStorage.getItem(KEYS.favorites), []);
-        state.account = safeJsonParse(localStorage.getItem(KEYS.account), null);
         state.passkeyId = localStorage.getItem(KEYS.studentPasskey) || "";
-        state.adminAccount = safeJsonParse(localStorage.getItem(KEYS.adminAcc), null);
         state.adminPasskeyId = localStorage.getItem(KEYS.adminPasskey) || "";
         state.completedCourses = safeJsonParse(localStorage.getItem(KEYS.completed), {});
         state.deletedCourseIds = safeJsonParse(localStorage.getItem(KEYS.deletedCourses), {});
         state.mistakes = loadMistakes();
-        const sess = safeJsonParse(localStorage.getItem(KEYS.session), null);
-        if (sess) {
-          state.step = sess.step || "filieres";
-          if (sess.selectedFiliere?.id) state.selectedFiliere = AGODENT_FILIERES.find((x) => x.id === sess.selectedFiliere.id) || sess.selectedFiliere;
-          state.user = sess.user || null; state.pending = sess.pending || null;
-          state.year = sess.year || "1ere"; state.category = sess.category || "عادي";
-          state.view = sess.view || "home"; state.adminSection = sess.adminSection || "home";
-          state.staffRank = sess.staffRank || "director";
+        const savedFavs = safeJsonParse(localStorage.getItem(KEYS.favorites), []);
+        state.favorites = Array.isArray(savedFavs) ? savedFavs : [];
+        const savedFiliere = safeJsonParse(localStorage.getItem(KEYS.filiere), null);
+        if (savedFiliere?.id) state.selectedFiliere = AGODENT_FILIERES.find((x) => x.id === savedFiliere.id) || AGODENT_FILIERES[0];
+        const savedAcc = safeJsonParse(localStorage.getItem(KEYS.account), null);
+        if (savedAcc && typeof savedAcc === "object") state.account = savedAcc;
+        const savedAdminAcc = safeJsonParse(localStorage.getItem(KEYS.adminAcc), null);
+        if (savedAdminAcc && typeof savedAdminAcc === "object") state.adminAccount = savedAdminAcc;
+        const savedSession = safeJsonParse(localStorage.getItem(KEYS.session), null);
+        if (savedSession && typeof savedSession === "object") {
+          if (savedSession.selectedFiliere?.id) state.selectedFiliere = AGODENT_FILIERES.find((x) => x.id === savedSession.selectedFiliere.id) || state.selectedFiliere;
+          if (savedSession.step) state.step = savedSession.step;
+          if (savedSession.user) state.user = savedSession.user;
+          if (savedSession.pending) state.pending = savedSession.pending;
+          if (savedSession.year) state.year = savedSession.year;
+          if (savedSession.category) state.category = savedSession.category;
+          if (savedSession.view) state.view = savedSession.view;
+          if (savedSession.adminSection) state.adminSection = savedSession.adminSection;
+          if (savedSession.staffRank) state.staffRank = savedSession.staffRank;
         }
-        applyTheme(localStorage.getItem("agodent_theme") || "light");
         applyLang(localStorage.getItem("agodent_lang") || "ar");
-      } catch (_) { applyTheme("light"); applyLang("ar"); }
-
-      updatePendingVerifyBadge(); render(); triggerEntryAlertForCurrentUser();
-      setTimeout(() => { const sp = $("entrySplash"); if (sp) sp.classList.add("done"); }, 1150);
+        updatePendingVerifyBadge(); render(); triggerEntryAlertForCurrentUser();
+      } catch (err) {
+        console.error("Init error:", err);
+      } finally {
+        setTimeout(() => dismissSplash(false), 450);
+      }
     })();
   </script>
 </body>
