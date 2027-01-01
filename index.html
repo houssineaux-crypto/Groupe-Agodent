@@ -34,6 +34,7 @@
       --bg-img-opacity: 0.48;
       --bg-img-filter: saturate(1.34) contrast(1.14) brightness(1.03);
       --bg-overlay: linear-gradient(180deg, rgba(238, 243, 250, 0.4), rgba(238, 243, 250, 0.66));
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-fast: cubic-bezier(0.22, 1.18, 0.36, 1);
     }
 
@@ -68,7 +69,7 @@
     }
 
     html, body { max-width: 100%; overflow-x: clip; }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; transition: background-color 0.16s ease-out, color 0.16s ease-out, border-color 0.16s ease-out; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; transition: background-color 0.22s var(--ease-smooth), color 0.22s var(--ease-smooth), border-color 0.22s var(--ease-smooth); }
     body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 104px; position: relative; }
 
     #entrySplash {
@@ -76,7 +77,7 @@
       display: grid; place-items: center;
       background: radial-gradient(circle at 50% 35%, #163b7a, #071b42 65%, #040c1d);
       color: #fff;
-      transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
+      transition: opacity 0.45s var(--ease-smooth), transform 0.45s var(--ease-smooth), visibility 0.45s ease;
     }
     #entrySplash.done { opacity: 0; transform: scale(1.04); visibility: hidden; pointer-events: none; }
     .splash-wrap { text-align: center; padding: 24px; animation: splashPop 0.75s var(--ease-fast) both; }
@@ -102,7 +103,7 @@
       display: grid; place-items: center;
       background: rgba(7, 27, 66, 0.88); backdrop-filter: blur(10px);
       color: #fff; opacity: 0; visibility: hidden; pointer-events: none;
-      transition: opacity 0.25s ease, visibility 0.25s ease;
+      transition: opacity 0.28s var(--ease-smooth), visibility 0.28s ease;
     }
     #filiereTransition.active { opacity: 1; visibility: visible; }
     .filiere-transition-card {
@@ -110,7 +111,9 @@
       background: rgba(15, 23, 42, 0.94); border: 1.5px solid rgba(255,255,255,0.24);
       border-top: 5px solid var(--ft-color, var(--red));
       box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+      transform: scale(0.96); transition: transform 0.3s var(--ease-smooth);
     }
+    #filiereTransition.active .filiere-transition-card { transform: scale(1); }
 
     .bg-poster { position: fixed; inset: 0; z-index: -2; background-image: var(--bg-poster-url, none); background-size: cover; background-position: center; opacity: var(--bg-img-opacity); filter: var(--bg-img-filter); transform: scale(1.03); pointer-events: none; }
     .bg-poster-overlay { position: fixed; inset: 0; z-index: -1; background: var(--bg-overlay); pointer-events: none; }
@@ -120,7 +123,10 @@
     @keyframes bellAlertBurst { 0%, 100% { transform: rotate(0deg) scale(1); } 20% { transform: rotate(18deg) scale(1.15); } 40% { transform: rotate(-16deg) scale(1.15); } 60% { transform: rotate(12deg) scale(1.08); } 80% { transform: rotate(-8deg) scale(1.04); } }
     @keyframes popoverPopFromBell { from { opacity: 0; transform: translateY(-10px) scale(0.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
     @keyframes toastSlideIn { from { opacity: 0; transform: translate(-50%, -16px) scale(0.95); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
-    @keyframes portalEnter { from { opacity: 0.55; } to { opacity: 1; } }
+    @keyframes tabSlideIn {
+      0% { opacity: 0; transform: translate3d(var(--slide-x, 0px), 10px, 0) scale(0.99); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
 
     .topbar { width: 100%; background: linear-gradient(135deg, rgba(7, 27, 66, 0.93), rgba(12, 45, 107, 0.89)); backdrop-filter: blur(16px); color: #fff; padding: 12px 14px 18px; border-bottom: 3px solid var(--red); border-bottom-left-radius: 22px; border-bottom-right-radius: 22px; position: sticky; top: 0; left: 0; right: 0; z-index: 20; }
     .topbar-inner { max-width: 980px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
@@ -139,7 +145,7 @@
     #btnNotifications.has-alert svg { animation: bellAlertBurst 0.9s ease-in-out infinite; color: #fde047; }
     .notif-badge { position: absolute; top: -5px; inset-inline-end: -5px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--red); color: #fff; font-size: 10px; font-weight: 900; line-height: 18px; text-align: center; border: 2px solid var(--navy-2); }
 
-    .live-toast { position: fixed; top: 76px; left: 50%; transform: translateX(-50%); width: min(440px, calc(100vw - 28px)); z-index: 65; background: linear-gradient(135deg, rgba(7, 27, 66, 0.97), rgba(12, 45, 107, 0.96)); color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.28); border-inline-start: 5px solid var(--red); border-radius: 18px; padding: 12px 14px; box-shadow: 0 18px 40px rgba(2, 6, 23, 0.45); display: flex; align-items: center; justify-content: space-between; gap: 10px; animation: toastSlideIn 0.28s ease-out both; }
+    .live-toast { position: fixed; top: 76px; left: 50%; transform: translateX(-50%); width: min(440px, calc(100vw - 28px)); z-index: 65; background: linear-gradient(135deg, rgba(7, 27, 66, 0.97), rgba(12, 45, 107, 0.96)); color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.28); border-inline-start: 5px solid var(--red); border-radius: 18px; padding: 12px 14px; box-shadow: 0 18px 40px rgba(2, 6, 23, 0.45); display: flex; align-items: center; justify-content: space-between; gap: 10px; animation: toastSlideIn 0.28s var(--ease-smooth) both; }
     .live-toast-btn { width: auto; padding: 6px 11px; font-size: 11px; border-radius: 10px; background: var(--red); color: #fff; flex-shrink: 0; }
 
     .notif-popover { position: fixed; top: 66px; inset-inline-end: 14px; width: min(410px, calc(100vw - 28px)); max-height: 72vh; overflow-y: auto; background: var(--glass-strong); backdrop-filter: blur(22px); border: 1px solid var(--glass-border); border-radius: 18px; box-shadow: var(--shadow); padding: 12px; z-index: 56; transform-origin: top right; animation: popoverPopFromBell 0.24s var(--ease-fast) both; }
@@ -158,10 +164,15 @@
     .user-pill-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 165px; font-weight: 700; }
     .btn-logout-sm { width: auto; padding: 4px 8px; border-radius: 999px; font-size: 10px; background: rgba(255,255,255,0.22); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
 
-    main#swipeStage { width: 100%; max-width: 980px; margin: -8px auto 0; padding: 0 14px; position: relative; touch-action: pan-y pinch-zoom; will-change: transform; transform: translate3d(0, 0, 0); transition: transform 0.14s ease-out; }
+    main#swipeStage {
+      width: 100%; max-width: 980px; margin: -8px auto 0; padding: 0 14px;
+      position: relative; touch-action: pan-y pinch-zoom; will-change: transform, opacity;
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.32s var(--ease-smooth), opacity 0.25s var(--ease-smooth);
+    }
     main#swipeStage.dragging { transition: none !important; }
 
-    .portal-anim { animation: portalEnter 0.16s ease-out both; }
+    .portal-anim { animation: tabSlideIn 0.34s var(--ease-smooth) both; }
     .card { background: var(--glass); backdrop-filter: blur(18px); border: 1px solid var(--glass-border); border-radius: 20px; padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow); }
 
     .filieres-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 12px; }
@@ -234,19 +245,19 @@
     .flashcard-stage { background: var(--glass-strong); border: 1.5px solid var(--glass-border); border-radius: 20px; padding: 16px; text-align: center; box-shadow: var(--shadow); }
 
     .drawer-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,0.52); backdrop-filter: blur(4px); z-index: 45; }
-    .drawer { position: fixed; top: 0; bottom: 0; width: min(340px, 88vw); background: var(--glass-strong); backdrop-filter: blur(22px); border: 1px solid var(--glass-border); z-index: 50; padding: 18px 16px; overflow-y: auto; transition: transform 0.25s ease-out; }
+    .drawer { position: fixed; top: 0; bottom: 0; width: min(340px, 88vw); background: var(--glass-strong); backdrop-filter: blur(22px); border: 1px solid var(--glass-border); z-index: 50; padding: 18px 16px; overflow-y: auto; transition: transform 0.3s var(--ease-smooth); }
     html[dir="rtl"] .drawer { right: 0; transform: translateX(100%); }
     html[dir="rtl"] .drawer.open { transform: translateX(0); }
     html[dir="ltr"] .drawer { left: 0; transform: translateX(-100%); }
     html[dir="ltr"] .drawer.open { transform: translateX(0); }
     .drawer-item { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: 14px; background: var(--soft); color: var(--text); border: 1px solid var(--glass-border); margin-bottom: 8px; font-size: 14px; }
     .modal-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,0.62); backdrop-filter: blur(8px); z-index: 58; display: grid; place-items: center; padding: 16px; }
-    .lang-modal-card { width: 100%; max-width: 620px; background: var(--glass-strong); border: 1px solid var(--glass-border); border-radius: 24px; padding: 18px; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow); }
+    .lang-modal-card { width: 100%; max-width: 620px; background: var(--glass-strong); border: 1px solid var(--glass-border); border-radius: 24px; padding: 18px; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow); animation: tabSlideIn 0.25s var(--ease-smooth) both; }
     .lang-table { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 14px; }
     .lang-tile { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px; border-radius: 18px; background: var(--soft); color: var(--text); border: 1.5px solid var(--glass-border); text-align: start; }
     .flag-badge { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 24px; background: var(--glass); border: 1px solid var(--glass-border); }
     .cmd-modal { position: fixed; inset: 0; background: rgba(2,6,23,0.6); backdrop-filter: blur(6px); z-index: 55; display: grid; place-items: start center; padding: 70px 14px 14px; }
-    .cmd-box { width: 100%; max-width: 520px; background: var(--glass-strong); border: 1px solid var(--glass-border); border-radius: 20px; padding: 14px; }
+    .cmd-box { width: 100%; max-width: 520px; background: var(--glass-strong); border: 1px solid var(--glass-border); border-radius: 20px; padding: 14px; animation: tabSlideIn 0.22s var(--ease-smooth) both; }
     .avatar-preview { width: 84px; height: 84px; border-radius: 22px; border: 2px solid var(--glass-border); background: var(--empty-bg); display: grid; place-items: center; font-weight: 900; font-size: 22px; color: var(--navy); overflow: hidden; flex-shrink: 0; }
     .avatar-preview img, .avatar-mini img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; display: block; }
     .profile-summary-box { padding: 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--empty-bg); margin-top: 12px; font-size: 13px; line-height: 1.7; }
@@ -254,8 +265,8 @@
     .hub-list { display: grid; gap: 10px; margin-top: 14px; }
     .hub-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 14px; border-radius: 16px; background: var(--soft); border: 1px solid var(--glass-border); text-decoration: none; color: var(--text); }
     .bottom-nav { position: fixed; bottom: 10px; left: 12px; right: 12px; max-width: 980px; margin: 0 auto; background: var(--glass-strong); backdrop-filter: blur(18px); border: 1px solid var(--glass-border); border-radius: 20px; box-shadow: var(--shadow); display: flex; justify-content: space-around; padding: 6px; z-index: 30; }
-    .nav-btn { flex: 1; background: transparent; color: var(--muted); border-radius: 14px; padding: 8px 4px; font-size: 10.5px; display: flex; flex-direction: column; align-items: center; gap: 3px; border: 1px solid transparent; position: relative; }
-    .nav-btn.active { color: var(--text); background: var(--soft); border-color: var(--glass-border); font-weight: 800; }
+    .nav-btn { flex: 1; background: transparent; color: var(--muted); border-radius: 14px; padding: 8px 4px; font-size: 10.5px; display: flex; flex-direction: column; align-items: center; gap: 3px; border: 1px solid transparent; position: relative; transition: transform 0.22s var(--ease-smooth), background-color 0.22s var(--ease-smooth), color 0.22s var(--ease-smooth); }
+    .nav-btn.active { color: var(--text); background: var(--soft); border-color: var(--glass-border); font-weight: 800; transform: translateY(-1px); }
     .nav-ico { width: 24px; height: 24px; border-radius: 9px; display: grid; place-items: center; background: var(--badge-bg); border: 1px solid var(--glass-border); }
     .nav-btn.active .nav-ico { background: linear-gradient(135deg, var(--red), #be123c); color: #fff; border-color: transparent; }
     .nav-ico svg { width: 13.5px; height: 13.5px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
@@ -855,7 +866,6 @@
       teacher:   { label: "أستاذ / أستاذة", codes: [SHARED_TEST_ADMIN_CODE, "AGODENT-PROF-2026"] }
     };
 
-    // الإعدادات متاحة لجميع الرتب الإدارية (بما فيها الأستاذ والسكرتيرة)
     const STAFF_PERMISSIONS = {
       director:  ["home", "courses", "quiz", "grades", "accounts", "settings", "verification", "auditlog"],
       deputy:    ["home", "courses", "quiz", "grades", "accounts", "settings", "verification", "auditlog"],
@@ -889,7 +899,7 @@
         lblCourseTitle: "العنوان", lblCourseType: "النوع", lblCourseDuration: "المدة", lblCourseUrl: "الرابط",
         lblCourseFile: "ملف", lblCourseDesc: "الوصف", saveCourseBtn: "حفظ الدرس", addQuizBtn: "+ إضافة تدريب",
         addQuizModalTitle: "إضافة تدريب", addQuizModalDesc: "MCQ / بطاقة / تمرين", lblQuizType: "النوع", lblQuizTitle: "العنوان",
-        lblQuizBody: "المحتوى", saveQuizBtn: "نشر", removeAvatar: "إزالة الصورة", adminTitle: "✅ التحقق من الحساب",
+        lblQuizBody: "المحتوى", saveQuizBtn: "نشر", changeAvatar: "تغيير صورة الحساب", removeAvatar: "إزالة الصورة", adminTitle: "✅ التحقق من الحساب",
         adminSubtitle: "مزامنة Supabase + المحلي.", gradesSectionTitle: "📊 نقط التلميذ", lblSubject: "المادة",
         lblScore: "النقطة (/20)", addGradeBtn: "+ إضافة النقطة", refreshBtn: "تحديث", saveChanges: "حفظ التعديلات",
         notifAdmin: "إشعارات الإدارة", notifStudent: "إشعاراتي", markAllRead: "تحديد الكل كمقروء", clearAll: "مسح الكل",
@@ -951,6 +961,38 @@
     const staffRankLabel = (rk) => STAFF_RANKS[rk]?.label || STAFF_RANKS.director.label;
     const getAllowedSections = (rk = state.user?.staffRank || state.staffRank) => STAFF_PERMISSIONS[rk] || STAFF_PERMISSIONS.director;
     const canAccessAdminSection = (sec) => isAdminSession() && getAllowedSections(state.user?.staffRank).includes(sec);
+
+    function getAvatarFallbackText() {
+      const src = isAdminSession() ? (state.user?.name || "GA") : (state.user?.nameAr || state.pending?.nameAr || "GA");
+      const parts = String(src).trim().split(/\s+/).filter(Boolean);
+      return parts.length >= 2 ? (parts[0][0] + parts[1][0]).toUpperCase() : String(src).slice(0, 2).toUpperCase() || "GA";
+    }
+
+    function renderAvatars() {
+      const fallback = getAvatarFallbackText();
+      const targets = ["pillAvatar", "profileAvatarBox", "settingsAvatarPreview"];
+      targets.forEach((id) => {
+        const el = $(id);
+        if (!el) return;
+        if (state.avatar) {
+          el.innerHTML = `<img src="${state.avatar}" alt="Avatar" />`;
+        } else {
+          el.textContent = fallback;
+        }
+      });
+    }
+
+    function triggerSmoothStageEnter(direction = 0) {
+      const stage = $("swipeStage");
+      if (!stage) return;
+      stage.classList.remove("dragging");
+      stage.style.transform = "";
+      stage.style.opacity = "";
+      stage.style.setProperty("--slide-x", `${direction * 22}px`);
+      stage.classList.remove("portal-anim");
+      void stage.offsetWidth;
+      stage.classList.add("portal-anim");
+    }
 
     function formatNotifTime(val) {
       if (!val) return "—";
@@ -1113,7 +1155,6 @@
       }
     };
 
-    // Courses (إصلاح التعديل والحذف للجميع بما فيهم الدروس الافتراضية)
     function getAllCourses() {
       const custom = readJSON(KEYS.courses, []);
       const map = new Map();
@@ -1213,7 +1254,6 @@
       renderStats();
     };
 
-    // Quiz
     function getAllQuizzes() {
       const custom = readJSON(KEYS.quiz, []);
       const map = new Map();
@@ -1222,8 +1262,8 @@
       return Array.from(map.values());
     }
     window.switchQuizSubTab = (tab) => { state.quizSubTab = tab; $("subTabQuestions").classList.toggle("active", tab === "questions"); $("subTabFlashcards").classList.toggle("active", tab === "flashcards"); $("subTabMistakes").classList.toggle("active", tab === "mistakes"); renderQuiz(); };
-    window.openQuizTab = (tab) => { state.view = "quiz"; switchQuizSubTab(tab); render(); };
-    window.openStudentView = (v) => { state.view = v; persistSession(); render(); };
+    window.openQuizTab = (tab) => { state.view = "quiz"; switchQuizSubTab(tab); render(0); };
+    window.openStudentView = (v) => { state.view = v; persistSession(); render(0); };
 
     function renderQuiz() {
       const box = $("quizContent"); if (!box) return;
@@ -1274,7 +1314,6 @@
     };
     window.deleteQuizItem = (id) => { state.deletedQuizIds[id] = true; writeJSON(KEYS.deletedQuiz, state.deletedQuizIds); writeJSON(KEYS.quiz, readJSON(KEYS.quiz, []).filter((x) => x.id !== id)); appendAudit("حذف تدريب", id); renderQuiz(); };
 
-    // Grades
     function renderGrades() {
       const map = loadGradesMap();
       if (isStudentSession()) {
@@ -1287,7 +1326,6 @@
       }
     }
 
-    // Supabase sync + Admin
     async function syncProfilesFromSupabase() {
       let rows = loadRequests();
       if (sb) {
@@ -1372,7 +1410,7 @@
       $("filiereTransitionCard").style.setProperty("--ft-color", f.color);
       $("transitionIcon").textContent = f.icon; $("transitionTitleAr").textContent = f.ar; $("transitionTitleFr").textContent = f.fr;
       ov.classList.add("active");
-      setTimeout(() => { ov.classList.remove("active"); state.step = "auth"; persistSession(); render(); }, 550);
+      setTimeout(() => { ov.classList.remove("active"); state.step = "auth"; persistSession(); render(1); }, 550);
     };
 
     function syncFiliereBanner() {
@@ -1414,6 +1452,7 @@
       const bS = loadBioRecord("student"), bA = loadBioRecord("admin");
       if ($("studentBioStatusText")) $("studentBioStatusText").textContent = bS ? `مفعلة لـ ${bS.label}` : "غير مفعلة على هذا الجهاز";
       if ($("adminBioStatusText")) $("adminBioStatusText").textContent = bA ? `مفعلة لـ ${bA.label}` : "غير مفعلة على هذا الجهاز";
+      renderAvatars();
     }
 
     function applyLang(lang) {
@@ -1435,7 +1474,7 @@
 
     function persistSession() { writeJSON(KEYS.session, { step: state.step, selectedFiliere: state.selectedFiliere, user: state.user, pending: state.pending, year: state.year, view: state.view, adminSection: state.adminSection, staffRank: state.staffRank }); }
 
-    function render() {
+    function render(slideDir = 0) {
       syncFiliereBanner();
       const authed = Boolean(state.user), hasPending = Boolean(state.pending) && !authed;
       $("filiereGate").classList.toggle("hidden", authed || hasPending || state.step !== "filieres");
@@ -1452,8 +1491,8 @@
       $("drawerAuditLogItem").classList.toggle("hidden", !canAccessAdminSection("auditlog"));
       if (!authed) closeNotifPopover();
 
-      if (hasPending) { $("pillName").textContent = state.pending.nameAr; $("pendingText").textContent = `الطلب باسم ${state.pending.nameAr} (${yearLabel(state.pending.year)}) بانتظار موافقة الإدارة.`; return; }
-      if (!authed) { syncAuthUI(); return; }
+      if (hasPending) { $("pillName").textContent = state.pending.nameAr; $("pendingText").textContent = `الطلب باسم ${state.pending.nameAr} (${yearLabel(state.pending.year)}) بانتظار موافقة الإدارة.`; renderAvatars(); return; }
+      if (!authed) { syncAuthUI(); renderAvatars(); return; }
 
       if (isAdminSession()) {
         const rk = state.user.staffRank || "director", allowed = getAllowedSections(rk);
@@ -1480,6 +1519,7 @@
       }
 
       syncPrefsUI(); renderCourses(); renderQuiz(); renderGrades(); renderNotifs(); renderStats();
+      if (slideDir !== 0) triggerSmoothStageEnter(slideDir);
     }
 
     // Events
@@ -1491,34 +1531,34 @@
         if (state.staffMode === "signup") {
           staffMap[rk] = { name: nameAr || cfg.label, code }; saveStaffAccounts(staffMap);
           state.user = { name: nameAr || cfg.label, role: "admin", staffRank: rk }; state.adminSection = getAllowedSections(rk)[0];
-          persistSession(); SoundFX.success(); appendAudit("تسجيل حساب رتبة", state.user.name); render(); return;
+          persistSession(); SoundFX.success(); appendAudit("تسجيل حساب رتبة", state.user.name); render(1); return;
         }
         const saved = staffMap[rk];
         const validCode = code === SHARED_TEST_ADMIN_CODE || cfg.codes.includes(code) || (saved && saved.code === code);
         if (!validCode) { msg.textContent = "الرمز غير صحيح لهذه الرتبة."; msg.className = "status show err"; return; }
         state.user = { name: nameAr || saved?.name || cfg.label, role: "admin", staffRank: rk }; state.adminSection = getAllowedSections(rk)[0];
-        persistSession(); SoundFX.success(); appendAudit("دخول إداري", state.user.name); await syncProfilesFromSupabase(); render(); return;
+        persistSession(); SoundFX.success(); appendAudit("دخول إداري", state.user.name); await syncProfilesFromSupabase(); render(1); return;
       }
       if (state.mode === "login") {
         let match = loadRequests().find((r) => norm(r.full_name_ar) === norm(nameAr));
         if (sb && !match) { try { const { data } = await sb.from("profiles").select("*").ilike("full_name_ar", nameAr).limit(1); if (data?.[0]) match = data[0]; } catch (_) {} }
         if (match && (match.verified || match.status === "accepted")) {
           state.year = match.study_year || "1ere"; state.user = { nameAr: match.full_name_ar, nameFr: match.full_name_fr || "", year: state.year, role: "student" };
-          persistSession(); SoundFX.success(); render(); return;
+          persistSession(); SoundFX.success(); render(1); return;
         }
-        state.pending = { nameAr, nameFr: match?.full_name_fr || "", year: match?.study_year || "1ere" }; persistSession(); render(); return;
+        state.pending = { nameAr, nameFr: match?.full_name_fr || "", year: match?.study_year || "1ere" }; persistSession(); render(1); return;
       }
       const req = { id: `local-${Date.now()}`, full_name_ar: nameAr, full_name_fr: nameFr, study_year: year, filiere: state.selectedFiliere?.id, filiere_label: state.selectedFiliere?.ar, verified: false, status: "pending" };
       const rows = loadRequests(); rows.unshift(req); saveRequests(rows);
       if (sb) { try { await sb.from("profiles").insert([req]); } catch (_) {} }
       pushNotif("admin", "طلب تسجيل جديد", `${nameAr} • ${state.selectedFiliere?.ar || ""}`, req.id);
-      state.pending = { nameAr, nameFr, year }; persistSession(); render();
+      state.pending = { nameAr, nameFr, year }; persistSession(); render(1);
     });
 
     $("btnEnrollBio").addEventListener("click", async () => { try { const rec = await enrollWebAuthn("student", state.user?.nameAr || "Student"); $("settingsMsg").textContent = `تم تفعيل البصمة (${rec.label}) ✓`; $("settingsMsg").className = "status show ok"; syncPrefsUI(); } catch (err) { $("settingsMsg").textContent = err.message; $("settingsMsg").className = "status show err"; } });
-    $("btnReturningBio").addEventListener("click", async () => { try { const rec = await verifyWebAuthn("student"); state.user = { nameAr: rec.label, nameFr: "", year: state.year, role: "student" }; persistSession(); SoundFX.success(); render(); } catch (err) { $("authMsg").textContent = err.message; $("authMsg").className = "status show err"; } });
+    $("btnReturningBio").addEventListener("click", async () => { try { const rec = await verifyWebAuthn("student"); state.user = { nameAr: rec.label, nameFr: "", year: state.year, role: "student" }; persistSession(); SoundFX.success(); render(1); } catch (err) { $("authMsg").textContent = err.message; $("authMsg").className = "status show err"; } });
     $("btnAdminEnrollBio").addEventListener("click", async () => { try { const rec = await enrollWebAuthn("admin", state.user?.name || "Admin"); $("adminSettingsMsg").textContent = `تم تفعيل بصمة الإدارة (${rec.label}) ✓`; $("adminSettingsMsg").className = "status show ok"; syncPrefsUI(); } catch (err) { $("adminSettingsMsg").textContent = err.message; $("adminSettingsMsg").className = "status show err"; } });
-    $("btnReturningAdminBio").addEventListener("click", async () => { try { const rec = await verifyWebAuthn("admin"); const rk = rec.staffRank || state.staffRank || "director"; state.user = { name: rec.label, role: "admin", staffRank: rk }; state.adminSection = getAllowedSections(rk)[0]; persistSession(); SoundFX.success(); render(); } catch (err) { $("authMsg").textContent = err.message; $("authMsg").className = "status show err"; } });
+    $("btnReturningAdminBio").addEventListener("click", async () => { try { const rec = await verifyWebAuthn("admin"); const rk = rec.staffRank || state.staffRank || "director"; state.user = { name: rec.label, role: "admin", staffRank: rk }; state.adminSection = getAllowedSections(rk)[0]; persistSession(); SoundFX.success(); render(1); } catch (err) { $("authMsg").textContent = err.message; $("authMsg").className = "status show err"; } });
 
     $("adminAddCourseForm").addEventListener("submit", (e) => {
       e.preventDefault();
@@ -1570,8 +1610,27 @@
     $("addGradeForm").addEventListener("submit", (e) => { e.preventDefault(); const name = $("editNameAr").value.trim(), map = loadGradesMap(), k = norm(name); map[k] = map[k] || []; map[k].push({ subject: $("inpGradeSubject").value.trim(), score: Number($("inpGradeScore").value) }); saveGradesMap(map); $("inpGradeSubject").value = ""; $("inpGradeScore").value = ""; renderModalGrades(name); renderGrades(); });
     $("quickGradeForm").addEventListener("submit", (e) => { e.preventDefault(); const name = $("inpQuickGradeStudent").value.trim(), map = loadGradesMap(), k = norm(name); map[k] = map[k] || []; map[k].push({ subject: $("inpQuickGradeSubject").value.trim(), score: Number($("inpQuickGradeScore").value) }); saveGradesMap(map); $("quickGradeModal").classList.add("hidden"); renderGrades(); });
 
-    $("inpAvatarFile").addEventListener("change", (e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { state.avatar = String(r.result); try { localStorage.setItem(KEYS.avatar, state.avatar); } catch (_) {} syncPrefsUI(); }; r.readAsDataURL(f); });
-    $("btnRemoveAvatar").addEventListener("click", () => { state.avatar = ""; localStorage.removeItem(KEYS.avatar); syncPrefsUI(); });
+    $("inpAvatarFile").addEventListener("change", (e) => {
+      const f = e.target.files?.[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        state.avatar = String(r.result);
+        try { localStorage.setItem(KEYS.avatar, state.avatar); } catch (_) {}
+        renderAvatars();
+        SoundFX.success();
+        $("settingsMsg").textContent = "تم تحديث صورة الحساب ✓";
+        $("settingsMsg").className = "status show ok";
+      };
+      r.readAsDataURL(f);
+    });
+    $("btnRemoveAvatar").addEventListener("click", () => {
+      state.avatar = "";
+      localStorage.removeItem(KEYS.avatar);
+      $("inpAvatarFile").value = "";
+      renderAvatars();
+      $("settingsMsg").textContent = "تمت إزالة صورة الحساب ✓";
+      $("settingsMsg").className = "status show ok";
+    });
     ["inpSoundVolume", "inpAdminSoundVolume"].forEach((id) => $(id).addEventListener("input", (e) => { state.prefs.soundVolume = Number(e.target.value); writeJSON(KEYS.prefs, state.prefs); syncPrefsUI(); }));
     ["btnTestSound", "btnAdminTestSound"].forEach((id) => $(id).addEventListener("click", () => SoundFX.success()));
     ["btnToggleSound", "btnAdminToggleSound"].forEach((id) => $(id).addEventListener("click", () => { state.prefs.soundEnabled = !state.prefs.soundEnabled; writeJSON(KEYS.prefs, state.prefs); syncPrefsUI(); }));
@@ -1579,11 +1638,11 @@
     ["selVideoQuality", "selAdminVideoQuality"].forEach((id) => $(id).addEventListener("change", (e) => { state.prefs.videoQuality = e.target.value; writeJSON(KEYS.prefs, state.prefs); }));
     ["btnClearLocalCache", "btnAdminClearLocalCache"].forEach((id) => $(id).addEventListener("click", () => { state.deletedCourseIds = {}; state.deletedQuizIds = {}; writeJSON(KEYS.deletedCourses, {}); writeJSON(KEYS.deletedQuiz, {}); renderCourses(); renderQuiz(); alert("تم تفريغ الكاش المؤقت ✓"); }));
 
-    function handleLogoutToAuth() { state.user = null; state.pending = null; state.step = "auth"; closeNotifPopover(); persistSession(); render(); }
+    function handleLogoutToAuth() { state.user = null; state.pending = null; state.step = "auth"; closeNotifPopover(); persistSession(); render(-1); }
     $("btnLogout").addEventListener("click", handleLogoutToAuth);
     $("btnPendingLogout").addEventListener("click", handleLogoutToAuth);
 
-    $("btnChangeFiliere").addEventListener("click", () => { state.step = "filieres"; persistSession(); render(); });
+    $("btnChangeFiliere").addEventListener("click", () => { state.step = "filieres"; persistSession(); render(-1); });
     $("roleStudent").addEventListener("click", () => { state.role = "student"; syncAuthUI(); });
     $("roleAdmin").addEventListener("click", () => { state.role = "admin"; syncAuthUI(); });
     $("tabSignup").addEventListener("click", () => { state.mode = "signup"; syncAuthUI(); });
@@ -1593,9 +1652,9 @@
     document.querySelectorAll("[data-staff-rank]").forEach((b) => b.addEventListener("click", () => { state.staffRank = b.dataset.staffRank; syncAuthUI(); }));
     document.querySelectorAll("[data-course-year]").forEach((b) => b.addEventListener("click", () => { document.querySelectorAll("[data-course-year]").forEach((x) => x.classList.remove("active")); b.classList.add("active"); state.courseFilterYear = b.dataset.courseYear; renderCourses(); }));
     document.querySelectorAll("[data-year-filter]").forEach((b) => b.addEventListener("click", () => { document.querySelectorAll("[data-year-filter]").forEach((x) => x.classList.remove("active")); b.classList.add("active"); state.adminAccountsYear = b.dataset.yearFilter; renderAdminAccountsYear(); }));
-    document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => { SoundFX.tap(); const v = b.dataset.view; if (isAdminSession()) state.adminSection = v === "profile" ? "accounts" : v; else state.view = v; persistSession(); render(); }));
+    document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => { SoundFX.tap(); const v = b.dataset.view; if (isAdminSession()) state.adminSection = v === "profile" ? "accounts" : v; else state.view = v; persistSession(); render(1); }));
 
-    $("btnRecheck").addEventListener("click", async () => { await syncProfilesFromSupabase(); const m = loadRequests().find((r) => norm(r.full_name_ar) === norm(state.pending?.nameAr)); if (m?.verified) { state.user = { nameAr: m.full_name_ar, nameFr: m.full_name_fr || "", year: m.study_year || "1ere", role: "student" }; state.pending = null; persistSession(); render(); } });
+    $("btnRecheck").addEventListener("click", async () => { await syncProfilesFromSupabase(); const m = loadRequests().find((r) => norm(r.full_name_ar) === norm(state.pending?.nameAr)); if (m?.verified) { state.user = { nameAr: m.full_name_ar, nameFr: m.full_name_fr || "", year: m.study_year || "1ere", role: "student" }; state.pending = null; persistSession(); render(1); } });
     $("btnTheme").addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
     $("btnMenu").addEventListener("click", () => { closeNotifPopover(); $("drawerBackdrop").classList.remove("hidden"); $("sideDrawer").classList.add("open"); });
     $("btnCloseDrawer").addEventListener("click", () => { $("sideDrawer").classList.remove("open"); $("drawerBackdrop").classList.add("hidden"); });
@@ -1606,11 +1665,11 @@
       else if (act === "cmd") { $("cmdModal").classList.remove("hidden"); $("cmdInput").focus(); }
       else if (act === "contact") { $("contactHubList").innerHTML = `<a class="hub-card" href="mailto:contact@agodent.ma"><span>✉️ contact@agodent.ma</span><span>›</span></a>`; $("contactModal").classList.remove("hidden"); }
       else if (act === "accounts") { $("accountsHubList").innerHTML = `<div class="hub-card"><span>🦷 GROUPE AGODENT</span><span class="badge">رسمي</span></div>`; $("accountsModal").classList.remove("hidden"); }
-      else if (isAdminSession()) { state.adminSection = act; persistSession(); render(); }
-      else { state.view = act; persistSession(); render(); }
+      else if (isAdminSession()) { state.adminSection = act; persistSession(); render(1); }
+      else { state.view = act; persistSession(); render(1); }
     }));
 
-    document.querySelectorAll("[data-select-lang]").forEach((b) => b.addEventListener("click", () => { applyLang(b.dataset.selectLang); $("langModal").classList.add("hidden"); render(); }));
+    document.querySelectorAll("[data-select-lang]").forEach((b) => b.addEventListener("click", () => { applyLang(b.dataset.selectLang); $("langModal").classList.add("hidden"); render(0); }));
 
     $("btnNotifications").addEventListener("click", (e) => { e.stopPropagation(); const pop = $("notifPopover"); const willOpen = pop.classList.contains("hidden"); if (willOpen) renderNotifs(); pop.classList.toggle("hidden", !willOpen); });
     $("btnCloseNotifPopover").addEventListener("click", (e) => { e.stopPropagation(); closeNotifPopover(); });
@@ -1636,16 +1695,46 @@
       $(id)?.addEventListener("click", () => $(id).closest(".modal-backdrop, .cmd-modal")?.classList.add("hidden"));
     });
 
-    let touchStartX = 0, touchStartY = 0;
-    $("swipeStage").addEventListener("touchstart", (e) => { if (!state.prefs.swipeEnabled || !isLoggedIn()) return; touchStartX = e.touches[0].clientX; touchStartY = e.touches[0].clientY; }, { passive: true });
-    $("swipeStage").addEventListener("touchend", (e) => {
+    // Swipe RTL/LTR صحيح مع تتبع سلس
+    let touchStartX = 0, touchStartY = 0, swipeActive = false;
+    const stage = $("swipeStage");
+    stage.addEventListener("touchstart", (e) => {
       if (!state.prefs.swipeEnabled || !isLoggedIn()) return;
-      const dx = e.changedTouches[0].clientX - touchStartX, dy = e.changedTouches[0].clientY - touchStartY;
-      if (Math.abs(dx) < 75 || Math.abs(dy) > 65) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      swipeActive = true;
+      stage.classList.add("dragging");
+    }, { passive: true });
+    stage.addEventListener("touchmove", (e) => {
+      if (!swipeActive || !state.prefs.swipeEnabled || !isLoggedIn()) return;
+      const dx = e.touches[0].clientX - touchStartX;
+      const dy = e.touches[0].clientY - touchStartY;
+      if (Math.abs(dy) > Math.abs(dx) * 1.25) return;
+      const clamped = Math.max(-70, Math.min(70, dx * 0.35));
+      stage.style.transform = `translate3d(${clamped}px, 0, 0)`;
+      stage.style.opacity = String(1 - Math.min(0.18, Math.abs(clamped) / 380));
+    }, { passive: true });
+    stage.addEventListener("touchend", (e) => {
+      if (!swipeActive) return;
+      swipeActive = false;
+      stage.classList.remove("dragging");
+      stage.style.transform = "";
+      stage.style.opacity = "";
+      if (!state.prefs.swipeEnabled || !isLoggedIn()) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) < 70 || Math.abs(dy) > 65) return;
+      const isRtl = document.documentElement.dir === "rtl";
+      const stepDelta = isRtl ? (dx < 0 ? 1 : -1) : (dx > 0 ? -1 : 1);
       const tabs = isAdminSession() ? getAllowedSections() : ["home", "courses", "quiz", "grades", "profile"];
-      const cur = isAdminSession() ? state.adminSection : state.view, idx = tabs.indexOf(cur), next = dx < 0 ? tabs[idx + 1] : tabs[idx - 1];
+      const cur = isAdminSession() ? state.adminSection : state.view;
+      const idx = tabs.indexOf(cur);
+      const next = tabs[idx + stepDelta];
       if (!next) return;
-      SoundFX.swipe(dx); if (isAdminSession()) state.adminSection = next; else state.view = next; persistSession(); render();
+      SoundFX.swipe(stepDelta);
+      if (isAdminSession()) state.adminSection = next; else state.view = next;
+      persistSession();
+      render(stepDelta);
     }, { passive: true });
 
     document.addEventListener("keydown", (e) => {
@@ -1674,7 +1763,7 @@
       const sess = readJSON(KEYS.session, null);
       if (sess) { state.step = sess.step || "filieres"; state.user = sess.user || null; state.pending = sess.pending || null; state.year = sess.year || "1ere"; state.view = sess.view || "home"; state.adminSection = sess.adminSection || "home"; state.staffRank = sess.staffRank || "director"; if (state.user?.role === "admin") state.role = "admin"; }
       applyLang(localStorage.getItem("agodent_lang") || "ar");
-      render();
+      render(0);
       syncProfilesFromSupabase();
       if (sb) { try { state.realtimeSub = sb.channel("agodent_live").on("postgres_changes", { event: "*", schema: "public", table: "profiles" }, () => syncProfilesFromSupabase()).subscribe(); } catch (_) {} }
       setTimeout(() => $("entrySplash")?.classList.add("done"), 1300);
